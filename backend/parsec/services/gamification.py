@@ -269,6 +269,12 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
              "start": first.isoformat() if first else None, "end": last.isoformat() if last else None}
         )
 
+    # Before the first mission, the first world on the route is where you're headed.
+    if not any(p["status"] == "active" for p in planets_out):
+        upcoming = next((p for p in planets_out if p["status"] == "locked"), None)
+        if upcoming is not None and not any(p["status"] in ("liberated", "visited") for p in planets_out[planets_out.index(upcoming) + 1:]):
+            upcoming["status"] = "active"
+
     # ---- totals
     xp_total = sum(e["amount"] for e in acc.events)
     idx, rank_name, nxt, nxt_name, cur_thr = lore.rank_for_xp(xp_total)

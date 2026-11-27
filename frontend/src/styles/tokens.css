@@ -1,0 +1,41 @@
+/* Parsec design tokens. Accent ("blade") colour is chosen by the pilot. */
+:root {
+  --space-0: #03040b;
+  --space-1: #070a18;
+  --space-2: #0c1226;
+  --panel: rgba(13, 19, 40, 0.74);
+  --panel-strong: rgba(16, 24, 50, 0.92);
+  --line: rgba(150, 185, 255, 0.14);
+  --line-strong: rgba(150, 185, 255, 0.28);
+  --text: #e9efff;
+  --text-dim: #a3afcf;
+  --text-faint: #66729a;
+  --gold: #ffd95a;
+  --gold-rgb: 255, 217, 90;
+  --ok: #4dffa0;
+  --warn: #ffb547;
+  --danger: #ff5d6c;
+  --violet: #b77bff;
+
+  --blade: #49e6ff;
+  --blade-rgb: 73, 230, 255;
+  --blade-ink: #021219;
+
+  --font-display: "Oxanium", "Exo 2", system-ui, sans-serif;
+  --font-body: "Exo 2", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --gutter: 16px;
+  --tabbar-h: 68px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-blade="cyan"] { --blade: #49e6ff; --blade-rgb: 73, 230, 255; --blade-ink: #021219; }
+[data-blade="emerald"] { --blade: #4dff9a; --blade-rgb: 77, 255, 154; --blade-ink: #021a0c; }
+[data-blade="violet"] { --blade: #b98bff; --blade-rgb: 185, 139, 255; --blade-ink: #12062a; }
+[data-blade="amber"] { --blade: #ffc94d; --blade-rgb: 255, 201, 77; --blade-ink: #1c1202; }
+[data-blade="crimson"] { --blade: #ff4d64; --blade-rgb: 255, 77, 100; --blade-ink: #1d0207; }

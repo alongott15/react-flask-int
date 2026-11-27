@@ -102,12 +102,12 @@ def add_run():
     }
     if body.segments:
         segs = [[(lat, lon, t / 1000.0, None) for lat, lon, t in seg] for seg in body.segments]
+        # The client's distance is what the runner saw (and may have corrected);
+        # the route provides the map and per-km splits.
         stats = track_stats(segs, pause_gap_sec=600)
-        if stats.distance_m > 0:
-            fields["distance_m"] = stats.distance_m
         fields["route_polyline"] = stats.polyline
         fields["splits"] = stats.splits
-        if fields["distance_m"] / max(body.duration_sec, 1) * 3.6 > 25:
+        if stats.distance_m / max(body.duration_sec, 1) * 3.6 > 25:
             raise ApiError(400, "implausible", "That route looks faster than a starship — GPS glitch?")
     if fields["distance_m"] < 50:
         raise ApiError(400, "too_short", "That run is too short to log (under 50 m).")
