@@ -1,0 +1,234 @@
+"""Database models.
+
+All user-owned resources use random UUID primary keys and carry a ``user_id``
+so every query can (and must) be scoped to the authenticated user.
+Timestamps are stored as naive UTC datetimes.
+"""
+
+from __future__ import annotations
+
+import secrets
+import uuid
+from datetime import UTC, date, datetime
+from typing import Any
+
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    Date,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    LargeBinary,
+    String,
+    Text,
+    UniqueConstraint,
+    event,
+)
+from sqlalchemy.engine import Engine
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from .extensions import db
+
+
+def new_id() -> str:
+    return str(uuid.uuid4())
+
+
+def utcnow() -> datetime:
+    return datetime.now(UTC).replace(tzinfo=None)
+
+
+def iso(dt: datetime | None) -> str | None:
+    return dt.replace(microsecond=0).isoformat() + "Z" if dt else None
+
+
+@event.listens_for(Engine, "connect")
+def _sqlite_pragmas(dbapi_connection, _record):  # pragma: no cover - driver specific
+    if dbapi_connection.__class__.__module__.startswith("sqlite3"):
+        cur = dbapi_connection.cursor()
+        cur.execute("PRAGMA foreign_keys=ON")
+        cur.execute("PRAGMA journal_mode=WAL")
+        cur.close()
+
+
+class User(db.Model):
+    __tablename__ = "users"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    email: Mapped[str] = mapped_column(String(254), unique=True, index=True)
+    password_hash: Mapped[str | None] = mapped_column(String(255))
+    display_name: Mapped[str] = mapped_column(String(40))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime)
+    failed_login_count: Mapped[int] = mapped_column(Integer, default=0)
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime)
+    # Opaque, random WebAuthn user handle (never the email or DB id).
+    webauthn_user_handle: Mapped[bytes] = mapped_column(
+        LargeBinary(64), unique=True, default=lambda: secrets.token_bytes(32)
+    )
+    calendar_token_hash: Mapped[str | None] = mapped_column(String(64), unique=True, index=True)
+
+    profile: Mapped[Profile] = relationship(
+        back_populates="user", uselist=False, cascade="all, delete-orphan"
+    )
+    sessions: Mapped[list[AuthSession]] = relationship(cascade="all, delete-orphan", back_populates="user")
+    passkeys: Mapped[list[PasskeyCredential]] = relationship(cascade="all, delete-orphan", back_populates="user")
+    plans: Mapped[list[Plan]] = relationship(cascade="all, delete-orphan", back_populates="user")
+    runs: Mapped[list[Run]] = relationship(cascade="all, delete-orphan", back_populates="user")
+    audit_events: Mapped[list[AuditEvent]] = relationship(cascade="all, delete-orphan", back_populates="user")
+
+
+class Profile(db.Model):
+    __tablename__ = "profiles"
+
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    units: Mapped[str] = mapped_column(String(2), default="km")
+    blade_color: Mapped[str] = mapped_column(String(16), default="cyan")
+    ability: Mapped[str] = mapped_column(String(16), default="returning")
+    days_per_week: Mapped[int] = mapped_column(Integer, default=4)
+    long_run_day: Mapped[int] = mapped_column(Integer, default=5)  # 0=Mon .. 6=Sun
+    race_date: Mapped[date | None] = mapped_column(Date)
+    race_name: Mapped[str | None] = mapped_column(String(80))
+    goal_time_sec: Mapped[int | None] = mapped_column(Integer)
+    recent_5k_sec: Mapped[int | None] = mapped_column(Integer)
+    timezone: Mapped[str] = mapped_column(String(64), default="UTC")
+    reminder_time: Mapped[str] = mapped_column(String(5), default="07:00")
+    onboarded: Mapped[bool] = mapped_column(Boolean, default=False)
+    intro_seen: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    user: Mapped[User] = relationship(back_populates="profile")
+
+
+class AuthSession(db.Model):
+    __tablename__ = "auth_sessions"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    csrf_token: Mapped[str] = mapped_column(String(64))
+    auth_method: Mapped[str] = mapped_column(String(16), default="password")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    expires_at: Mapped[datetime] = mapped_column(DateTime)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime)
+    user_agent: Mapped[str | None] = mapped_column(String(200))
+    ip: Mapped[str | None] = mapped_column(String(64))
+
+    user: Mapped[User] = relationship(back_populates="sessions")
+
+
+class PasskeyCredential(db.Model):
+    __tablename__ = "passkeys"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    credential_id: Mapped[bytes] = mapped_column(LargeBinary(1024), unique=True, index=True)
+    public_key: Mapped[bytes] = mapped_column(LargeBinary(2048))
+    sign_count: Mapped[int] = mapped_column(Integer, default=0)
+    transports: Mapped[str | None] = mapped_column(String(120))
+    name: Mapped[str] = mapped_column(String(60), default="Passkey")
+    backed_up: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+    user: Mapped[User] = relationship(back_populates="passkeys")
+
+
+class WebAuthnChallenge(db.Model):
+    """Single-use, short-lived WebAuthn challenges (bound to an httpOnly cookie)."""
+
+    __tablename__ = "webauthn_challenges"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    handle_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    purpose: Mapped[str] = mapped_column(String(16))
+    challenge: Mapped[bytes] = mapped_column(LargeBinary(128))
+    expires_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class Plan(db.Model):
+    __tablename__ = "plans"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    start_date: Mapped[date] = mapped_column(Date)
+    race_date: Mapped[date] = mapped_column(Date)
+    weeks: Mapped[int] = mapped_column(Integer)
+    params: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    summary: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+
+    user: Mapped[User] = relationship(back_populates="plans")
+    workouts: Mapped[list[PlannedWorkout]] = relationship(
+        cascade="all, delete-orphan", back_populates="plan", order_by="PlannedWorkout.date"
+    )
+
+
+class PlannedWorkout(db.Model):
+    __tablename__ = "planned_workouts"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    plan_id: Mapped[str] = mapped_column(ForeignKey("plans.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    date: Mapped[date] = mapped_column(Date, index=True)
+    week_index: Mapped[int] = mapped_column(Integer)
+    phase: Mapped[str] = mapped_column(String(16))
+    kind: Mapped[str] = mapped_column(String(16))
+    title: Mapped[str] = mapped_column(String(80))
+    briefing: Mapped[str] = mapped_column(Text, default="")
+    instructions: Mapped[str] = mapped_column(Text, default="")
+    intensity: Mapped[str] = mapped_column(String(16), default="easy")
+    target_distance_km: Mapped[float | None] = mapped_column(Float)
+    target_duration_sec: Mapped[int | None] = mapped_column(Integer)
+    structure: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    status: Mapped[str] = mapped_column(String(16), default="planned")  # planned | skipped
+
+    plan: Mapped[Plan] = relationship(back_populates="workouts")
+    run: Mapped[Run | None] = relationship(back_populates="workout", uselist=False)
+
+
+class Run(db.Model):
+    __tablename__ = "runs"
+    __table_args__ = (UniqueConstraint("user_id", "client_id", name="uq_runs_user_client"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    client_id: Mapped[str] = mapped_column(String(64), default=new_id)
+    started_at: Mapped[datetime] = mapped_column(DateTime, index=True)
+    local_date: Mapped[date] = mapped_column(Date, index=True)
+    distance_m: Mapped[float] = mapped_column(Float)
+    duration_sec: Mapped[int] = mapped_column(Integer)
+    elapsed_sec: Mapped[int | None] = mapped_column(Integer)
+    source: Mapped[str] = mapped_column(String(16), default="manual")  # manual | gps | gpx
+    rpe: Mapped[int | None] = mapped_column(Integer)
+    notes: Mapped[str | None] = mapped_column(Text)
+    route_polyline: Mapped[str | None] = mapped_column(Text)
+    elevation_gain_m: Mapped[float | None] = mapped_column(Float)
+    avg_hr: Mapped[int | None] = mapped_column(Integer)
+    splits: Mapped[list[int] | None] = mapped_column(JSON)
+    workout_id: Mapped[str | None] = mapped_column(
+        ForeignKey("planned_workouts.id", ondelete="SET NULL"), unique=True
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    user: Mapped[User] = relationship(back_populates="runs")
+    workout: Mapped[PlannedWorkout | None] = relationship(back_populates="run")
+
+
+class AuditEvent(db.Model):
+    __tablename__ = "audit_events"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    event: Mapped[str] = mapped_column(String(40))
+    ip: Mapped[str | None] = mapped_column(String(64))
+    user_agent: Mapped[str | None] = mapped_column(String(200))
+    detail: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+    user: Mapped[User | None] = relationship(back_populates="audit_events")

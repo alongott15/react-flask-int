@@ -1,0 +1,115 @@
+"""Account data rights (export / delete), security log, profile and calendar token."""
+
+from __future__ import annotations
+
+import json
+
+from flask import Blueprint, Response, current_app, jsonify
+
+from ..extensions import db, limiter
+from ..models import AuditEvent, iso
+from ..schemas import PasswordConfirmIn, ProfileIn
+from ..security import audit
+from ..security.passwords import verify_password
+from ..security.sessions import current_user, end_current_session, login_required
+from ..security.tokens import hash_token, random_token
+from ..services.gamification import user_today
+from .common import ApiError, parse, plan_dict, profile_dict, run_detail, user_dict
+
+bp = Blueprint("account", __name__, url_prefix="/api")
+
+
+@bp.get("/profile")
+@login_required
+def get_profile():
+    return jsonify(profile_dict(current_user().profile))
+
+
+@bp.patch("/profile")
+@login_required
+def patch_profile():
+    user = current_user()
+    body = parse(ProfileIn)
+    data = body.model_dump(exclude_unset=True)
+    if "display_name" in data and data["display_name"]:
+        user.display_name = data.pop("display_name")
+    data.pop("display_name", None)
+    for key, value in data.items():
+        if value is not None:
+            setattr(user.profile, key, value)
+    db.session.commit()
+    return jsonify(user_dict(user))
+
+
+@bp.get("/account/security-log")
+@login_required
+def security_log():
+    user = current_user()
+    events = db.session.scalars(
+        db.select(AuditEvent).filter_by(user_id=user.id).order_by(AuditEvent.created_at.desc()).limit(50)
+    )
+    return jsonify(
+        {"events": [{"event": e.event, "at": iso(e.created_at), "ip": e.ip, "user_agent": e.user_agent} for e in events]}
+    )
+
+
+@bp.get("/account/export")
+@login_required
+@limiter.limit("10 per hour")
+def export():
+    user = current_user()
+    today = user_today(user)
+    payload = {
+        "format": "parsec-export-v1",
+        "user": user_dict(user),
+        "plans": [plan_dict(p, today) for p in user.plans],
+        "runs": [run_detail(r) for r in sorted(user.runs, key=lambda r: r.started_at)],
+    }
+    audit.record("data_exported", user.id)
+    db.session.commit()
+    return Response(
+        json.dumps(payload, indent=2),
+        mimetype="application/json",
+        headers={"Content-Disposition": 'attachment; filename="parsec-export.json"'},
+    )
+
+
+@bp.post("/account/delete")
+@login_required
+@limiter.limit("5 per hour")
+def delete_account():
+    user = current_user()
+    body = parse(PasswordConfirmIn)
+    if not verify_password(user.password_hash, body.password):
+        audit.record("account_delete_denied", user.id)
+        db.session.commit()
+        raise ApiError(403, "invalid_password", "Password is incorrect.")
+    end_current_session()
+    db.session.delete(user)
+    db.session.commit()
+    return jsonify({"ok": True})
+
+
+@bp.post("/account/calendar")
+@login_required
+@limiter.limit("10 per hour")
+def create_calendar_token():
+    user = current_user()
+    token = random_token(32)
+    user.calendar_token_hash = hash_token(token)
+    audit.record("calendar_token_created", user.id)
+    db.session.commit()
+    origin = current_app.config["APP_ORIGIN"].rstrip("/")
+    https_url = f"{origin}/cal/{token}.ics"
+    webcal = https_url.replace("https://", "webcal://", 1).replace("http://", "webcal://", 1)
+    return jsonify({"url": https_url, "webcal_url": webcal})
+
+
+@bp.delete("/account/calendar")
+@login_required
+def revoke_calendar_token():
+    user = current_user()
+    user.calendar_token_hash = None
+    audit.record("calendar_token_revoked", user.id)
+    db.session.commit()
+    return jsonify({"ok": True})
