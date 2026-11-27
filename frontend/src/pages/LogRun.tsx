@@ -5,7 +5,7 @@ import { api, ApiError, errorMessage, NetworkError } from "../lib/api";
 import { distLabel, isoDate, missionTarget, toKm, uuid } from "../lib/format";
 import { enqueueRun } from "../lib/offline";
 import { useInvalidateGame, useMission, usePlan } from "../lib/queries";
-import type { Reward, RunSaveResponse } from "../lib/types";
+import { rewardTitle, type Reward, type RunSaveResponse } from "../lib/types";
 import { RewardModal } from "../components/Cinematics";
 import { Icon } from "../components/Icon";
 import { Field, Segmented, TopBar, useToast } from "../components/ui";
@@ -41,7 +41,7 @@ export function LogRun() {
   const [missionId, setMissionId] = useState<string>(preselected ?? "auto");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [reward, setReward] = useState<{ reward: Reward; runId: string; mission: boolean } | null>(null);
+  const [reward, setReward] = useState<{ reward: Reward; runId: string; title: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const clientId = useMemo(uuid, []);
 
@@ -59,7 +59,7 @@ export function LogRun() {
     if (res.duplicate) {
       toast("That run was already in your logbook.");
       nav(`/logbook/${res.run.id}`, { replace: true });
-    } else if (res.reward) setReward({ reward: res.reward, runId: res.run.id, mission: Boolean(res.run.workout_id) });
+    } else if (res.reward) setReward({ reward: res.reward, runId: res.run.id, title: rewardTitle(res.mission_status) });
   };
 
   async function submit(e: FormEvent) {
@@ -175,7 +175,7 @@ export function LogRun() {
         </div>
       )}
 
-      <RewardModal reward={reward?.reward ?? null} title={reward?.mission ? "Mission complete" : "Run logged"}
+      <RewardModal reward={reward?.reward ?? null} title={reward?.title ?? "Run logged"}
         onClose={() => nav(reward ? `/logbook/${reward.runId}` : "/", { replace: true })} />
     </main>
   );

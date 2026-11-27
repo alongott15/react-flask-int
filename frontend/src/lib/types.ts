@@ -216,7 +216,16 @@ export interface Reward {
   streak: { current: number; best: number };
 }
 
-export interface RunSaveResponse { run: RunDetail; reward: Reward | null; duplicate: boolean }
+export interface RunSaveResponse {
+  run: RunDetail;
+  reward: Reward | null;
+  duplicate: boolean;
+  mission_status: "completed" | "partial" | "attempted" | null;
+}
+
+export function rewardTitle(status: RunSaveResponse["mission_status"]): string {
+  return status === "completed" ? "Mission complete" : status === "partial" ? "Partial mission" : "Run logged";
+}
 
 export interface Stats {
   weeks: { start: string; km: number; planned_km: number; runs: number }[];

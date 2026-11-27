@@ -13,7 +13,7 @@ from ..models import Plan, PlannedWorkout, Run, User
 from ..schemas import UUID_RE, RunIn, RunPatchIn
 from ..security.sessions import current_user, login_required
 from ..services import lore
-from ..services.gamification import compute_state, diff_states, local_datetime
+from ..services.gamification import completion_ratio, completion_status, compute_state, diff_states, local_datetime
 from ..services.geo import track_stats
 from ..services.gpx import GpxError, parse_gpx
 from .common import ApiError, parse, run_detail, run_summary
@@ -114,7 +114,7 @@ def add_run():
     run, reward, created = create_run(
         user, client_id=body.client_id, started_at=body.started_at, workout_id=body.workout_id, **fields
     )
-    return jsonify({"run": run_detail(run), "reward": reward, "duplicate": not created}), 201 if created else 200
+    return _save_response(run, reward, created)
 
 
 @bp.post("/import")
@@ -154,7 +154,13 @@ def import_gpx():
         avg_hr=parsed.avg_hr,
         notes=parsed.name,
     )
-    return jsonify({"run": run_detail(run), "reward": reward, "duplicate": not created}), 201 if created else 200
+    return _save_response(run, reward, created)
+
+
+def _save_response(run: Run, reward: dict | None, created: bool):
+    status = completion_status(completion_ratio(run.workout, run)) if run.workout else None
+    body = {"run": run_detail(run), "reward": reward, "duplicate": not created, "mission_status": status}
+    return jsonify(body), 201 if created else 200
 
 
 def _owned_run(user: User, rid: str) -> Run:

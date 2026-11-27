@@ -1,0 +1,181 @@
+# PARSEC — a marathon quest across the galaxy
+
+**Parsec** is a personal, gamified marathon-training app for iPhone. It turns a
+6–8 month build-up into a space-opera campaign: every run is a mission, every
+long run is a boss fight, and every training phase is a planet to liberate on
+the way to the capital, Aurelia Prime, where your marathon awaits.
+
+It is built for a runner **coming back after years away**: the plan starts with
+run/walk intervals, grows gently, protects you from doing too much too soon, and
+rewards consistency rather than heroics.
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/dashboard.jpg" width="200" alt="Command deck with today's mission"></td>
+    <td><img src="docs/screenshots/running.jpg" width="200" alt="Live run tracker with interval coaching"></td>
+    <td><img src="docs/screenshots/reward.jpg" width="200" alt="Rewards and achievements after a run"></td>
+    <td><img src="docs/screenshots/galaxy.jpg" width="200" alt="Galaxy map of training phases"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/briefing.jpg" width="200" alt="Plan briefing during onboarding"></td>
+    <td><img src="docs/screenshots/crawl.jpg" width="200" alt="Opening crawl"></td>
+    <td><img src="docs/screenshots/missions.jpg" width="200" alt="Weekly missions"></td>
+    <td><img src="docs/screenshots/welcome.jpg" width="200" alt="Sign-up screen"></td>
+  </tr>
+</table>
+
+> **Health first.** Parsec is not medical advice. After a long break from running,
+> check in with a doctor before starting, and treat pain that changes how you run as
+> a reason to stop and get it looked at — the app will happily let you skip or move missions.
+
+---
+
+## What's inside
+
+### Training that fits a returning runner
+- **Adaptive marathon plan** generated from your starting point (from "starting from zero" to "running regularly"), race date, available days and long-run day.
+- **Foundation → Base → Build → Peak → Taper → Race.** Run/walk first, long runs grow by at most ~15% (≤ 3 km) a week, every 4th week is a cutback, and the last three weeks taper.
+- Long runs are **time-capped (~3h15)** using your 5K time, so a slower runner isn't out for 4+ hours.
+- Optional **pace zones** and a marathon projection from a recent 5K.
+- **Strength sessions** ("Droid Maintenance") on rest days for injury prevention.
+- Move, skip or recalibrate missions when life happens — logged runs and XP are kept.
+
+### The game
+- **Ranks** from Cadet to Grandmaster — plus *Legend of the Long Run* when you finish.
+- **XP** for kilometres and completed missions, **weekly sector bonuses**, and **hyperlane streaks** (weeks in a row hitting ≥ 80% of missions — rest days never break a streak).
+- **30 achievements** (First Steps, Dawn Patrol, Comeback Pilot, Half the Galaxy, Through the Wall, planet liberations…).
+- **BX-42**, your coaching droid, with context-aware messages and daily tips.
+- **Reactor heat**: an acute:chronic workload gauge that warns when this week is far above your 4-week average.
+- **Anti-overtraining by design:** XP per km is capped at 125% of the planned distance, so running further than planned earns nothing extra.
+- Pick your **blade colour** (cyan, emerald, violet, amber, crimson), and it themes the whole UI. An opening crawl starts your campaign.
+
+### Running
+- **Live GPS tracker:** accuracy, jitter and spike filtering; pause-aware segments; rolling and average pace.
+- **Interval coaching:** run/walk and workout timelines with voice cues and 3-2-1 beeps.
+- **Screen wake lock**, plus **crash-safe checkpoints**: if iOS reloads the app mid-run, you can resume.
+- **Manual logging** and **GPX import** (Apple Watch via HealthFit/RunGap, Strava, Garmin…) with route, splits, elevation and heart rate.
+- **Offline outbox:** runs recorded without signal sync automatically later (idempotent).
+- **Holo route maps** drawn locally. There are no third-party map tiles, so your location never leaves your server.
+- **iPhone Calendar subscription** for native mission reminders.
+
+### Security & privacy (see [docs/SECURITY.md](docs/SECURITY.md))
+- **Face ID passkeys (WebAuthn)** and Argon2id passwords with a NIST-style policy.
+- **Server-side sessions** in `httpOnly`, `Secure`, `SameSite`, `__Host-` cookies — no tokens in JavaScript.
+- **CSRF protection:** a double-submit token bound to the session, plus Origin/Sec-Fetch-Site checks.
+- **Strict CSP** (no inline scripts, no third-party origins), HSTS, frame-ancestors none.
+- **Login protection:** per-IP rate limits, per-account exponential lockout, timing-safe responses.
+- **Data isolation:** every query is scoped to your account (IDOR tests included). GPX is parsed with `defusedxml` (XXE/billion-laughs tests included).
+- **Registration closes after the first account** by default — it's *your* base.
+- **Audit:** a security log, session list with remote sign-out, data export and account deletion.
+- **Supply chain:** CI runs ruff, bandit, pip-audit, npm audit, tests and a Docker build; Dependabot keeps dependencies fresh.
+
+---
+
+## Put it on your iPhone
+
+Passkeys, GPS and installable web apps all require **HTTPS**, so Parsec runs on a
+small server you control. Then on your iPhone:
+
+1. Open your Parsec URL in **Safari** → tap **Share** → **Add to Home Screen**.
+2. Launch it from the home screen and **enlist** (the first account becomes yours; sign-ups then close).
+3. **Settings → Add Face ID passkey** for one-tap sign-in.
+4. **Settings → Create calendar link → Add to Calendar** for mission reminders.
+5. Allow **Location** when you first launch a run.
+
+👉 Full step-by-step guide (VPS with automatic HTTPS, or a quick test from your own computer): **[docs/DEPLOY.md](docs/DEPLOY.md)**
+
+---
+
+## Local development
+
+Requirements: Python 3.12+ and Node 22+.
+
+```bash
+# Backend (http://localhost:5000)
+cd backend
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+flask --app wsgi db upgrade
+flask --app wsgi run --port 5000
+
+# Frontend (http://localhost:5173, proxies /api to the backend)
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 and enlist. In development, cookies aren't `Secure` and
+passkeys work on `localhost`.
+
+### Tests & checks
+
+```bash
+cd backend && pytest && ruff check parsec tests && bandit -q -r parsec -c pyproject.toml && pip-audit -r requirements.txt
+cd frontend && npm run typecheck && npm test && npm audit && npm run build
+```
+
+The backend suite (82 tests) covers auth flows, lockout, CSRF/Origin checks, security
+headers, cookie flags, IDOR, plan safety rules, the game engine, GPX attacks, the
+calendar feed, and full passkey registration/login with a software authenticator.
+
+---
+
+## Architecture
+
+```
+iPhone (installed PWA)                     Your server (Docker)
+┌──────────────────────────┐   HTTPS   ┌──────────┐    ┌─────────────────────────────┐
+│ React 19 + TS (Vite)     │ ────────▶ │  Caddy   │──▶ │ Flask API (gunicorn)        │
+│ • GPS tracker, intervals │           │ TLS/HSTS │    │ • sessions, CSRF, passkeys  │
+│ • offline outbox (IDB)   │ ◀──────── │          │ ◀──│ • plan generator            │
+│ • service worker         │  cookies  └──────────┘    │ • game engine (pure fn)     │
+└──────────────────────────┘                           │ • serves the built PWA      │
+                                                       └──────────────┬──────────────┘
+                                                                      │ SQLAlchemy
+                                                                 SQLite (or Postgres)
+```
+
+```
+backend/
+  parsec/
+    api/            auth, passkeys, account, plan, runs, game, calendar endpoints
+    security/       passwords (Argon2id), sessions + CSRF, headers, audit log
+    services/       plan_generator, gamification, lore, geo, gpx, ics
+    models.py       SQLAlchemy models (UUID keys, user-scoped)
+    schemas.py      Pydantic request validation (extra fields forbidden)
+  migrations/       Alembic
+  tests/            pytest suite
+frontend/
+  src/pages/        Welcome, Onboarding, Dashboard, Missions, RunTracker, LogRun, Logbook, Galaxy, Settings
+  src/components/   design system: holo panels, blade bars, droid, planets, emblems, charts, cinematics
+  src/lib/          API client, tracker, intervals, audio, wake lock, offline queue
+deploy/             Caddyfile for automatic HTTPS
+```
+
+### Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `SECRET_KEY` | — (required in prod) | 32+ random characters |
+| `APP_ORIGIN` | `http://localhost:5173` | Public `https://` origin; passkeys are bound to it |
+| `REGISTRATION_MODE` | `first_user` | `first_user`, `invite` (+`INVITE_CODE`), `open`, `closed` |
+| `DATABASE_URL` | SQLite in `backend/instance/` | e.g. `postgresql+psycopg://…` |
+| `TRUSTED_PROXY_COUNT` | `0` | Number of reverse proxies to trust for client IPs (`1` behind Caddy) |
+| `SESSION_IDLE_DAYS` / `SESSION_MAX_DAYS` | `14` / `60` | Session lifetimes |
+| `LOCKOUT_THRESHOLD` | `5` | Failed logins before exponential lockout |
+| `RATELIMIT_STORAGE_URI` | `memory://` | Use `redis://…` if you run several workers |
+
+Production refuses to start with a weak secret, a non-HTTPS origin or insecure cookies.
+
+---
+
+## Known limits (honest notes)
+
+- **Background GPS on iPhone:** iOS pauses web apps when the screen locks. Parsec keeps the screen awake during runs (wake lock) and checkpoints the run so it can resume, but for fully locked-screen tracking, record on your Apple Watch and **import the GPX**.
+- **Apple Health** isn't reachable from a web app; GPX import is the bridge.
+- **Push notifications** aren't implemented; the private **calendar subscription** gives native reminders instead.
+
+---
+
+*Parsec is an original, fan-inspired project. All names, characters, planets and artwork
+in the app are original; it is not affiliated with or endorsed by Lucasfilm or Disney.*

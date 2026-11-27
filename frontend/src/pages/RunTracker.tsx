@@ -10,7 +10,7 @@ import { clearActiveRun, enqueueRun, loadActiveRun, saveActiveRun } from "../lib
 import { isIOS } from "../lib/platform";
 import { useDashboard, useInvalidateGame, useMission } from "../lib/queries";
 import { RunTracker as Tracker, type TrackerSnapshot } from "../lib/tracker";
-import type { Mission, Reward, RunSaveResponse } from "../lib/types";
+import { rewardTitle, type Mission, type Reward, type RunSaveResponse } from "../lib/types";
 import { acquireWakeLock, releaseWakeLock, wakeLockSupported } from "../lib/wakelock";
 import { BladeBar } from "../components/BladeBar";
 import { Hyperspace, RewardModal } from "../components/Cinematics";
@@ -54,7 +54,7 @@ export function RunTracker() {
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [missionId, setMissionId] = useState<string | null>(params.get("mission"));
-  const [reward, setReward] = useState<{ reward: Reward; runId: string; mission: boolean } | null>(null);
+  const [reward, setReward] = useState<{ reward: Reward; runId: string; title: string } | null>(null);
   const [jump, setJump] = useState(false);
 
   // Summary form
@@ -232,7 +232,7 @@ export function RunTracker() {
       await clearActiveRun();
       await invalidate();
       qc.removeQueries({ queryKey: ["mission"] });
-      if (res.reward) setReward({ reward: res.reward, runId: res.run.id, mission: Boolean(res.run.workout_id) });
+      if (res.reward) setReward({ reward: res.reward, runId: res.run.id, title: rewardTitle(res.mission_status) });
       else nav(`/logbook/${res.run.id}`, { replace: true });
     } catch (e) {
       if (e instanceof NetworkError) {
@@ -310,7 +310,7 @@ export function RunTracker() {
         </Modal>
         <RewardModal
           reward={reward?.reward ?? null}
-          title={reward?.mission ? "Mission complete" : "Run logged"}
+          title={reward?.title ?? "Run logged"}
           onClose={() => nav(reward ? `/logbook/${reward.runId}` : "/", { replace: true })}
         />
       </main>

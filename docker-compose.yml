@@ -1,0 +1,42 @@
+# Production stack: Parsec app + Caddy (automatic HTTPS via Let's Encrypt).
+# 1) cp .env.example .env and fill it in   2) docker compose up -d --build
+services:
+  app:
+    build: .
+    image: parsec:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PARSEC_ENV: production
+      TRUSTED_PROXY_COUNT: "1"        # Caddy is the only proxy; trust exactly one X-Forwarded-For hop
+      DATABASE_URL: sqlite:////data/parsec.db
+    volumes:
+      - parsec-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      PARSEC_DOMAIN: ${PARSEC_DOMAIN:?Set PARSEC_DOMAIN in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  parsec-data:
+  caddy-data:
+  caddy-config:

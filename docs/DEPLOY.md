@@ -1,0 +1,79 @@
+# Deploying Parsec and installing it on your iPhone
+
+Parsec needs **HTTPS on a real domain**: iOS only allows passkeys (Face ID), GPS
+and home-screen web apps on secure origins. Pick one of the options below.
+
+> Passkeys are bound to the domain in `APP_ORIGIN`. If you change domains later,
+> sign in with your password and add a new passkey.
+
+---
+
+## Option A — Small VPS with Docker + automatic HTTPS (recommended)
+
+Any 1 vCPU / 1 GB Linux server works (Hetzner, DigitalOcean, Linode, Oracle free tier…).
+The container runs as UID 10001, so a platform that mounts volumes owned by root needs
+the volume made writable for that user.
+
+1. **Point a domain at the server.** Create an `A` (and optionally `AAAA`) DNS record,
+   e.g. `parsec.yourdomain.com → <server IP>`.
+2. **Install Docker** on the server: <https://docs.docker.com/engine/install/>.
+3. **Get the code and configure it:**
+   ```bash
+   git clone <this repo> parsec && cd parsec
+   cp .env.example .env
+   python3 -c "import secrets; print(secrets.token_urlsafe(48))"   # paste as SECRET_KEY
+   nano .env    # set PARSEC_DOMAIN, APP_ORIGIN=https://<same domain>, SECRET_KEY
+   ```
+4. **Start it:**
+   ```bash
+   docker compose up -d --build
+   docker compose logs -f app     # wait for "Listening at: http://0.0.0.0:8000"
+   ```
+   Caddy obtains a Let's Encrypt certificate automatically. Ports 80 and 443 must be open.
+5. **Firewall:** allow only 22 (SSH), 80 and 443. Use SSH keys and disable password SSH logins.
+
+**Updating:** `git pull && docker compose up -d --build` (migrations run automatically).
+
+**Backups (do this!):** the database lives in the `parsec-data` volume.
+```bash
+# Consistent online snapshot (safe while the app runs), then copy it off the server
+docker compose exec app python -c "import sqlite3; s=sqlite3.connect('/data/parsec.db'); d=sqlite3.connect('/data/backup.db'); s.backup(d); d.close()"
+docker compose exec -T app cat /data/backup.db > parsec-backup-$(date +%F).db
+```
+You can also download everything as JSON from **Settings → Export all data**.
+
+**Locked out?** `docker compose exec app flask --app wsgi unlock-user you@example.com`
+
+---
+
+## Option B — Quick test from your own computer
+
+Run the stack locally and expose it through an HTTPS tunnel, such as
+[Tailscale Funnel](https://tailscale.com/kb/1223/funnel) or
+[Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/).
+Set `APP_ORIGIN` to the tunnel's `https://` URL and run the Docker image with
+`TRUSTED_PROXY_COUNT=1`. This is handy for a trial, but your runs only sync while
+your computer is on, so use Option A for daily training.
+
+---
+
+## On your iPhone
+
+1. Open your Parsec URL in **Safari** (not Chrome; iOS only installs web apps from Safari).
+2. Tap **Share** (square with arrow) → **Add to Home Screen** → **Add**.
+3. Open **Parsec** from the home screen and **Enlist**. The first account becomes the
+   owner, and registration then closes automatically (`REGISTRATION_MODE=first_user`).
+4. **Face ID:** Settings → *Add Face ID passkey* → confirm your password → approve.
+   From now on, tap *Sign in with Face ID*.
+5. **Reminders:** Settings → choose your mission time → *Create calendar link* →
+   *Add to Calendar* → *Subscribe*. Missions appear in the iOS Calendar with an alert
+   15 minutes before. The link is secret; revoke it in Settings if it ever leaks.
+6. **Location:** allow location access the first time you launch a run. If you denied it:
+   iPhone Settings → Privacy & Security → Location Services → Safari Websites → *While Using*.
+7. **During runs:** keep Parsec on screen. It keeps the display awake automatically
+   (iOS 18.4+). On older iOS, set Auto-Lock to *Never* while running.
+
+### Using an Apple Watch instead
+Record the run in the Workout app, export it as GPX (HealthFit, RunGap, or Strava's
+website), save it to Files, then open **Log a run → Import GPX** in Parsec. The import
+matches the day's mission automatically, and importing the same file twice is harmless.
