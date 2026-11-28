@@ -1,6 +1,8 @@
 # REBEL RUN — a marathon quest across the galaxy
 
-**Rebel Run** is a personal, gamified marathon-training app for iPhone. It turns a
+**Rebel Run** is a personal, gamified marathon-training app for iPhone — a **native
+SwiftUI app** (with background GPS, Live Activities and Apple Health) plus a web app
+that works anywhere, both backed by your own secure server. It turns a
 6–8 month build-up into a space-opera campaign. The galaxy is ruled by the
 *Dominion of Stillness*, which jams every transmission, so the Rebellion carries
 its messages on foot — and you are its newest courier. Every run is a mission,
@@ -108,8 +110,17 @@ rewards consistency rather than heroics.
 
 ## Put it on your iPhone
 
-Passkeys, GPS and installable web apps all require **HTTPS**, so Rebel Run runs on a
-small server you control. Then on your iPhone:
+Rebel Run runs on a small server you control (passkeys, GPS and secure cookies need **HTTPS**).
+👉 Step-by-step server guide: **[docs/DEPLOY.md](docs/DEPLOY.md)**. Then choose:
+
+### Native iPhone app (recommended)
+
+Tracks with the screen locked, shows your run on the Lock Screen and Dynamic Island,
+saves runs to Apple Health and imports Apple Watch runs.
+👉 **[ios/README.md](ios/README.md)** — install with Xcode and a free Apple ID, sideload the
+unsigned IPA that CI builds, or ship it through TestFlight.
+
+### Web app (no install)
 
 1. Open your Rebel Run URL in **Safari** → tap **Share** → **Add to Home Screen**.
 2. Launch it from the home screen and **enlist** (the first account becomes yours; sign-ups then close).
@@ -117,7 +128,7 @@ small server you control. Then on your iPhone:
 4. **Settings → Create calendar link → Add to Calendar** for mission reminders.
 5. Allow **Location** when you first launch a run.
 
-👉 Full step-by-step guide (VPS with automatic HTTPS, or a quick test from your own computer): **[docs/DEPLOY.md](docs/DEPLOY.md)**
+Both apps share the same account, plan, logbook and hangar.
 
 ---
 
@@ -147,20 +158,23 @@ passkeys work on `localhost`.
 ```bash
 cd backend && pytest && ruff check rebelrun tests && bandit -q -r rebelrun -c pyproject.toml && pip-audit -r requirements.txt
 cd frontend && npm run typecheck && npm test && npm audit && npm run build
+cd ios && xcodegen generate && xcodebuild test -scheme RebelRun -destination 'platform=iOS Simulator,name=iPhone 16 Pro'
 ```
 
-The backend suite (111 tests) covers auth flows, lockout, CSRF/Origin checks, security
+The backend suite (115 tests) covers auth flows, lockout, CSRF/Origin checks, security
 headers, cookie flags, IDOR, plan safety rules, the game engine, hangar purchase rules,
 recovery advice, the Spotify OAuth/PKCE flow and proxy, GPX attacks, the calendar feed, and full passkey registration/login
 with a software authenticator. Frontend tests cover intervals, formatting, geometry
-and story progression.
+and story progression. The iOS suite decodes JSON captured from the real API, checks the
+GPS filter, intervals, story order and the Keychain cookie jar, and a UI test tours the
+whole native app against a live local server on CI.
 
 ---
 
 ## Architecture
 
 ```
-iPhone (installed PWA)                     Your server (Docker)
+iPhone app (SwiftUI) or PWA                Your server (Docker)
 ┌──────────────────────────┐   HTTPS   ┌──────────┐    ┌─────────────────────────────┐
 │ React 19 + TS (Vite)     │ ────────▶ │  Caddy   │──▶ │ Flask API (gunicorn)        │
 │ • GPS tracker, intervals │           │ TLS/HSTS │    │ • sessions, CSRF, passkeys  │
@@ -186,6 +200,7 @@ frontend/
   src/pages/        Welcome, Onboarding, Dashboard, Missions, RunTracker, LogRun, Logbook, Galaxy, Settings
   src/components/   design system: holo panels, blade bars, droid, portraits, ships, planets, emblems, charts, cinematics
   src/lib/          API client, tracker, intervals, crew & story, audio voices, wake lock, offline queue
+ios/                native SwiftUI app (XcodeGen project, Live Activity widget, unit + UI tests) — see ios/README.md
 deploy/             Caddyfile for automatic HTTPS
 ```
 
@@ -202,6 +217,7 @@ deploy/             Caddyfile for automatic HTTPS
 | `LOCKOUT_THRESHOLD` | `5` | Failed logins before exponential lockout |
 | `RATELIMIT_STORAGE_URI` | `memory://` | Use `redis://…` if you run several workers |
 | `SPOTIFY_CLIENT_ID` | — | Optional: enables mission soundtracks (see docs/DEPLOY.md) |
+| `APPLE_APP_IDS` | — | Optional: `TEAMID.bundle.id` list so the iPhone app can use passkeys (see ios/README.md) |
 
 Production refuses to start with a weak secret, a non-HTTPS origin or insecure cookies.
 
@@ -209,9 +225,11 @@ Production refuses to start with a weak secret, a non-HTTPS origin or insecure c
 
 ## Known limits (honest notes)
 
-- **Background GPS on iPhone:** iOS pauses web apps when the screen locks. Rebel Run keeps the screen awake during runs (wake lock) and checkpoints the run so it can resume, but for fully locked-screen tracking, record on your Apple Watch and **import the GPX**.
-- **Apple Health** isn't reachable from a web app; GPX import is the bridge.
-- **Push notifications** aren't implemented; the private **calendar subscription** gives native reminders instead.
+- **Web app on iPhone:** iOS pauses web apps when the screen locks, so the PWA keeps the screen awake during runs. The **native app** has no such limit (background location, Live Activity).
+- **Apple Health** is native-app only; the web app uses GPX import as the bridge.
+- **Passkeys in the native app** need a paid Apple Developer account (Associated Domains); password sign-in works with a free account.
+- **Sideloaded builds** signed with a free Apple ID expire every 7 days (re-run from Xcode or let AltStore refresh).
+- **Push notifications** aren't implemented; the native app schedules local mission reminders and both apps offer a private calendar feed.
 
 ---
 

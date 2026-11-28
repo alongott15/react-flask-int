@@ -147,11 +147,12 @@ final class AppTourUITests: XCTestCase {
         app.buttons["Pause"].tap()
         tapWhenReady(app.buttons["Finish run"])
         tapWhenReady(app.buttons["Finish & debrief"])
-        let distance = app.textFields.firstMatch
         XCTAssertTrue(app.staticTexts["Debrief"].waitForExistence(timeout: 10))
+        app.buttons["4"].firstMatch.tap()          // effort, before the keyboard is up
+        let distance = app.textFields.firstMatch
         distance.tap()
         distance.typeText("0.15")
-        app.buttons["4"].firstMatch.tap()
+        tapWhenReady(app.toolbars.buttons["Done"].exists ? app.toolbars.buttons["Done"] : app.buttons["Done"].firstMatch)
         snap("debrief")
         app.swipeUp()
         tapWhenReady(app.buttons["Save to logbook"])

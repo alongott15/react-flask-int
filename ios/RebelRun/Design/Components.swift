@@ -194,7 +194,7 @@ struct BladeBar: View {
                 Capsule().fill(Color.white.opacity(0.07))
                 Capsule()
                     .fill(LinearGradient(colors: [c.opacity(0.75), c, .white.opacity(0.9)], startPoint: .leading, endPoint: .trailing))
-                    .frame(width: max(height, g.size.width * min(1, max(0, value))))
+                    .frame(width: max(height, g.size.width * CGFloat(min(1, max(0, value)))))
                     .shadow(color: c.opacity(0.8), radius: 6)
                     .opacity(value <= 0 ? 0 : 1)
             }
@@ -373,6 +373,19 @@ struct HoloField: ViewModifier {
 
 extension View {
     func holoField() -> some View { modifier(HoloField()) }
+
+    /// Adds a "Done" button above the keyboard (number pads have no return key).
+    func keyboardDoneButton() -> some View {
+        toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") {
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                }
+                .font(AppFont.body(16, .semibold))
+            }
+        }
+    }
 }
 
 /// A row of 1…n tappable rating pills (RPE, check-in scales).

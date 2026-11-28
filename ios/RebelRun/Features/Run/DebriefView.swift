@@ -64,6 +64,8 @@ struct DebriefView: View {
             .padding(Theme.gutter)
         }
         .scrollDismissesKeyboard(.interactively)
+        .background(SpaceBackground())
+        .keyboardDoneButton()
         .onAppear {
             if distance.isEmpty { distance = t.distanceKm > 0 ? Fmt.dist(t.distanceKm, run.units, digits: 2) : "" }
         }

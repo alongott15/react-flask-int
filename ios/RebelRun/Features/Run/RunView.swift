@@ -21,7 +21,11 @@ struct RunView: View {
                 switch stage {
                 case .launch: launchBay(run)
                 case .live: live(run)
-                case .debrief: DebriefView(run: run) { result in finishSaved(result) } onDiscard: { discard() }
+                case .debrief:
+                    NavigationStack {
+                        DebriefView(run: run) { result in finishSaved(result) } onDiscard: { discard() }
+                            .toolbar(.hidden, for: .navigationBar)
+                    }
                 }
             }
             if let countdown {

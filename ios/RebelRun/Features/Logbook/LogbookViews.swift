@@ -354,6 +354,7 @@ struct LogRunView: View {
             .padding(Theme.gutter)
         }
         .scrollDismissesKeyboard(.interactively)
+        .keyboardDoneButton()
         .screen("Log a run")
         .toolbar {
             if mission == nil { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }

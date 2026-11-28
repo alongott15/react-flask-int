@@ -37,7 +37,8 @@ struct Starfield: View {
                     if y > 1 { y -= 1 }
                     let r = 0.4 + s.z * 1.3
                     let alpha = 0.35 + 0.55 * s.z * (0.75 + 0.25 * sin(t * 1.3 + s.twinkle))
-                    gc.fill(Path(ellipseIn: CGRect(x: s.x * size.width, y: y * size.height, width: r, height: r)),
+                    let w = Double(size.width), h = Double(size.height)
+                    gc.fill(Path(ellipseIn: CGRect(x: s.x * w, y: y * h, width: r, height: r)),
                             with: .color(.white.opacity(alpha)))
                 }
             }

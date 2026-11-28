@@ -108,10 +108,10 @@ struct RankEmblem: View {
 struct Hexagon: Shape {
     func path(in r: CGRect) -> Path {
         var p = Path()
-        let c = CGPoint(x: r.midX, y: r.midY), rad = min(r.width, r.height) / 2
+        let cx = Double(r.midX), cy = Double(r.midY), rad = Double(min(r.width, r.height)) / 2
         for i in 0..<6 {
-            let a = Double(i) * .pi / 3 - .pi / 2
-            let pt = CGPoint(x: c.x + rad * cos(a), y: c.y + rad * sin(a))
+            let a = Double(i) * Double.pi / 3 - Double.pi / 2
+            let pt = CGPoint(x: cx + rad * Foundation.cos(a), y: cy + rad * Foundation.sin(a))
             if i == 0 { p.move(to: pt) } else { p.addLine(to: pt) }
         }
         p.closeSubpath()

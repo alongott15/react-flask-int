@@ -186,8 +186,9 @@ struct HyperspaceView: View {
                     let speed = Double.random(in: 0.6...1.4, using: &gen)
                     let r1 = r0 * (1 + stretch * 3 * speed)
                     let len = (r1 - r0) + 2
-                    let p1 = CGPoint(x: c.x + cos(a) * r1, y: c.y + sin(a) * r1)
-                    let p0 = CGPoint(x: c.x + cos(a) * (r1 - len), y: c.y + sin(a) * (r1 - len))
+                    let cx = Double(c.x), cy = Double(c.y), ca = Foundation.cos(a), sa = Foundation.sin(a)
+                    let p1 = CGPoint(x: cx + ca * r1, y: cy + sa * r1)
+                    let p0 = CGPoint(x: cx + ca * (r1 - len), y: cy + sa * (r1 - len))
                     var path = Path()
                     path.move(to: p0)
                     path.addLine(to: p1)
