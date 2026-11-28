@@ -33,7 +33,7 @@ function readCookie(name: string): string | null {
 }
 
 export function csrfToken(): string {
-  return readCookie("__Host-parsec_csrf") ?? readCookie("parsec_csrf") ?? "";
+  return readCookie("__Host-rebelrun_csrf") ?? readCookie("rebelrun_csrf") ?? "";
 }
 
 interface Options {

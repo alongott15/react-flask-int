@@ -2,8 +2,8 @@ from datetime import date, timedelta
 
 import pytest
 
-from parsec.services.lore import RUN_KINDS
-from parsec.services.plan_generator import MIN_WEEKS, PlanError, PlanParams, compute_paces, generate_plan
+from rebelrun.services.lore import RUN_KINDS
+from rebelrun.services.plan_generator import MIN_WEEKS, PlanError, PlanParams, compute_paces, generate_plan
 
 MONDAY = date(2026, 11, 30)
 

@@ -1,17 +1,17 @@
-# Production stack: Parsec app + Caddy (automatic HTTPS via Let's Encrypt).
+# Production stack: Rebel Run app + Caddy (automatic HTTPS via Let's Encrypt).
 # 1) cp .env.example .env and fill it in   2) docker compose up -d --build
 services:
   app:
     build: .
-    image: parsec:latest
+    image: rebelrun:latest
     restart: unless-stopped
     env_file: .env
     environment:
-      PARSEC_ENV: production
+      REBELRUN_ENV: production
       TRUSTED_PROXY_COUNT: "1"        # Caddy is the only proxy; trust exactly one X-Forwarded-For hop
-      DATABASE_URL: sqlite:////data/parsec.db
+      DATABASE_URL: sqlite:////data/rebelrun.db
     volumes:
-      - parsec-data:/data
+      - rebelrun-data:/data
     read_only: true
     tmpfs:
       - /tmp
@@ -30,13 +30,13 @@ services:
       - "443:443"
       - "443:443/udp"
     environment:
-      PARSEC_DOMAIN: ${PARSEC_DOMAIN:?Set PARSEC_DOMAIN in .env}
+      REBELRUN_DOMAIN: ${REBELRUN_DOMAIN:?Set REBELRUN_DOMAIN in .env}
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
       - caddy-config:/config
 
 volumes:
-  parsec-data:
+  rebelrun-data:
   caddy-data:
   caddy-config:

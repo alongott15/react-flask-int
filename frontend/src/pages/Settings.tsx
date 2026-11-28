@@ -104,7 +104,7 @@ export function Settings() {
       await api("/account/delete", { method: "POST", body: { password: pw } });
       await logout().catch(() => undefined);
       setUser(null);
-      localStorage.removeItem("parsec-has-account");
+      localStorage.removeItem("rebelrun-has-account");
     } catch (e) {
       setErr(errorMessage(e));
       setBusy(false);
@@ -119,7 +119,7 @@ export function Settings() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `parsec-export-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `rebelrun-export-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
     } catch (e) {
@@ -292,12 +292,12 @@ export function Settings() {
         <button className="btn btn--danger btn--block" onClick={() => setModal("delete")}><Icon name="trash" size={18} /> Delete account</button>
       </section>
 
-      <p className="center tiny faint">Parsec v1.0 · Built for one pilot. No trackers, no ads, no third-party maps.</p>
+      <p className="center tiny faint">Rebel Run v1.0 · Built for one pilot. No trackers, no ads, no third-party maps.</p>
 
       <Modal open={modal === "passkey"} onClose={closeModal} label="Add passkey">
         <div className="stack">
           <h2>Add a Face ID passkey</h2>
-          <p className="small dim">Confirm your password, then approve with Face ID. The key stays in your iCloud Keychain — Parsec only stores a public key.</p>
+          <p className="small dim">Confirm your password, then approve with Face ID. The key stays in your iCloud Keychain — Rebel Run only stores a public key.</p>
           <Field label="Name"><input className="input" value={pkName} onChange={(e) => setPkName(e.target.value)} maxLength={60} /></Field>
           <Field label="Current password"><input className="input" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} /></Field>
           {err && <div className="form-error">{err}</div>}

@@ -4,8 +4,8 @@ from datetime import UTC, datetime
 
 import pytest
 
-from parsec import create_app
-from parsec.extensions import db
+from rebelrun import create_app
+from rebelrun.extensions import db
 
 PASSWORD = "nebula-runner-42-kilometres"
 
@@ -19,7 +19,7 @@ class ApiClient:
         self.c.get("/api/auth/config")
 
     def csrf(self) -> str | None:
-        ck = self.c.get_cookie("parsec_csrf")
+        ck = self.c.get_cookie("rebelrun_csrf")
         return ck.value if ck else None
 
     def _h(self, headers):

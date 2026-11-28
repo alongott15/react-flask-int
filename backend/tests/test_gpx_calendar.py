@@ -1,7 +1,7 @@
 import io
 from datetime import UTC, datetime, timedelta
 
-from parsec.services.ics import _fold
+from rebelrun.services.ics import _fold
 
 GPX_TMPL = """<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="test" xmlns="http://www.topografix.com/GPX/1/1"

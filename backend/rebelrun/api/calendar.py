@@ -40,5 +40,5 @@ def feed(token: str):
     return Response(
         body,
         mimetype="text/calendar",
-        headers={"Content-Disposition": 'inline; filename="parsec.ics"', "X-Robots-Tag": "noindex"},
+        headers={"Content-Disposition": 'inline; filename="rebelrun.ics"', "X-Robots-Tag": "noindex"},
     )

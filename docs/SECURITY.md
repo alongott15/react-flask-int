@@ -1,6 +1,6 @@
 # Security design
 
-Parsec stores health-adjacent personal data (GPS routes reveal where you live and
+Rebel Run stores health-adjacent personal data (GPS routes reveal where you live and
 when you're out), so it is built defensively even though it is a personal app.
 
 ## Threat model
@@ -37,6 +37,6 @@ when you're out), so it is built defensively even though it is a personal app.
 - [ ] `SECRET_KEY` is a fresh 48-character random value, stored only in `.env` (never committed).
 - [ ] `APP_ORIGIN` is your exact `https://` domain.
 - [ ] Server firewall allows only 22, 80 and 443; SSH uses keys only.
-- [ ] Backups of the `parsec-data` volume are scheduled and tested.
+- [ ] Backups of the `rebelrun-data` volume are scheduled and tested.
 - [ ] A Face ID passkey is added and the password is a unique passphrase (use iCloud Keychain).
 - [ ] Dependabot PRs and CI results are reviewed and merged regularly.

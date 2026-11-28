@@ -28,9 +28,9 @@ jobs:
           cache-dependency-path: backend/requirements*.txt
       - run: pip install -r requirements-dev.txt
       - name: Ruff
-        run: ruff check parsec tests
+        run: ruff check rebelrun tests
       - name: Bandit (static security analysis)
-        run: bandit -q -r parsec -c pyproject.toml
+        run: bandit -q -r rebelrun -c pyproject.toml
       - name: pip-audit (known vulnerabilities)
         run: pip-audit -r requirements.txt
       - name: Tests
@@ -70,6 +70,6 @@ jobs:
         with:
           context: .
           push: false
-          tags: parsec:ci
+          tags: rebelrun:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max

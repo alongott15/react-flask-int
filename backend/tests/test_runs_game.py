@@ -1,8 +1,8 @@
 from datetime import UTC, date, datetime, timedelta
 
-from parsec.extensions import db
-from parsec.models import User
-from parsec.services.geo import decode_polyline, encode_polyline, haversine_m, is_negative_split, track_stats
+from rebelrun.extensions import db
+from rebelrun.models import User
+from rebelrun.services.geo import decode_polyline, encode_polyline, haversine_m, is_negative_split, track_stats
 
 
 def _today_run_mission(plan):
@@ -125,7 +125,7 @@ def test_export_and_delete_account(app, auth_client):
     auth_client.make_plan(race_date="auto")
     auth_client.log_run(km=5)
     exp = auth_client.get("/api/account/export")
-    assert exp.status_code == 200 and exp.json["format"] == "parsec-export-v1" and len(exp.json["runs"]) == 1
+    assert exp.status_code == 200 and exp.json["format"] == "rebelrun-export-v1" and len(exp.json["runs"]) == 1
     assert auth_client.post("/api/account/delete", json={"password": "wrong-password-xx"}).status_code == 403
     assert auth_client.post("/api/account/delete", json={"password": "nebula-runner-42-kilometres"}).status_code == 200
     assert db.session.scalar(db.select(User)) is None

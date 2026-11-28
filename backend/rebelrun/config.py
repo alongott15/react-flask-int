@@ -32,7 +32,7 @@ class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "")
 
     SQLALCHEMY_DATABASE_URI = os.environ.get(
-        "DATABASE_URL", f"sqlite:///{BASE_DIR / 'instance' / 'parsec.db'}"
+        "DATABASE_URL", f"sqlite:///{BASE_DIR / 'instance' / 'rebelrun.db'}"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
@@ -40,17 +40,17 @@ class Config:
     # Upload / body size cap (GPX files are the largest payloads).
     MAX_CONTENT_LENGTH = 6 * 1024 * 1024
 
-    # Public origin the app is served from, e.g. https://parsec.example.com.
+    # Public origin the app is served from, e.g. https://rebelrun.example.com.
     # Used for WebAuthn (passkeys), Origin checks and calendar feed links.
     APP_ORIGIN = os.environ.get("APP_ORIGIN", "http://localhost:5173")
     # Extra allowed origins (comma separated), e.g. the Vite dev server.
     EXTRA_ORIGINS = [o.strip() for o in os.environ.get("EXTRA_ORIGINS", "").split(",") if o.strip()]
-    WEBAUTHN_RP_NAME = os.environ.get("WEBAUTHN_RP_NAME", "Parsec")
+    WEBAUTHN_RP_NAME = os.environ.get("WEBAUTHN_RP_NAME", "Rebel Run")
 
     # Cookies
     COOKIE_SECURE = _bool("COOKIE_SECURE", True)
-    SESSION_COOKIE_NAME_BASE = "parsec_session"
-    CSRF_COOKIE_NAME_BASE = "parsec_csrf"
+    SESSION_COOKIE_NAME_BASE = "rebelrun_session"
+    CSRF_COOKIE_NAME_BASE = "rebelrun_csrf"
     SESSION_IDLE_TIMEOUT = timedelta(days=_int("SESSION_IDLE_DAYS", 14))
     SESSION_ABSOLUTE_LIFETIME = timedelta(days=_int("SESSION_MAX_DAYS", 60))
 

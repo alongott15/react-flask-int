@@ -1,6 +1,6 @@
-# PARSEC — a marathon quest across the galaxy
+# REBEL RUN — a marathon quest across the galaxy
 
-**Parsec** is a personal, gamified marathon-training app for iPhone. It turns a
+**Rebel Run** is a personal, gamified marathon-training app for iPhone. It turns a
 6–8 month build-up into a space-opera campaign: every run is a mission, every
 long run is a boss fight, and every training phase is a planet to liberate on
 the way to the capital, Aurelia Prime, where your marathon awaits.
@@ -24,7 +24,7 @@ rewards consistency rather than heroics.
   </tr>
 </table>
 
-> **Health first.** Parsec is not medical advice. After a long break from running,
+> **Health first.** Rebel Run is not medical advice. After a long break from running,
 > check in with a doctor before starting, and treat pain that changes how you run as
 > a reason to stop and get it looked at — the app will happily let you skip or move missions.
 
@@ -73,10 +73,10 @@ rewards consistency rather than heroics.
 
 ## Put it on your iPhone
 
-Passkeys, GPS and installable web apps all require **HTTPS**, so Parsec runs on a
+Passkeys, GPS and installable web apps all require **HTTPS**, so Rebel Run runs on a
 small server you control. Then on your iPhone:
 
-1. Open your Parsec URL in **Safari** → tap **Share** → **Add to Home Screen**.
+1. Open your Rebel Run URL in **Safari** → tap **Share** → **Add to Home Screen**.
 2. Launch it from the home screen and **enlist** (the first account becomes yours; sign-ups then close).
 3. **Settings → Add Face ID passkey** for one-tap sign-in.
 4. **Settings → Create calendar link → Add to Calendar** for mission reminders.
@@ -110,7 +110,7 @@ passkeys work on `localhost`.
 ### Tests & checks
 
 ```bash
-cd backend && pytest && ruff check parsec tests && bandit -q -r parsec -c pyproject.toml && pip-audit -r requirements.txt
+cd backend && pytest && ruff check rebelrun tests && bandit -q -r rebelrun -c pyproject.toml && pip-audit -r requirements.txt
 cd frontend && npm run typecheck && npm test && npm audit && npm run build
 ```
 
@@ -137,7 +137,7 @@ iPhone (installed PWA)                     Your server (Docker)
 
 ```
 backend/
-  parsec/
+  rebelrun/
     api/            auth, passkeys, account, plan, runs, game, calendar endpoints
     security/       passwords (Argon2id), sessions + CSRF, headers, audit log
     services/       plan_generator, gamification, lore, geo, gpx, ics
@@ -171,11 +171,11 @@ Production refuses to start with a weak secret, a non-HTTPS origin or insecure c
 
 ## Known limits (honest notes)
 
-- **Background GPS on iPhone:** iOS pauses web apps when the screen locks. Parsec keeps the screen awake during runs (wake lock) and checkpoints the run so it can resume, but for fully locked-screen tracking, record on your Apple Watch and **import the GPX**.
+- **Background GPS on iPhone:** iOS pauses web apps when the screen locks. Rebel Run keeps the screen awake during runs (wake lock) and checkpoints the run so it can resume, but for fully locked-screen tracking, record on your Apple Watch and **import the GPX**.
 - **Apple Health** isn't reachable from a web app; GPX import is the bridge.
 - **Push notifications** aren't implemented; the private **calendar subscription** gives native reminders instead.
 
 ---
 
-*Parsec is an original, fan-inspired project. All names, characters, planets and artwork
+*Rebel Run is an original, fan-inspired project. All names, characters, planets and artwork
 in the app are original; it is not affiliated with or endorsed by Lucasfilm or Disney.*

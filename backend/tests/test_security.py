@@ -2,8 +2,8 @@ from datetime import UTC, datetime
 
 import pytest
 
-from parsec import create_app
-from parsec.config import ProductionConfig, TestingConfig, validate_production
+from rebelrun import create_app
+from rebelrun.config import ProductionConfig, TestingConfig, validate_production
 
 
 def test_csrf_required_for_mutations(auth_client):
@@ -16,7 +16,7 @@ def test_csrf_required_for_mutations(auth_client):
 def test_csrf_token_bound_to_session(app, auth_client):
     # An attacker who plants their own csrf cookie+header pair still fails: the
     # token must match the one bound to the victim's server-side session.
-    auth_client.c.set_cookie("parsec_csrf", "attacker-token")
+    auth_client.c.set_cookie("rebelrun_csrf", "attacker-token")
     r = auth_client.c.post("/api/auth/logout", headers={"X-CSRF-Token": "attacker-token"})
     assert r.status_code == 403
 
@@ -53,7 +53,7 @@ def test_secure_cookie_mode_uses_host_prefix(app):
     c = app.test_client()
     r = c.get("/api/auth/config")
     cookie = r.headers["Set-Cookie"]
-    assert cookie.startswith("__Host-parsec_csrf=") and "Secure" in cookie
+    assert cookie.startswith("__Host-rebelrun_csrf=") and "Secure" in cookie
 
 
 def test_requires_auth(client):
@@ -79,7 +79,7 @@ def test_non_json_rejected(auth_client):
 def test_production_refuses_insecure_config(monkeypatch):
     cfg = ProductionConfig()
     cfg.SECRET_KEY = "short"
-    cfg.APP_ORIGIN = "http://parsec.example.com"
+    cfg.APP_ORIGIN = "http://rebelrun.example.com"
     with pytest.raises(RuntimeError) as exc:
         validate_production(cfg)
     assert "SECRET_KEY" in str(exc.value) and "https" in str(exc.value)
@@ -87,7 +87,7 @@ def test_production_refuses_insecure_config(monkeypatch):
 
 def test_production_app_boots_with_secure_config(monkeypatch, tmp_path):
     monkeypatch.setattr(ProductionConfig, "SECRET_KEY", "x" * 48)
-    monkeypatch.setattr(ProductionConfig, "APP_ORIGIN", "https://parsec.example.com")
+    monkeypatch.setattr(ProductionConfig, "APP_ORIGIN", "https://rebelrun.example.com")
     monkeypatch.setattr(ProductionConfig, "SQLALCHEMY_DATABASE_URI", f"sqlite:///{tmp_path / 'p.db'}")
     app = create_app("production")
     r = app.test_client().get("/api/health")

@@ -9,7 +9,7 @@ import { createStore, del, get, set } from "idb-keyval";
 import { api, ApiError, NetworkError } from "./api";
 import type { RunSaveResponse } from "./types";
 
-const store = createStore("parsec", "kv");
+const store = createStore("rebelrun", "kv");
 const OUTBOX = "outbox";
 const ACTIVE = "active-run";
 

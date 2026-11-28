@@ -35,7 +35,7 @@ function UpdateBanner() {
   return (
     <div className="update-banner">
       <Icon name="download" size={18} />
-      <span className="grow">A new version of Parsec is ready.</span>
+      <span className="grow">A new version of Rebel Run is ready.</span>
       <button className="btn btn--primary btn--sm" onClick={applyUpdate}>Update</button>
     </div>
   );

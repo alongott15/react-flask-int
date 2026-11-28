@@ -13,7 +13,7 @@ MIN_LENGTH = 12
 MAX_LENGTH = 128  # bounded to avoid hashing DoS with huge inputs
 
 _hasher = PasswordHasher()  # argon2id, RFC 9106 low-memory profile defaults
-_DUMMY_HASH = _hasher.hash("parsec-dummy-password-for-constant-time")
+_DUMMY_HASH = _hasher.hash("rebelrun-dummy-password-for-constant-time")
 
 # A small blocklist of common long passwords (short ones already fail MIN_LENGTH),
 # including theme-related phrases attackers would try first against this app.
@@ -26,7 +26,8 @@ _BLOCKLIST = {
     "princess1234", "superman1234", "batman123456", "starwars1234", "starwars12345",
     "starwars1977", "maytheforcebewithyou", "maytheforcebewithyou1", "darthvader123",
     "skywalker123", "lukeskywalker", "millenniumfalcon", "marathon2026", "marathon2027",
-    "marathon1234", "running12345", "runner123456", "parsec123456", "parsecparsec",
+    "marathon1234", "running12345", "runner123456", "parsec123456", "parsecparsec", "rebelrun1234", "rebelrun12345", "rebelrunrebelrun",
+    "rebelalliance", "rebelalliance1", "rebelscum1234",
     "correcthorsebatterystaple", "passw0rd1234", "p@ssw0rd1234", "p@ssword1234",
 }
 

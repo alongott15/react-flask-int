@@ -45,7 +45,7 @@ export function Welcome({ mode }: { mode: "login" | "register" }) {
     // First visit to a fresh install: send the pilot straight to enlistment.
     let known = false;
     try {
-      known = localStorage.getItem("parsec-has-account") === "1";
+      known = localStorage.getItem("rebelrun-has-account") === "1";
     } catch {
       /* storage unavailable (private mode) */
     }
@@ -54,7 +54,7 @@ export function Welcome({ mode }: { mode: "login" | "register" }) {
 
   const done = (u: User) => {
     try {
-      localStorage.setItem("parsec-has-account", "1");
+      localStorage.setItem("rebelrun-has-account", "1");
     } catch {
       /* storage may be unavailable */
     }
@@ -103,7 +103,7 @@ export function Welcome({ mode }: { mode: "login" | "register" }) {
     <main className="page page--bare welcome">
       <div className="welcome__hero">
         <DroidBot size={84} mood="happy" />
-        <h1 className="logo">PARSEC</h1>
+        <h1 className="logo">REBEL<span>RUN</span></h1>
         <p className="dim">A marathon quest across the galaxy.</p>
       </div>
 
@@ -162,7 +162,7 @@ export function Welcome({ mode }: { mode: "login" | "register" }) {
         )}
       </p>
       <p className="center tiny faint">
-        <Icon name="lock" size={12} className="inline-icon" /> Your training data lives only on your own Parsec base.
+        <Icon name="lock" size={12} className="inline-icon" /> Your training data lives only on your own Rebel Run base.
       </p>
     </main>
   );

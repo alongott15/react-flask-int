@@ -1,7 +1,7 @@
 from datetime import timedelta
 
-from parsec.extensions import db
-from parsec.models import AuthSession, User, utcnow
+from rebelrun.extensions import db
+from rebelrun.models import AuthSession, User, utcnow
 
 from .conftest import PASSWORD, ApiClient
 
@@ -11,9 +11,9 @@ def test_register_sets_httponly_session_and_me_works(client):
     assert r.status_code == 201
     assert r.json["email"] == "pilot@example.com"
     cookies = r.headers.getlist("Set-Cookie")
-    session_cookie = next(c for c in cookies if c.startswith("parsec_session="))
+    session_cookie = next(c for c in cookies if c.startswith("rebelrun_session="))
     assert "HttpOnly" in session_cookie and "SameSite=Lax" in session_cookie
-    csrf_cookie = next(c for c in cookies if c.startswith("parsec_csrf="))
+    csrf_cookie = next(c for c in cookies if c.startswith("rebelrun_csrf="))
     assert "HttpOnly" not in csrf_cookie and "SameSite=Strict" in csrf_cookie
     me = client.get("/api/auth/me")
     assert me.status_code == 200 and me.json["display_name"] == "Alon"
@@ -23,7 +23,7 @@ def test_password_is_argon2_hashed_and_session_token_hashed(auth_client):
     user = db.session.scalar(db.select(User))
     assert user.password_hash.startswith("$argon2id$")
     assert PASSWORD not in user.password_hash
-    raw = auth_client.c.get_cookie("parsec_session").value
+    raw = auth_client.c.get_cookie("rebelrun_session").value
     sess = db.session.scalar(db.select(AuthSession))
     assert sess.token_hash != raw and len(sess.token_hash) == 64
 
@@ -101,10 +101,10 @@ def test_lockout_after_repeated_failures(app, client):
 
 
 def test_logout_revokes_server_side(app, auth_client):
-    raw = auth_client.c.get_cookie("parsec_session").value
+    raw = auth_client.c.get_cookie("rebelrun_session").value
     assert auth_client.post("/api/auth/logout").status_code == 200
     replay = app.test_client()
-    replay.set_cookie("parsec_session", raw)
+    replay.set_cookie("rebelrun_session", raw)
     assert replay.get("/api/auth/me").status_code == 401
 
 

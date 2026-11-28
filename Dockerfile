@@ -13,24 +13,24 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    PARSEC_ENV=production \
+    REBELRUN_ENV=production \
     FRONTEND_DIST=/app/frontend/dist \
-    DATABASE_URL=sqlite:////data/parsec.db \
+    DATABASE_URL=sqlite:////data/rebelrun.db \
     HOME=/tmp
 
 WORKDIR /app/backend
 COPY backend/requirements.txt ./
 RUN pip install -r requirements.txt \
- && groupadd --system --gid 10001 parsec \
- && useradd --system --uid 10001 --gid parsec --no-create-home --shell /usr/sbin/nologin parsec \
- && mkdir -p /data && chown parsec:parsec /data
+ && groupadd --system --gid 10001 rebelrun \
+ && useradd --system --uid 10001 --gid rebelrun --no-create-home --shell /usr/sbin/nologin rebelrun \
+ && mkdir -p /data && chown rebelrun:rebelrun /data
 
-COPY backend/parsec ./parsec
+COPY backend/rebelrun ./rebelrun
 COPY backend/migrations ./migrations
 COPY backend/wsgi.py ./
 COPY --from=frontend /src/frontend/dist /app/frontend/dist
 
-USER parsec
+USER rebelrun
 EXPOSE 8000
 VOLUME ["/data"]
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \

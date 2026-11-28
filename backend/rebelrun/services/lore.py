@@ -1,5 +1,5 @@
 """Game world definitions: planets (training phases), ranks, achievements and
-mission briefings. All names are original to Parsec."""
+mission briefings. All names are original to Rebel Run."""
 
 from __future__ import annotations
 

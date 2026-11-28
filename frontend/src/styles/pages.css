@@ -20,7 +20,8 @@ details > summary { cursor: pointer; }
 .welcome { justify-content: center; min-height: 100dvh; padding-top: calc(var(--safe-top) + 24px); }
 .welcome__hero { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; margin-bottom: 6px; }
 .logo {
-  font-family: var(--font-display); font-weight: 800; font-size: 3rem; letter-spacing: .32em; margin-right: -.32em;
+  display: flex; flex-direction: column; align-items: center; line-height: .95;
+  font-family: var(--font-display); font-weight: 800; font-size: 2.9rem; letter-spacing: .3em; margin-right: -.3em;
   color: transparent; -webkit-text-stroke: 1.5px var(--gold);
   text-shadow: 0 0 24px rgba(var(--gold-rgb), .35);
 }
@@ -185,7 +186,7 @@ details > summary { cursor: pointer; }
 }
 @keyframes intro { 0% { opacity: 0; } 18%, 75% { opacity: 1; } 100% { opacity: 0; } }
 .crawl__logo {
-  position: absolute; top: 50%; left: 50%; font-family: var(--font-display); font-weight: 800; font-size: min(24vw, 180px);
+  position: absolute; top: 50%; left: 50%; text-align: center; line-height: .95; font-family: var(--font-display); font-weight: 800; font-size: min(22vw, 170px);
   letter-spacing: .12em; color: transparent; -webkit-text-stroke: 3px var(--gold); white-space: nowrap;
   animation: logo 3.4s ease-in forwards;
 }

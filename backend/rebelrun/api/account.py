@@ -60,7 +60,7 @@ def export():
     user = current_user()
     today = user_today(user)
     payload = {
-        "format": "parsec-export-v1",
+        "format": "rebelrun-export-v1",
         "user": user_dict(user),
         "plans": [plan_dict(p, today) for p in user.plans],
         "runs": [run_detail(r) for r in sorted(user.runs, key=lambda r: r.started_at)],
@@ -70,7 +70,7 @@ def export():
     return Response(
         json.dumps(payload, indent=2),
         mimetype="application/json",
-        headers={"Content-Disposition": 'attachment; filename="parsec-export.json"'},
+        headers={"Content-Disposition": 'attachment; filename="rebelrun-export.json"'},
     )
 
 

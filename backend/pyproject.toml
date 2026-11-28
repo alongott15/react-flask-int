@@ -1,7 +1,7 @@
 [project]
-name = "parsec"
+name = "rebelrun"
 version = "1.0.0"
-description = "Parsec — a gamified marathon quest (API)"
+description = "Rebel Run — a gamified marathon quest (API)"
 requires-python = ">=3.12"
 
 [tool.pytest.ini_options]

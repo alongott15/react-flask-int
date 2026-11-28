@@ -42,7 +42,7 @@ def effective_registration_mode() -> str:
 
 @bp.get("/config")
 def config():
-    return jsonify({"registration": effective_registration_mode(), "app_name": "Parsec"})
+    return jsonify({"registration": effective_registration_mode(), "app_name": "Rebel Run"})
 
 
 @bp.post("/register")
@@ -51,7 +51,7 @@ def register():
     body = parse(RegisterIn)
     mode = effective_registration_mode()
     if mode == "closed":
-        raise ApiError(403, "registration_closed", "Registration is closed on this Parsec base.")
+        raise ApiError(403, "registration_closed", "Registration is closed on this Rebel Run base.")
     if mode == "invite" and not tokens_equal(body.invite_code, current_app.config["INVITE_CODE"]):
         raise ApiError(403, "invalid_invite", "That invite code isn't valid.")
     problems = password_problems(body.password, body.email, body.display_name)

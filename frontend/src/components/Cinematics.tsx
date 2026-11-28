@@ -36,7 +36,7 @@ export function Crawl({ name, ability, raceDate, raceName, weeks, onDone }: {
       {stage === "intro" && (
         <p className="crawl__intro">A short time ago, on a couch not so far away....</p>
       )}
-      {stage === "logo" && <div className="crawl__logo">PARSEC</div>}
+      {stage === "logo" && <div className="crawl__logo">REBEL<br />RUN</div>}
       {stage === "crawl" && (
         <div className={reduced ? "crawl__static" : "crawl__stage"}>
           <div className="crawl__text">

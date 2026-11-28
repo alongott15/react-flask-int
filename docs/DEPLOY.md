@@ -1,6 +1,6 @@
-# Deploying Parsec and installing it on your iPhone
+# Deploying Rebel Run and installing it on your iPhone
 
-Parsec needs **HTTPS on a real domain**: iOS only allows passkeys (Face ID), GPS
+Rebel Run needs **HTTPS on a real domain**: iOS only allows passkeys (Face ID), GPS
 and home-screen web apps on secure origins. Pick one of the options below.
 
 > Passkeys are bound to the domain in `APP_ORIGIN`. If you change domains later,
@@ -15,14 +15,14 @@ The container runs as UID 10001, so a platform that mounts volumes owned by root
 the volume made writable for that user.
 
 1. **Point a domain at the server.** Create an `A` (and optionally `AAAA`) DNS record,
-   e.g. `parsec.yourdomain.com → <server IP>`.
+   e.g. `rebelrun.yourdomain.com → <server IP>`.
 2. **Install Docker** on the server: <https://docs.docker.com/engine/install/>.
 3. **Get the code and configure it:**
    ```bash
-   git clone <this repo> parsec && cd parsec
+   git clone <this repo> rebelrun && cd rebelrun
    cp .env.example .env
    python3 -c "import secrets; print(secrets.token_urlsafe(48))"   # paste as SECRET_KEY
-   nano .env    # set PARSEC_DOMAIN, APP_ORIGIN=https://<same domain>, SECRET_KEY
+   nano .env    # set REBELRUN_DOMAIN, APP_ORIGIN=https://<same domain>, SECRET_KEY
    ```
 4. **Start it:**
    ```bash
@@ -34,11 +34,11 @@ the volume made writable for that user.
 
 **Updating:** `git pull && docker compose up -d --build` (migrations run automatically).
 
-**Backups (do this!):** the database lives in the `parsec-data` volume.
+**Backups (do this!):** the database lives in the `rebelrun-data` volume.
 ```bash
 # Consistent online snapshot (safe while the app runs), then copy it off the server
-docker compose exec app python -c "import sqlite3; s=sqlite3.connect('/data/parsec.db'); d=sqlite3.connect('/data/backup.db'); s.backup(d); d.close()"
-docker compose exec -T app cat /data/backup.db > parsec-backup-$(date +%F).db
+docker compose exec app python -c "import sqlite3; s=sqlite3.connect('/data/rebelrun.db'); d=sqlite3.connect('/data/backup.db'); s.backup(d); d.close()"
+docker compose exec -T app cat /data/backup.db > rebelrun-backup-$(date +%F).db
 ```
 You can also download everything as JSON from **Settings → Export all data**.
 
@@ -59,9 +59,9 @@ your computer is on, so use Option A for daily training.
 
 ## On your iPhone
 
-1. Open your Parsec URL in **Safari** (not Chrome; iOS only installs web apps from Safari).
+1. Open your Rebel Run URL in **Safari** (not Chrome; iOS only installs web apps from Safari).
 2. Tap **Share** (square with arrow) → **Add to Home Screen** → **Add**.
-3. Open **Parsec** from the home screen and **Enlist**. The first account becomes the
+3. Open **Rebel Run** from the home screen and **Enlist**. The first account becomes the
    owner, and registration then closes automatically (`REGISTRATION_MODE=first_user`).
 4. **Face ID:** Settings → *Add Face ID passkey* → confirm your password → approve.
    From now on, tap *Sign in with Face ID*.
@@ -70,10 +70,10 @@ your computer is on, so use Option A for daily training.
    15 minutes before. The link is secret; revoke it in Settings if it ever leaks.
 6. **Location:** allow location access the first time you launch a run. If you denied it:
    iPhone Settings → Privacy & Security → Location Services → Safari Websites → *While Using*.
-7. **During runs:** keep Parsec on screen. It keeps the display awake automatically
+7. **During runs:** keep Rebel Run on screen. It keeps the display awake automatically
    (iOS 18.4+). On older iOS, set Auto-Lock to *Never* while running.
 
 ### Using an Apple Watch instead
 Record the run in the Workout app, export it as GPX (HealthFit, RunGap, or Strava's
-website), save it to Files, then open **Log a run → Import GPX** in Parsec. The import
+website), save it to Files, then open **Log a run → Import GPX** in Rebel Run. The import
 matches the day's mission automatically, and importing the same file twice is harmless.

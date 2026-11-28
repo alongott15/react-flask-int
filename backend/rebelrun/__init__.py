@@ -1,4 +1,4 @@
-"""Parsec — a gamified marathon quest. Flask application factory."""
+"""Rebel Run — a gamified marathon quest. Flask application factory."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from .extensions import db, limiter, migrate
 from .security.headers import apply_security_headers
 from .security.sessions import apply_session_cookies, csrf_protect, ensure_csrf_cookie, load_session
 
-log = logging.getLogger("parsec")
+log = logging.getLogger("rebelrun")
 
 ERROR_CODES = {
     400: "bad_request", 401: "unauthorized", 403: "forbidden", 404: "not_found", 405: "method_not_allowed",
@@ -31,7 +31,7 @@ FRIENDLY = {
 
 
 def create_app(config_name: str | None = None) -> Flask:
-    config_name = config_name or os.environ.get("PARSEC_ENV", "development")
+    config_name = config_name or os.environ.get("REBELRUN_ENV", "development")
     cfg = CONFIGS[config_name]()
     if config_name == "production":
         validate_production(cfg)

@@ -50,7 +50,7 @@ def _rp_id() -> str:
 
 
 def _cookie_name() -> str:
-    return "__Host-parsec_wa" if current_app.config["COOKIE_SECURE"] else "parsec_wa"
+    return "__Host-rebelrun_wa" if current_app.config["COOKIE_SECURE"] else "rebelrun_wa"
 
 
 def _store_challenge(challenge: bytes, purpose: str, user_id: str | None) -> str:

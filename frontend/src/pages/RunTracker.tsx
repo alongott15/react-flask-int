@@ -26,7 +26,7 @@ const RPE_LABELS: Record<number, string> = {
 
 function readVoicePref(): boolean {
   try {
-    return localStorage.getItem("parsec-voice") !== "0";
+    return localStorage.getItem("rebelrun-voice") !== "0";
   } catch {
     return true;
   }
@@ -420,7 +420,7 @@ export function RunTracker() {
         <section className="holo holo--accent stack">
           <b>Interrupted run found</b>
           <p className="small dim">
-            {dist(restorable.distanceM / 1000, units, 2)} {distLabel(units)} recorded. iOS may have paused Parsec in the background — resume where you left off?
+            {dist(restorable.distanceM / 1000, units, 2)} {distLabel(units)} recorded. iOS may have paused Rebel Run in the background — resume where you left off?
           </p>
           <div className="grid-2">
             <button className="btn btn--primary btn--sm" onClick={resumeInterrupted}>Resume</button>
@@ -459,13 +459,13 @@ export function RunTracker() {
         <div className="row"><Icon name={voice ? "volume" : "mute"} /> <b>Voice cues</b></div>
         <input type="checkbox" className="toggle" checked={voice} onChange={(e) => {
           setVoiceState(e.target.checked);
-          try { localStorage.setItem("parsec-voice", e.target.checked ? "1" : "0"); } catch { /* ignore */ }
+          try { localStorage.setItem("rebelrun-voice", e.target.checked ? "1" : "0"); } catch { /* ignore */ }
         }} />
       </label>
 
       {isIOS() && (
         <p className="tiny faint">
-          <Icon name="info" size={12} className="inline-icon" /> Keep Parsec open on screen while running — iPhone pauses web apps when locked.
+          <Icon name="info" size={12} className="inline-icon" /> Keep Rebel Run open on screen while running — iPhone pauses web apps when locked.
           {wakeLockSupported() ? " The screen will stay awake automatically." : " Set Auto-Lock to Never during runs (Settings › Display & Brightness)."}
           {" "}Prefer your Apple Watch? Record there and import the GPX afterwards.
         </p>

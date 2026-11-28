@@ -11,8 +11,8 @@ export default defineConfig({
       includeAssets: ["icons/favicon.svg", "icons/apple-touch-icon.png", "robots.txt"],
       manifest: {
         id: "/",
-        name: "Parsec — Marathon Quest",
-        short_name: "Parsec",
+        name: "Rebel Run — Marathon Quest",
+        short_name: "Rebel Run",
         description: "A gamified marathon quest across the galaxy.",
         start_url: "/",
         scope: "/",

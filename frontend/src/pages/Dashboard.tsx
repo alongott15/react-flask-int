@@ -252,7 +252,7 @@ function WeekPanel({ data, units }: { data: DashboardData; units: Units }) {
 function InstallHint() {
   const [dismissed, setDismissed] = useState(() => {
     try {
-      return localStorage.getItem("parsec-install-dismissed") === "1";
+      return localStorage.getItem("rebelrun-install-dismissed") === "1";
     } catch {
       return false;
     }
@@ -262,10 +262,10 @@ function InstallHint() {
     <section className="holo holo--flat row install-hint">
       <Icon name="share" className="blade-text" />
       <p className="small grow">
-        Install Parsec: tap <b>Share</b> then <b>Add to Home Screen</b> for full-screen runs and offline mode.
+        Install Rebel Run: tap <b>Share</b> then <b>Add to Home Screen</b> for full-screen runs and offline mode.
       </p>
       <button className="btn btn--icon btn--ghost" aria-label="Dismiss" onClick={() => {
-        try { localStorage.setItem("parsec-install-dismissed", "1"); } catch { /* storage unavailable */ }
+        try { localStorage.setItem("rebelrun-install-dismissed", "1"); } catch { /* storage unavailable */ }
         setDismissed(true);
       }}>
         <Icon name="x" size={18} />

@@ -55,10 +55,10 @@ def build_calendar(workouts: Iterable[PlannedWorkout], reminder_time: str, app_o
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Parsec//Marathon Quest//EN",
+        "PRODID:-//Rebel Run//Marathon Quest//EN",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
-        "X-WR-CALNAME:Parsec Missions",
+        "X-WR-CALNAME:Rebel Run Missions",
         "X-WR-CALDESC:Your marathon quest missions",
         "REFRESH-INTERVAL;VALUE=DURATION:PT6H",
         "X-PUBLISHED-TTL:PT6H",
@@ -74,10 +74,10 @@ def build_calendar(workouts: Iterable[PlannedWorkout], reminder_time: str, app_o
         elif w.target_duration_sec:
             target = f" · {round(w.target_duration_sec / 60)} min"
         summary = f"{KIND_EMOJI.get(w.kind, '🛰️')} {w.title}{target}"
-        desc = f"{w.briefing}\n\n{w.instructions}\n\nOpen Parsec: {app_origin}/missions/{w.id}"
+        desc = f"{w.briefing}\n\n{w.instructions}\n\nOpen Rebel Run: {app_origin}/missions/{w.id}"
         lines += [
             "BEGIN:VEVENT",
-            f"UID:{w.id}@parsec",
+            f"UID:{w.id}@rebelrun",
             f"DTSTAMP:{stamp}",
             f"DTSTART:{_fmt_local(start)}",
             f"DTEND:{_fmt_local(end)}",
