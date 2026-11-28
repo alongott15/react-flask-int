@@ -1,0 +1,50 @@
+{
+ "advice": {
+  "headline": "All systems green",
+  "level": "green",
+  "suggest": "go",
+  "text": "Enjoy your rest day \u2014 you're recovering well."
+ },
+ "recent": [
+  {
+   "date": "2026-11-28",
+   "energy": 4,
+   "level": "green",
+   "note": null,
+   "pain": false,
+   "readiness": 75,
+   "sleep": 4,
+   "soreness": 2
+  }
+ ],
+ "reward": {
+  "credits_gained": 2,
+  "rank": {
+   "base_name": "Scout",
+   "index": 1,
+   "name": "Scout",
+   "next_name": "Pilot",
+   "next_threshold": 1200,
+   "progress": 0.2938,
+   "threshold": 400
+  },
+  "rank_up": false,
+  "streak": {
+   "best": 0,
+   "current": 0
+  },
+  "unlocked": [],
+  "xp_gained": 10,
+  "xp_total": 635
+ },
+ "today": {
+  "date": "2026-11-28",
+  "energy": 4,
+  "level": "green",
+  "note": null,
+  "pain": false,
+  "readiness": 75,
+  "sleep": 4,
+  "soreness": 2
+ }
+}

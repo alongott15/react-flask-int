@@ -1,0 +1,138 @@
+# Rebel Run for iOS — generate the Xcode project with:  brew install xcodegen && xcodegen generate
+name: RebelRun
+options:
+  bundleIdPrefix: com.rebelrun
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""            # set your Apple team in Xcode → Signing & Capabilities
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  RebelRun:
+    type: application
+    platform: iOS
+    sources:
+      - path: RebelRun
+        excludes: ["Info.plist"]
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rebelrun.app
+        PRODUCT_NAME: RebelRun
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: RebelRun/RebelRun.entitlements
+        ENABLE_PREVIEWS: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Rebel Run
+    info:
+      path: RebelRun/Info.plist
+      properties:
+        CFBundleDisplayName: Rebel Run
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
+        UIRequiresFullScreen: true
+        UIBackgroundModes: [location, audio]
+        UIAppFonts:
+          - Oxanium_600SemiBold.ttf
+          - Oxanium_700Bold.ttf
+          - Oxanium_800ExtraBold.ttf
+          - Exo2_400Regular.ttf
+          - Exo2_500Medium.ttf
+          - Exo2_600SemiBold.ttf
+          - Exo2_700Bold.ttf
+        NSLocationWhenInUseUsageDescription: Rebel Run uses your location to measure distance, pace and route while you run.
+        NSLocationAlwaysAndWhenInUseUsageDescription: Rebel Run keeps tracking your run when the screen is locked, and only during a run.
+        NSHealthShareUsageDescription: Rebel Run can import runs you recorded with Apple Watch or other apps.
+        NSHealthUpdateUsageDescription: Rebel Run saves your runs, distance and route to Apple Health.
+        NSFaceIDUsageDescription: Use Face ID to unlock Rebel Run.
+        NSSupportsLiveActivities: true
+        LSApplicationQueriesSchemes: [spotify]
+        CFBundleURLTypes:
+          - CFBundleURLName: run.rebel.callback
+            CFBundleURLSchemes: [rebelrun]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        ITSAppUsesNonExemptEncryption: false
+    dependencies:
+      - target: RebelRunWidgets
+        embed: true
+        codeSign: true
+
+  RebelRunWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: RebelRunWidgets
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rebelrun.app.widgets
+        PRODUCT_NAME: RebelRunWidgets
+        SKIP_INSTALL: YES
+    info:
+      path: RebelRunWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Rebel Run
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+
+  RebelRunTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RebelRunTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rebelrun.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/RebelRun.app/RebelRun
+        BUNDLE_LOADER: $(TEST_HOST)
+    dependencies:
+      - target: RebelRun
+
+  RebelRunUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: RebelRunUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rebelrun.app.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: RebelRun
+    dependencies:
+      - target: RebelRun
+
+schemes:
+  RebelRun:
+    build:
+      targets:
+        RebelRun: all
+        RebelRunTests: [test]
+        RebelRunUITests: [test]
+    test:
+      targets: [RebelRunTests, RebelRunUITests]
+      gatherCoverageData: false
+    run:
+      config: Debug

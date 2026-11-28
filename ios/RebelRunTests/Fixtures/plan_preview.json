@@ -1,0 +1,586 @@
+{
+ "first_workouts": [
+  {
+   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+   "date": "2026-11-29",
+   "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10). This first flight calibrates your droid \u2014 note how it feels, no heroics.",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 6,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 240
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Calibration Flight",
+   "week_index": 0
+  },
+  {
+   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+   "date": "2026-11-30",
+   "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 6,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 240
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Dune Crossing",
+   "week_index": 1
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2026-12-01",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "foundation",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 1
+  },
+  {
+   "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
+   "date": "2026-12-02",
+   "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 6,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 240
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Dune Crossing",
+   "week_index": 1
+  },
+  {
+   "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
+   "date": "2026-12-03",
+   "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 6,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 240
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Dune Crossing",
+   "week_index": 1
+  },
+  {
+   "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
+   "date": "2026-12-05",
+   "instructions": "5 min brisk walk warm-up \u00b7 7 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "long",
+   "phase": "foundation",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 7,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 240
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.3,
+   "target_duration_sec": 2640,
+   "title": "Boss: Sandlord Grusk",
+   "week_index": 1
+  },
+  {
+   "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
+   "date": "2026-12-07",
+   "instructions": "5 min brisk walk warm-up \u00b7 5 \u00d7 (5 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 5,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 300
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Dune Crossing",
+   "week_index": 2
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2026-12-08",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "foundation",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 2
+  },
+  {
+   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+   "date": "2026-12-09",
+   "instructions": "5 min brisk walk warm-up \u00b7 5 \u00d7 (5 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 5,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 300
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Dune Crossing",
+   "week_index": 2
+  },
+  {
+   "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
+   "date": "2026-12-10",
+   "instructions": "5 min brisk walk warm-up \u00b7 5 \u00d7 (5 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 5,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 300
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Dune Crossing",
+   "week_index": 2
+  }
+ ],
+ "summary": {
+  "ability": "returning",
+  "foundation_weeks": 6,
+  "goal_time_sec": null,
+  "paces": null,
+  "peak_long_run_km": 30.0,
+  "peak_week_km": 56.5,
+  "phases": [
+   {
+    "end_week": 6,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start_week": 1
+   },
+   {
+    "end_week": 14,
+    "phase": "base",
+    "planet": "glacivar",
+    "start_week": 7
+   },
+   {
+    "end_week": 22,
+    "phase": "build",
+    "planet": "verdalis",
+    "start_week": 15
+   },
+   {
+    "end_week": 27,
+    "phase": "peak",
+    "planet": "pyrrhos",
+    "start_week": 23
+   },
+   {
+    "end_week": 29,
+    "phase": "taper",
+    "planet": "nimbara",
+    "start_week": 28
+   },
+   {
+    "end_week": 30,
+    "phase": "race",
+    "planet": "aurelia",
+    "start_week": 30
+   }
+  ],
+  "race_date": "2027-06-26",
+  "recommended_weeks": 26,
+  "start_date": "2026-11-28",
+  "total_km": 889.4,
+  "warnings": [],
+  "weekly": [
+   {
+    "cutback": false,
+    "km": 19.4,
+    "long_run_km": 5.3,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start": "2026-11-30",
+    "week": 1
+   },
+   {
+    "cutback": false,
+    "km": 19.6,
+    "long_run_km": 5.5,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start": "2026-12-07",
+    "week": 2
+   },
+   {
+    "cutback": false,
+    "km": 23.5,
+    "long_run_km": 6.7,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start": "2026-12-14",
+    "week": 3
+   },
+   {
+    "cutback": false,
+    "km": 22.2,
+    "long_run_km": 6.6,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start": "2026-12-21",
+    "week": 4
+   },
+   {
+    "cutback": false,
+    "km": 22.5,
+    "long_run_km": 7.2,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start": "2026-12-28",
+    "week": 5
+   },
+   {
+    "cutback": false,
+    "km": 21.3,
+    "long_run_km": 6.3,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start": "2027-01-04",
+    "week": 6
+   },
+   {
+    "cutback": false,
+    "km": 17.0,
+    "long_run_km": 6.5,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-01-11",
+    "week": 7
+   },
+   {
+    "cutback": false,
+    "km": 17.5,
+    "long_run_km": 7.0,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-01-18",
+    "week": 8
+   },
+   {
+    "cutback": false,
+    "km": 19.5,
+    "long_run_km": 8.0,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-01-25",
+    "week": 9
+   },
+   {
+    "cutback": true,
+    "km": 14.5,
+    "long_run_km": 5.5,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-02-01",
+    "week": 10
+   },
+   {
+    "cutback": false,
+    "km": 20.5,
+    "long_run_km": 9.0,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-02-08",
+    "week": 11
+   },
+   {
+    "cutback": false,
+    "km": 22.5,
+    "long_run_km": 10.0,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-02-15",
+    "week": 12
+   },
+   {
+    "cutback": false,
+    "km": 24.0,
+    "long_run_km": 11.0,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-02-22",
+    "week": 13
+   },
+   {
+    "cutback": true,
+    "km": 17.0,
+    "long_run_km": 7.5,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-03-01",
+    "week": 14
+   },
+   {
+    "cutback": false,
+    "km": 25.5,
+    "long_run_km": 12.0,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-03-08",
+    "week": 15
+   },
+   {
+    "cutback": false,
+    "km": 28.5,
+    "long_run_km": 13.5,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-03-15",
+    "week": 16
+   },
+   {
+    "cutback": false,
+    "km": 30.0,
+    "long_run_km": 14.5,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-03-22",
+    "week": 17
+   },
+   {
+    "cutback": true,
+    "km": 21.0,
+    "long_run_km": 10.5,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-03-29",
+    "week": 18
+   },
+   {
+    "cutback": false,
+    "km": 33.5,
+    "long_run_km": 16.5,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-04-05",
+    "week": 19
+   },
+   {
+    "cutback": false,
+    "km": 36.5,
+    "long_run_km": 18.0,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-04-12",
+    "week": 20
+   },
+   {
+    "cutback": false,
+    "km": 39.5,
+    "long_run_km": 20.0,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-04-19",
+    "week": 21
+   },
+   {
+    "cutback": true,
+    "km": 26.0,
+    "long_run_km": 14.0,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-04-26",
+    "week": 22
+   },
+   {
+    "cutback": false,
+    "km": 43.0,
+    "long_run_km": 22.0,
+    "phase": "peak",
+    "planet": "pyrrhos",
+    "start": "2027-05-03",
+    "week": 23
+   },
+   {
+    "cutback": false,
+    "km": 47.5,
+    "long_run_km": 24.5,
+    "phase": "peak",
+    "planet": "pyrrhos",
+    "start": "2027-05-10",
+    "week": 24
+   },
+   {
+    "cutback": false,
+    "km": 51.5,
+    "long_run_km": 27.0,
+    "phase": "peak",
+    "planet": "pyrrhos",
+    "start": "2027-05-17",
+    "week": 25
+   },
+   {
+    "cutback": true,
+    "km": 34.0,
+    "long_run_km": 19.0,
+    "phase": "peak",
+    "planet": "pyrrhos",
+    "start": "2027-05-24",
+    "week": 26
+   },
+   {
+    "cutback": false,
+    "km": 56.5,
+    "long_run_km": 30.0,
+    "phase": "peak",
+    "planet": "pyrrhos",
+    "start": "2027-05-31",
+    "week": 27
+   },
+   {
+    "cutback": false,
+    "km": 45.5,
+    "long_run_km": 22.5,
+    "phase": "taper",
+    "planet": "nimbara",
+    "start": "2027-06-07",
+    "week": 28
+   },
+   {
+    "cutback": false,
+    "km": 35.0,
+    "long_run_km": 16.5,
+    "phase": "taper",
+    "planet": "nimbara",
+    "start": "2027-06-14",
+    "week": 29
+   },
+   {
+    "cutback": false,
+    "km": 50.2,
+    "long_run_km": 42.195,
+    "phase": "race",
+    "planet": "aurelia",
+    "start": "2027-06-21",
+    "week": 30
+   }
+  ],
+  "weeks": 30
+ }
+}

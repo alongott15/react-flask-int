@@ -1,0 +1,476 @@
+import Foundation
+
+// Codable mirrors of the Rebel Run API. JSON keys are snake_case and decoded with
+// `.convertFromSnakeCase`, so `display_name` becomes `displayName`.
+
+enum Units: String, Codable, CaseIterable { case km, mi }
+
+enum Ability: String, Codable, CaseIterable, Identifiable {
+    case couch, returning, base, trained
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .couch: return "New recruit"
+        case .returning: return "Returning runner"
+        case .base: return "Regular runner"
+        case .trained: return "Seasoned pilot"
+        }
+    }
+    var detail: String {
+        switch self {
+        case .couch: return "Little or no running right now. We start with run/walk."
+        case .returning: return "Ran before, but it's been a while. Rebuild safely."
+        case .base: return "Running 2–3 times a week, 5 km feels fine."
+        case .trained: return "Running 4+ times a week, comfortable at 10 km+."
+        }
+    }
+}
+
+struct ShipLoadout: Codable, Hashable { var hull: String; var engine: String; var paint: String }
+
+struct Profile: Codable, Hashable {
+    var units: Units
+    var bladeColor: String
+    var ability: Ability
+    var daysPerWeek: Int
+    var longRunDay: Int
+    var raceDate: String?
+    var raceName: String?
+    var goalTimeSec: Int?
+    var recent5kSec: Int?
+    var timezone: String
+    var reminderTime: String
+    var onboarded: Bool
+    var introSeen: Bool
+    var droidSkin: String
+    var title: String
+    var ship: ShipLoadout
+    var storySeen: [String]
+}
+
+struct User: Codable, Hashable {
+    var id: String
+    var email: String
+    var displayName: String
+    var createdAt: String
+    var hasPassword: Bool
+    var passkeyCount: Int
+    var calendarEnabled: Bool
+    var profile: Profile
+
+    var firstName: String { displayName.split(separator: " ").first.map(String.init) ?? displayName }
+}
+
+struct AuthConfig: Codable { var registration: String; var appName: String? }
+
+struct Segment: Codable, Hashable { var kind: String; var sec: Int }
+
+struct Structure: Codable, Hashable {
+    var type: String?
+    var zone: String?
+    var warmupSec: Int?
+    var cooldownSec: Int?
+    var reps: Int?
+    var segments: [Segment]?
+    var warmupKm: Double?
+    var mainKm: Double?
+    var cooldownKm: Double?
+    var mpKm: Double?
+}
+
+struct MissionRunRef: Codable, Hashable { var id: String; var distanceKm: Double; var durationSec: Int }
+
+struct Mission: Codable, Hashable, Identifiable {
+    var id: String
+    var date: String
+    var weekIndex: Int
+    var phase: String
+    var planet: String
+    var kind: String
+    var title: String
+    var briefing: String
+    var instructions: String
+    var intensity: String
+    var targetDistanceKm: Double?
+    var targetDurationSec: Int?
+    var structure: Structure?
+    var status: String
+    var xp: Int
+    var run: MissionRunRef?
+
+    var isRun: Bool { kind != "strength" }
+    var isBoss: Bool { kind == "long" || kind == "race" }
+    var isDone: Bool { ["completed", "partial", "attempted", "done"].contains(status) }
+    var canLaunch: Bool { isRun && !isDone && status != "skipped" }
+}
+
+struct Paces: Codable, Hashable {
+    var easy: [Double]
+    var long: [Double]
+    var marathon: Double
+    var tempo: [Double]
+    var interval: [Double]
+    var projectedMarathonSec: Double
+}
+
+struct WeekSummary: Codable, Hashable {
+    var week: Int; var phase: String; var planet: String; var start: String
+    var km: Double; var longRunKm: Double; var cutback: Bool
+}
+
+struct PhaseSpan: Codable, Hashable { var phase: String; var planet: String; var startWeek: Int; var endWeek: Int }
+
+struct PlanSummary: Codable, Hashable {
+    var weeks: Int
+    var startDate: String
+    var raceDate: String
+    var ability: Ability
+    var recommendedWeeks: Int
+    var totalKm: Double
+    var peakLongRunKm: Double
+    var peakWeekKm: Double
+    var foundationWeeks: Int
+    var phases: [PhaseSpan]
+    var weekly: [WeekSummary]
+    var warnings: [String]
+    var paces: Paces?
+    var goalTimeSec: Int?
+}
+
+struct Plan: Codable, Hashable {
+    var id: String
+    var createdAt: String
+    var startDate: String
+    var raceDate: String
+    var weeks: Int
+    var summary: PlanSummary
+    var workouts: [Mission]
+}
+
+struct PlanPreview: Codable { var summary: PlanSummary }
+
+struct Achievement: Codable, Hashable, Identifiable {
+    var code: String
+    var name: String
+    var desc: String
+    var xp: Int
+    var tier: String
+    var glyph: String
+    var planet: String?
+    var unlockedAt: String?
+    var id: String { code }
+}
+
+struct Rank: Codable, Hashable {
+    var index: Int
+    var name: String
+    var baseName: String
+    var threshold: Int
+    var nextThreshold: Int?
+    var nextName: String?
+    var progress: Double
+}
+
+struct Heat: Codable, Hashable { var level: String; var acuteKm: Double; var chronicKm: Double; var ratio: Double }
+
+struct XpEvent: Codable, Hashable { var amount: Int; var reason: String; var label: String; var at: String; var ref: String? }
+
+struct PlanetState: Codable, Hashable, Identifiable {
+    var code: String; var name: String; var phase: String; var biome: String; var color: String
+    var boss: String; var lore: String; var missions: Int; var progress: Double; var status: String
+    var start: String?; var end: String?
+    var id: String { code }
+}
+
+struct Streak: Codable, Hashable { var current: Int; var best: Int }
+struct Totals: Codable, Hashable { var km: Double; var runs: Int; var seconds: Double; var longestKm: Double }
+
+struct GameWeek: Codable, Hashable { var start: String; var score: Double; var cleared: Bool; var flawless: Bool; var evaluated: Bool; var missions: Int }
+struct RankStep: Codable, Hashable { var threshold: Int; var name: String }
+
+struct GameState: Codable, Hashable {
+    var xp: Int
+    var rank: Rank
+    var legend: Bool
+    var streak: Streak
+    var weeks: [GameWeek]
+    var planets: [PlanetState]
+    var achievements: [Achievement]
+    var unlockedCodes: [String]
+    var totals: Totals
+    var heat: Heat
+    var recentXp: [XpEvent]
+    var ranks: [RankStep]
+}
+
+struct Credits: Codable, Hashable { var earned: Int; var spent: Int; var balance: Int }
+
+struct Loadout: Codable, Hashable {
+    var hull: String; var engine: String; var paint: String; var droid: String
+    var blade: String; var title: String; var titleName: String
+}
+
+struct CheckIn: Codable, Hashable {
+    var date: String; var sleep: Int; var soreness: Int; var energy: Int; var pain: Bool
+    var note: String?; var readiness: Int; var level: String
+}
+
+struct Advice: Codable, Hashable { var level: String?; var suggest: String?; var headline: String; var text: String }
+struct Recovery: Codable, Hashable { var today: CheckIn?; var advice: Advice; var recent: [CheckIn] }
+struct CheckInResponse: Codable { var today: CheckIn?; var advice: Advice; var recent: [CheckIn]; var reward: Reward? }
+
+struct DashPlanet: Codable, Hashable {
+    var code: String; var name: String; var biome: String; var color: String
+    var boss: String; var bossCode: String; var ally: String; var lore: String
+}
+
+struct DashPlan: Codable, Hashable {
+    var id: String; var weeks: Int; var weekIndex: Int; var raceDate: String; var raceName: String?
+    var daysToRace: Int; var phase: String; var planet: DashPlanet; var warnings: [String]; var paces: Paces?
+}
+
+struct DashWeek: Codable, Hashable {
+    var start: String; var missions: [Mission]; var kmDone: Double; var kmPlanned: Double
+    var score: Double; var runMissions: Int
+}
+
+struct DashGame: Codable, Hashable {
+    var xp: Int; var rank: Rank; var legend: Bool; var streak: Streak; var heat: Heat
+    var totals: Totals; var recentUnlocks: [Achievement]; var recentXp: [XpEvent]
+    var achievementsUnlocked: Int; var achievementsTotal: Int
+    var unlockedCodes: [String]; var credits: Credits
+}
+
+struct Dashboard: Codable, Hashable {
+    var today: String
+    var plan: DashPlan?
+    var todayMissions: [Mission]
+    var nextMission: Mission?
+    var week: DashWeek
+    var game: DashGame
+    var loadout: Loadout
+    var recovery: Recovery
+}
+
+struct HangarItem: Codable, Hashable, Identifiable {
+    var code: String; var category: String; var value: String; var name: String
+    var cost: Int; var desc: String; var owned: Bool; var purchased: Bool; var equipped: Bool
+    var lockedReason: String?
+    var id: String { code }
+}
+
+struct Hangar: Codable, Hashable { var credits: Credits; var items: [HangarItem]; var loadout: Loadout }
+
+struct RunSummary: Codable, Hashable, Identifiable {
+    var id: String
+    var startedAt: String
+    var localDate: String
+    var distanceKm: Double
+    var durationSec: Int
+    var source: String
+    var rpe: Int?
+    var workoutId: String?
+    var workoutTitle: String?
+    var workoutKind: String?
+    var hasRoute: Bool
+    var routePreview: String?
+}
+
+struct RunList: Codable { var runs: [RunSummary]; var hasMore: Bool }
+
+struct RunDetail: Codable, Hashable, Identifiable {
+    var id: String
+    var startedAt: String
+    var localDate: String
+    var distanceKm: Double
+    var durationSec: Int
+    var source: String
+    var rpe: Int?
+    var workoutId: String?
+    var workoutTitle: String?
+    var workoutKind: String?
+    var hasRoute: Bool
+    var routePreview: String?
+    var elapsedSec: Int?
+    var notes: String?
+    var elevationGainM: Double?
+    var avgHr: Double?
+    var splits: [Double]
+    var route: String?
+    var createdAt: String
+}
+
+struct Reward: Codable, Hashable {
+    var xpGained: Int
+    var creditsGained: Int
+    var xpTotal: Int
+    var rankUp: Bool
+    var rank: Rank
+    var unlocked: [Achievement]
+    var streak: Streak
+}
+
+struct RunSaveResponse: Codable, Hashable {
+    var run: RunDetail
+    var reward: Reward?
+    var duplicate: Bool
+    var missionStatus: String?
+
+    var title: String {
+        switch missionStatus {
+        case "completed": return "Mission complete"
+        case "partial": return "Partial mission"
+        default: return "Run logged"
+        }
+    }
+}
+
+struct Best: Codable, Hashable { var runId: String; var date: String; var paceSecPerKm: Double; var estimatedSec: Double }
+
+struct Bests: Codable, Hashable {
+    var fiveK: Best?
+    var tenK: Best?
+    var half: Best?
+    var marathon: Best?
+    // With .convertFromSnakeCase "5k" stays "5k" and "10k" stays "10k".
+    enum CodingKeys: String, CodingKey { case fiveK = "5k", tenK = "10k", half, marathon }
+}
+
+struct StatWeek: Codable, Hashable { var start: String; var km: Double; var plannedKm: Double; var runs: Int }
+struct RpePoint: Codable, Hashable { var date: String; var rpe: Int; var km: Double }
+struct Stats: Codable, Hashable { var weeks: [StatWeek]; var bests: Bests; var rpe: [RpePoint] }
+
+struct SessionInfo: Codable, Hashable, Identifiable {
+    var id: String; var current: Bool; var createdAt: String; var lastSeenAt: String
+    var userAgent: String?; var ip: String?; var method: String
+}
+struct SessionList: Codable { var sessions: [SessionInfo] }
+
+struct PasskeyInfo: Codable, Hashable, Identifiable {
+    var id: String; var name: String; var createdAt: String; var lastUsedAt: String?; var backedUp: Bool
+}
+struct PasskeyList: Codable { var passkeys: [PasskeyInfo] }
+
+struct SecurityEvent: Codable, Hashable { var event: String; var at: String; var ip: String?; var userAgent: String? }
+struct SecurityLog: Codable { var events: [SecurityEvent] }
+
+struct StorySeen: Codable { var storySeen: [String] }
+struct OK: Codable { var ok: Bool? }
+struct CalendarLink: Codable { var url: String?; var webcalUrl: String? }
+
+// MARK: Spotify ("ship's radio")
+
+enum SoundtrackSlot: String, Codable, CaseIterable, Identifiable {
+    case easy, long, quality, race, power
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .easy: return "Patrol runs"
+        case .long: return "Boss fights"
+        case .quality: return "Quality missions"
+        case .race: return "Race day"
+        case .power: return "Power song"
+        }
+    }
+    var hint: String {
+        switch self {
+        case .easy: return "Easy runs, run/walk and shakeouts"
+        case .long: return "Long runs — something to settle into"
+        case .quality: return "Tempo, intervals, fartlek and hills"
+        case .race: return "The final jump — 42.195 km"
+        case .power: return "One track to fire when you need a boost"
+        }
+    }
+
+    static func forKind(_ kind: String?) -> SoundtrackSlot {
+        switch kind {
+        case "long": return .long
+        case "race": return .race
+        case "tempo", "intervals", "fartlek", "hills": return .quality
+        default: return .easy
+        }
+    }
+}
+
+struct SpotifyItem: Codable, Hashable, Identifiable {
+    var uri: String; var name: String; var subtitle: String?; var image: String?
+    var id: String { uri }
+
+    /// spotify:playlist:ID → https://open.spotify.com/playlist/ID (opens the Spotify app when installed).
+    var openURL: URL {
+        let parts = uri.split(separator: ":")
+        if parts.count == 3, ["playlist", "album", "track"].contains(parts[1]), parts[2].count == 22,
+           parts[2].allSatisfy({ $0.isLetter || $0.isNumber }) {
+            return URL(string: "https://open.spotify.com/\(parts[1])/\(parts[2])")!
+        }
+        return URL(string: "https://open.spotify.com/")!
+    }
+}
+
+struct SoundtrackSettings: Codable, Hashable {
+    var easy: SpotifyItem?
+    var long: SpotifyItem?
+    var quality: SpotifyItem?
+    var race: SpotifyItem?
+    var power: SpotifyItem?
+    var autoplay: Bool
+    var shuffle: Bool
+
+    subscript(slot: SoundtrackSlot) -> SpotifyItem? {
+        get {
+            switch slot {
+            case .easy: return easy
+            case .long: return long
+            case .quality: return quality
+            case .race: return race
+            case .power: return power
+            }
+        }
+        set {
+            switch slot {
+            case .easy: easy = newValue
+            case .long: long = newValue
+            case .quality: quality = newValue
+            case .race: race = newValue
+            case .power: power = newValue
+            }
+        }
+    }
+
+    // Always send every slot, including explicit nulls, so clearing a slot works.
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(easy, forKey: .easy)
+        try c.encode(long, forKey: .long)
+        try c.encode(quality, forKey: .quality)
+        try c.encode(race, forKey: .race)
+        try c.encode(power, forKey: .power)
+        try c.encode(autoplay, forKey: .autoplay)
+        try c.encode(shuffle, forKey: .shuffle)
+    }
+}
+
+struct SpotifyStatus: Codable, Hashable {
+    var configured: Bool
+    var connected: Bool
+    var displayName: String?
+    var product: String?
+    var premium: Bool
+    var settings: SoundtrackSettings
+}
+
+struct SpotifyItems: Codable { var items: [SpotifyItem] }
+struct SpotifyConnect: Codable { var url: String }
+struct SpotifyPlayResult: Codable { var ok: Bool; var playing: SpotifyItem? }
+
+struct NowPlaying: Codable, Hashable {
+    var active: Bool
+    var isPlaying: Bool?
+    var device: String?
+    var track: String?
+    var artists: String?
+    var image: String?
+    var uri: String?
+    var progressMs: Int?
+    var durationMs: Int?
+}

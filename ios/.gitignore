@@ -1,0 +1,9 @@
+*.xcodeproj/
+build/
+build-device/
+DerivedData/
+*.ipa
+Payload/
+xcuserdata/
+RebelRun/Info.plist
+RebelRunWidgets/Info.plist

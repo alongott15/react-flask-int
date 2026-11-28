@@ -1,0 +1,145 @@
+name: iOS
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["ios/**", "backend/**", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["ios/**", "backend/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    name: iOS app (build, unit + UI tests, screenshots, unsigned IPA)
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Start a local Rebel Run server for the UI tour
+        working-directory: backend
+        env:
+          REBELRUN_ENV: development
+          SECRET_KEY: ci-only-not-secret-0123456789abcdef0123456789
+          DATABASE_URL: sqlite:////tmp/rebelrun-ci.db
+        run: |
+          pip install -r requirements.txt
+          flask --app wsgi db upgrade
+          nohup flask --app wsgi run --host 127.0.0.1 --port 5000 > /tmp/backend.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:5000/api/auth/config && exit 0; sleep 1; done
+          cat /tmp/backend.log; exit 1
+
+      - name: Tooling
+        run: |
+          brew install xcodegen
+          xcodebuild -version
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Pick a simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devs = json.load(sys.stdin)["devices"]
+          best = None
+          for runtime, items in devs.items():
+              if "iOS" not in runtime: continue
+              ver = tuple(int(x) for x in runtime.rsplit("iOS-", 1)[-1].split("-") if x.isdigit())
+              for d in items:
+                  if d["name"].startswith("iPhone") and "Pro" in d["name"] and "Max" not in d["name"]:
+                      key = (ver, d["name"])
+                      if best is None or key > best[0]: best = (key, d["udid"])
+          print(best[1] if best else "")
+          ')
+          echo "Using simulator $UDID"
+          test -n "$UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Build & test (unit tests + UI tour)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild test \
+            -project RebelRun.xcodeproj -scheme RebelRun \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath build/Tests.xcresult \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= \
+            2>&1 | tee build/test.log | grep -E "error:|warning: .*/ios/|Test Case .*(passed|failed|skipped)|Executed|\*\* (TEST|BUILD)" || true
+          grep -q "\*\* TEST SUCCEEDED \*\*" build/test.log
+
+      - name: Export UI screenshots
+        if: always()
+        working-directory: ios
+        run: |
+          mkdir -p build/shots build/raw
+          if [ -d build/Tests.xcresult ]; then
+            xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path build/raw || true
+            python3 - <<'PY'
+          import json, pathlib, shutil, subprocess
+          raw = pathlib.Path("build/raw"); out = pathlib.Path("build/shots")
+          man = raw / "manifest.json"
+          if man.exists():
+              for test in json.loads(man.read_text()):
+                  for a in test.get("attachments", []):
+                      name = a.get("suggestedHumanReadableName") or a["exportedFileName"]
+                      stem = name.split("_")[0] if name[:2].isdigit() else name
+                      src = raw / a["exportedFileName"]
+                      dst = out / (pathlib.Path(stem).stem + ".jpg")
+                      subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "70", "-Z", "1100", str(src), "--out", str(dst)], check=False, capture_output=True)
+          print(sorted(p.name for p in out.iterdir()))
+          PY
+          fi
+          tail -n 40 /tmp/backend.log || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-screenshots
+          path: ios/build/shots
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ios-test-log
+          path: ios/build/test.log
+          retention-days: 7
+
+      - name: Build unsigned IPA (sideload with AltStore/SideStore, or re-sign)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project RebelRun.xcodeproj -scheme RebelRun -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/device \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            2>&1 | tee build/device.log | grep -E "error:|\*\* BUILD" || true
+          grep -q "\*\* BUILD SUCCEEDED \*\*" build/device.log
+          mkdir -p build/ipa/Payload
+          cp -R build/device/Build/Products/Release-iphoneos/RebelRun.app build/ipa/Payload/
+          (cd build/ipa && zip -qry ../RebelRun-unsigned.ipa Payload)
+          ls -lh build/RebelRun-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RebelRun-unsigned-ipa
+          path: ios/build/RebelRun-unsigned.ipa
+          retention-days: 14

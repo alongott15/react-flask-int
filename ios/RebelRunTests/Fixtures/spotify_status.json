@@ -1,0 +1,16 @@
+{
+ "configured": true,
+ "connected": false,
+ "display_name": null,
+ "premium": false,
+ "product": null,
+ "settings": {
+  "autoplay": true,
+  "easy": null,
+  "long": null,
+  "power": null,
+  "quality": null,
+  "race": null,
+  "shuffle": true
+ }
+}

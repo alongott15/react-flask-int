@@ -1,0 +1,493 @@
+{
+ "cast": [
+  {
+   "code": "bx42",
+   "name": "BX-42",
+   "role": "Coaching droid",
+   "faction": "droid",
+   "planet": null,
+   "bio": "A spherical courier-escort droid with one big optic and an opinion about everything. Programmed to keep recruits alive, and far too fond of statistics.",
+   "quote": "Easy means easy. I am watching your pace.",
+   "accent": "#49e6ff",
+   "voice": {
+    "pitch": 1.55,
+    "rate": 1.08,
+    "prefer": [
+     "Samantha",
+     "en-US"
+    ]
+   },
+   "arrive": null,
+   "liberate": null,
+   "start": [],
+   "km": [
+    "Distance logged. My sensors are impressed.",
+    "Cadence nominal. Keep those steps short and light.",
+    "Another kilometre. My optic is watering. Metaphorically.",
+    "Reminder: easy means easy. I am watching your pace.",
+    "Hydration check. Have you had water recently? I have not. I am a droid."
+   ],
+   "target": [],
+   "intro": null,
+   "taunts": [],
+   "defeat": []
+  },
+  {
+   "code": "vela",
+   "name": "Commander Vela Tor",
+   "role": "Rebel commander",
+   "faction": "rebel",
+   "planet": "aurelia",
+   "bio": "Ran messages through three Dominion blockades before she ever wore a commander's stripes. She recruits every courier personally — and remembers each one.",
+   "quote": "Every kilometre you run is a message the Dominion can't stop.",
+   "accent": "#ff8a3d",
+   "voice": {
+    "pitch": 1,
+    "rate": 0.98,
+    "prefer": [
+     "Karen",
+     "Samantha",
+     "en-AU",
+     "en-US"
+    ]
+   },
+   "arrive": "You made it to the capital, {name}. Race week. Rest, eat, sleep — your legs are ready, even if your nerves say otherwise. Regent Vane's Wall waits at kilometre thirty-two. We go through it together.",
+   "liberate": null,
+   "start": [
+    "This is it, {name}. The whole Rebellion is listening. Start slow — the Wall is at kilometre thirty-two, not at the start line."
+   ],
+   "km": [
+    "Steady, courier. Every kilometre is a message delivered.",
+    "The Rebellion is with you. Keep your rhythm."
+   ],
+   "target": [
+    "Message delivered. Forty-two kilometres, and they couldn't stop you."
+   ],
+   "intro": null,
+   "taunts": [],
+   "defeat": []
+  },
+  {
+   "code": "sabo",
+   "name": "Sabo Renn",
+   "role": "Retired courier",
+   "faction": "rebel",
+   "planet": "dunerra",
+   "bio": "Ran the desert routes for forty years and still walks the dunes every morning. Swears by walk breaks, strong tea and never sprinting in the heat.",
+   "quote": "Even I walk the steep dunes, kid. That's how I'm still here.",
+   "accent": "#f2b25c",
+   "voice": {
+    "pitch": 0.72,
+    "rate": 0.88,
+    "prefer": [
+     "Daniel",
+     "Arthur",
+     "en-GB"
+    ]
+   },
+   "arrive": "So you're the new courier. Welcome to Dunerra. Out here we don't sprint — we run a little, walk a little, and we finish. Do that for a few weeks and Sandlord Grusk will never catch you.",
+   "liberate": "Grusk's patrols are fleeing the dunes and the outposts are free. Your legs remember now, kid. Kiri is waiting for you on Glacivar.",
+   "start": [
+    "Steady now. Walk breaks are part of the plan, not a failure.",
+    "Easy pace, kid. The dunes reward patience."
+   ],
+   "km": [
+    "That's another one behind you. The sand's getting easier, isn't it?",
+    "Good. Breathe through it. You're doing what forty years taught me."
+   ],
+   "target": [
+    "Done. That's how a courier crosses the dunes."
+   ],
+   "intro": null,
+   "taunts": [],
+   "defeat": []
+  },
+  {
+   "code": "kiri",
+   "name": "Kiri Vos",
+   "role": "Ice scout",
+   "faction": "rebel",
+   "planet": "glacivar",
+   "bio": "Grew up on the frozen garrison world and learned to cross it unseen. Believes slow, boring kilometres are the Rebellion's secret weapon.",
+   "quote": "Slow is smooth. Smooth becomes unstoppable.",
+   "accent": "#8fdcff",
+   "voice": {
+    "pitch": 1.18,
+    "rate": 1,
+    "prefer": [
+     "Moira",
+     "Tessa",
+     "Karen",
+     "en-IE",
+     "en-AU"
+    ]
+   },
+   "arrive": "Welcome to Glacivar. The cold punishes anyone who rushes, so we'll build your engine with easy kilometres — boring, steady, magical. Frost Marshal Ysolde thinks rebels are too impatient for this. Prove her wrong.",
+   "liberate": "The garrison has thawed — Ysolde has fled the ice! Your engine is built, courier. Ranger Tamsin will meet you on Verdalis.",
+   "start": [
+    "Nice and easy. If you can't talk, you're going too fast.",
+    "Cool head, warm legs. Let's go."
+   ],
+   "km": [
+    "Steady as ice. Keep it right there.",
+    "Another kilometre of engine built. I love boring runs."
+   ],
+   "target": [
+    "Mission done. Told you slow kilometres were magic."
+   ],
+   "intro": null,
+   "taunts": [],
+   "defeat": []
+  },
+  {
+   "code": "tamsin",
+   "name": "Ranger Tamsin Oak",
+   "role": "Forest ranger",
+   "faction": "rebel",
+   "planet": "verdalis",
+   "bio": "Knows every ridge on the forest moon and has outrun Warden-9 more times than she can count. Hills are her favourite classroom.",
+   "quote": "Hills are strength training in disguise.",
+   "accent": "#6be08a",
+   "voice": {
+    "pitch": 1.05,
+    "rate": 1.04,
+    "prefer": [
+     "Samantha",
+     "Fiona",
+     "en-US",
+     "en-GB"
+    ]
+   },
+   "arrive": "Verdalis — my forest. Warden-9 hunts the canopy, so we move with purpose now: longer runs, tempo efforts, a few hills. You're stronger than you think, courier.",
+   "liberate": "Warden-9 is scrap and the canopy is ours again! You run like a ranger now. Dax is waiting on Pyrrhos — bring water. Lots of water.",
+   "start": [
+    "Light on your feet. Let the trail carry you.",
+    "Today we get stronger. Shoulders down, arms relaxed."
+   ],
+   "km": [
+    "That's how rangers move. Keep flowing.",
+    "Beautiful rhythm. The whole forest is cheering."
+   ],
+   "target": [
+    "Objective complete. The canopy is proud of you."
+   ],
+   "intro": null,
+   "taunts": [],
+   "defeat": []
+  },
+  {
+   "code": "dax",
+   "name": "Dax Ember",
+   "role": "Defector pilot",
+   "faction": "rebel",
+   "planet": "pyrrhos",
+   "bio": "Flew for the Dominion until he saw what Vorrhal's foundries did to Pyrrhos. Now he guides rebels through the lava tunnels, cracking jokes the whole way.",
+   "quote": "Fuel early, fuel often, and never trust a quiet volcano.",
+   "accent": "#ff7a45",
+   "voice": {
+    "pitch": 0.95,
+    "rate": 1.1,
+    "prefer": [
+     "Alex",
+     "Rishi",
+     "Daniel",
+     "en-IN",
+     "en-US"
+    ]
+   },
+   "arrive": "Welcome to the hottest place in the galaxy, courier. Vorrhal's foundries hide the longest runs of your campaign — thirty kilometres and up. Eat before, eat during, and sleep like it's your job.",
+   "liberate": "The foundries are dark — Vorrhal's fleet has scattered! You just survived the peak of your training. Go rest in the clouds; the Baroness will spoil you.",
+   "start": [
+    "Fuel loaded? Good. Let's light this up — slowly.",
+    "Patience first, fireworks later."
+   ],
+   "km": [
+    "Ha! Vorrhal's sensors can't even track you.",
+    "Another one down. Take a sip of water while you're at it."
+   ],
+   "target": [
+    "Boom. Mission complete. Now refuel, hotshot."
+   ],
+   "intro": null,
+   "taunts": [],
+   "defeat": []
+  },
+  {
+   "code": "seraphine",
+   "name": "Baroness Seraphine Aerin",
+   "role": "Cloud-city host",
+   "faction": "rebel",
+   "planet": "nimbara",
+   "bio": "Hides rebel couriers in her floating city above the storms. Insists on rest, good food and fresh legs before any great journey.",
+   "quote": "The work is done, darling. Now we let it become strength.",
+   "accent": "#e7b8ff",
+   "voice": {
+    "pitch": 1.12,
+    "rate": 0.93,
+    "prefer": [
+     "Moira",
+     "Serena",
+     "Kate",
+     "en-GB",
+     "en-IE"
+    ]
+   },
+   "arrive": "Welcome to Nimbara, darling. You've trained for months — now we taper. Shorter runs, plenty of sleep and absolutely no heroics. The Tempest Engine below feeds on doubt; a rested courier gives it nothing.",
+   "liberate": "The Tempest Engine has gone silent and the skies are clear. You're rested and ready. Commander Tor is waiting on Aurelia Prime.",
+   "start": [
+    "Gently, darling. Today is about feeling fresh.",
+    "Short and sweet. Save the fire for race day."
+   ],
+   "km": [
+    "Exquisite. Effortless. Exactly right.",
+    "Lovely. Don't you dare speed up."
+   ],
+   "target": [
+    "Perfect. Now go and put your feet up."
+   ],
+   "intro": null,
+   "taunts": [],
+   "defeat": []
+  },
+  {
+   "code": "grusk",
+   "name": "Sandlord Grusk",
+   "role": "Dominion tax baron",
+   "faction": "dominion",
+   "planet": "dunerra",
+   "bio": "Rides a dune leviathan and taxes every drop of water on Dunerra. Can't stand anyone who moves faster than his beast.",
+   "quote": "Nobody crosses my dunes for free.",
+   "accent": "#c9873a",
+   "voice": {
+    "pitch": 0.5,
+    "rate": 0.85,
+    "prefer": [
+     "Fred",
+     "Ralph",
+     "Daniel",
+     "en-US"
+    ]
+   },
+   "arrive": null,
+   "liberate": null,
+   "start": [],
+   "km": [],
+   "target": [],
+   "intro": "A recruit? On MY dunes? You'll be walking home before the first sandstorm.",
+   "taunts": [
+    "My leviathan is getting closer, little courier!",
+    "Halfway and already thirsty? Pay the water tax!",
+    "Turn back. The dunes always win."
+   ],
+   "defeat": [
+    "Curse these legs! The dunes... are yours.",
+    "Impossible! My leviathan tired before you did!"
+   ]
+  },
+  {
+   "code": "ysolde",
+   "name": "Frost Marshal Ysolde",
+   "role": "Garrison commander",
+   "faction": "dominion",
+   "planet": "glacivar",
+   "bio": "Commands Glacivar's ice fortress. Believes rebels are too impatient for long, slow work — and freezes those who rush.",
+   "quote": "Impatience is how rebels freeze.",
+   "accent": "#8fdcff",
+   "voice": {
+    "pitch": 0.85,
+    "rate": 0.9,
+    "prefer": [
+     "Karen",
+     "Victoria",
+     "en-AU"
+    ]
+   },
+   "arrive": null,
+   "liberate": null,
+   "start": [],
+   "km": [],
+   "target": [],
+   "intro": "Another impatient rebel. Run too fast and the cold will take you.",
+   "taunts": [
+    "Your pace is slipping, rebel. I can hear your breath freezing.",
+    "Halfway across my ice. The worst is still ahead.",
+    "Stop now. Stillness is so... comfortable."
+   ],
+   "defeat": [
+    "You stayed patient. How irritating.",
+    "The ice cracks. Glacivar is lost."
+   ]
+  },
+  {
+   "code": "warden9",
+   "name": "Warden-9",
+   "role": "Dominion hunter droid",
+   "faction": "dominion",
+   "planet": "verdalis",
+   "bio": "A tracking droid that stalks the forest moon on eight legs. It recalculates relentlessly but has never understood hills.",
+   "quote": "Target acquired. Target is... still running.",
+   "accent": "#ff4d4d",
+   "voice": {
+    "pitch": 0.35,
+    "rate": 1.12,
+    "prefer": [
+     "Zarvox",
+     "Trinoids",
+     "Fred"
+    ]
+   },
+   "arrive": null,
+   "liberate": null,
+   "start": [],
+   "km": [],
+   "target": [],
+   "intro": "Scanning. Rebel courier detected. Probability of escape: low.",
+   "taunts": [
+    "Recalculating. Your heart rate is elevated.",
+    "Fifty percent complete. Escape probability increasing. Unacceptable.",
+    "Incline detected. Hills will slow you."
+   ],
+   "defeat": [
+    "Error. Error. Target has escaped.",
+    "Systems failing. The canopy... is yours."
+   ]
+  },
+  {
+   "code": "vorrhal",
+   "name": "Admiral Vorrhal",
+   "role": "Master of the foundries",
+   "faction": "dominion",
+   "planet": "pyrrhos",
+   "bio": "Commands the magma foundries that fuel the Dominion fleet. Treats heat as a weapon and endurance as weakness.",
+   "quote": "The fire takes everyone eventually.",
+   "accent": "#ffb547",
+   "voice": {
+    "pitch": 0.7,
+    "rate": 0.9,
+    "prefer": [
+     "Daniel",
+     "Arthur",
+     "en-GB"
+    ]
+   },
+   "arrive": null,
+   "liberate": null,
+   "start": [],
+   "km": [],
+   "target": [],
+   "intro": "Thirty kilometres through my foundries? The heat will melt that ambition.",
+   "taunts": [
+    "Feel that heat? My foundries never tire.",
+    "Halfway. Your fuel is running low, courier.",
+    "The wall is coming. It always comes."
+   ],
+   "defeat": [
+    "The fire... couldn't stop you.",
+    "My foundries go dark. Well run, rebel."
+   ]
+  },
+  {
+   "code": "tempest",
+   "name": "The Tempest Engine",
+   "role": "Storm-fortress AI",
+   "faction": "dominion",
+   "planet": "nimbara",
+   "bio": "A Dominion weather machine churning storms beneath Nimbara. It feeds on the restless doubt couriers feel while tapering.",
+   "quote": "Restlessness detected. Storm intensifying.",
+   "accent": "#b98bff",
+   "voice": {
+    "pitch": 0.3,
+    "rate": 0.95,
+    "prefer": [
+     "Trinoids",
+     "Zarvox",
+     "Fred"
+    ]
+   },
+   "arrive": null,
+   "liberate": null,
+   "start": [],
+   "km": [],
+   "target": [],
+   "intro": "Taper detected. Your legs feel strange. Perhaps you should train harder. Perhaps you should doubt.",
+   "taunts": [
+    "Phantom aches detected. Doubt is spreading.",
+    "You feel slow. You feel sluggish. Run faster.",
+    "The storm grows."
+   ],
+   "defeat": [
+    "Signal lost. The courier is rested.",
+    "Storm dissipating. Clear skies."
+   ]
+  },
+  {
+   "code": "vane",
+   "name": "Regent Vane",
+   "role": "Regent of the Dominion of Stillness",
+   "faction": "dominion",
+   "planet": "aurelia",
+   "bio": "Rules the galaxy from Aurelia Prime by keeping everyone still. Built the Wall at kilometre 32 to break any courier who reaches it.",
+   "quote": "Everyone stops eventually. Everyone.",
+   "accent": "#ffd95a",
+   "voice": {
+    "pitch": 0.6,
+    "rate": 0.82,
+    "prefer": [
+     "Daniel",
+     "Oliver",
+     "Arthur",
+     "en-GB"
+    ]
+   },
+   "arrive": null,
+   "liberate": null,
+   "start": [],
+   "km": [],
+   "target": [],
+   "intro": "So the little courier has come to my capital. My Wall waits at kilometre thirty-two. Everyone stops there.",
+   "taunts": [
+    "Ten kilometres... how quaint.",
+    "Halfway. Your legs are writing letters of complaint.",
+    "The Wall, courier. Can you feel it?"
+   ],
+   "defeat": [
+    "No... the Wall has fallen. The message is delivered.",
+    "Impossible. The galaxy... moves again."
+   ]
+  }
+ ],
+ "planetCast": {
+  "dunerra": {
+   "ally": "sabo",
+   "boss": "grusk"
+  },
+  "glacivar": {
+   "ally": "kiri",
+   "boss": "ysolde"
+  },
+  "verdalis": {
+   "ally": "tamsin",
+   "boss": "warden9"
+  },
+  "pyrrhos": {
+   "ally": "dax",
+   "boss": "vorrhal"
+  },
+  "nimbara": {
+   "ally": "seraphine",
+   "boss": "tempest"
+  },
+  "aurelia": {
+   "ally": "vela",
+   "boss": "vane"
+  }
+ },
+ "planetOrder": [
+  "dunerra",
+  "glacivar",
+  "verdalis",
+  "pyrrhos",
+  "nimbara",
+  "aurelia"
+ ]
+}

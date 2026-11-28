@@ -1,0 +1,32 @@
+{
+ "calendar_enabled": false,
+ "created_at": "2026-11-28T12:06:25Z",
+ "display_name": "Fixture Pilot",
+ "email": "pilot@example.com",
+ "has_password": true,
+ "id": "a6a8c493-83e4-4e0e-a316-21dd662a867c",
+ "passkey_count": 0,
+ "profile": {
+  "ability": "returning",
+  "blade_color": "cyan",
+  "days_per_week": 4,
+  "droid_skin": "classic",
+  "goal_time_sec": null,
+  "intro_seen": false,
+  "long_run_day": 5,
+  "onboarded": false,
+  "race_date": null,
+  "race_name": null,
+  "recent_5k_sec": null,
+  "reminder_time": "07:00",
+  "ship": {
+   "engine": "standard",
+   "hull": "scout",
+   "paint": "rebel"
+  },
+  "story_seen": [],
+  "timezone": "UTC",
+  "title": "title_recruit",
+  "units": "km"
+ }
+}

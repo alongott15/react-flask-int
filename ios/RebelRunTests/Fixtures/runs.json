@@ -1,0 +1,33 @@
+{
+ "has_more": false,
+ "runs": [
+  {
+   "distance_km": 1.3,
+   "duration_sec": 480,
+   "has_route": true,
+   "id": "40ed43f0-bc94-4520-b81e-aace7a541180",
+   "local_date": "2026-11-28",
+   "route_preview": "_sxbE_~gsEkiAed@",
+   "rpe": 4,
+   "source": "gps",
+   "started_at": "2026-11-28T10:06:25Z",
+   "workout_id": null,
+   "workout_kind": null,
+   "workout_title": null
+  },
+  {
+   "distance_km": 6.2,
+   "duration_sec": 2300,
+   "has_route": false,
+   "id": "6fe0a8b0-ea67-4cf5-abbd-fee882b4184a",
+   "local_date": "2026-11-26",
+   "route_preview": null,
+   "rpe": null,
+   "source": "manual",
+   "started_at": "2026-11-26T10:06:25Z",
+   "workout_id": null,
+   "workout_kind": null,
+   "workout_title": null
+  }
+ ]
+}

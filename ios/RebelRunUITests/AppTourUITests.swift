@@ -1,0 +1,190 @@
+import XCTest
+
+/// Drives the real app against a local Rebel Run server (http://localhost:5000) and captures screenshots.
+/// CI starts the Flask backend before running this; skipped when no server is reachable.
+final class AppTourUITests: XCTestCase {
+    private var app: XCUIApplication!
+    private var shot = 0
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        let reachable: Bool = {
+            let sem = DispatchSemaphore(value: 0)
+            var ok = false
+            var req = URLRequest(url: URL(string: "http://localhost:5000/api/auth/config")!)
+            req.timeoutInterval = 3
+            URLSession.shared.dataTask(with: req) { _, resp, _ in
+                ok = (resp as? HTTPURLResponse)?.statusCode == 200
+                sem.signal()
+            }.resume()
+            _ = sem.wait(timeout: .now() + 5)
+            return ok
+        }()
+        try XCTSkipUnless(reachable, "No local Rebel Run server — skipping the UI tour")
+        app = XCUIApplication()
+        addUIInterruptionMonitor(withDescription: "System alerts") { alert in
+            for label in ["Allow While Using App", "Allow Once", "Allow", "OK", "Not Now", "Don’t Allow"] where alert.buttons[label].exists {
+                alert.buttons[label].tap()
+                return true
+            }
+            return false
+        }
+        app.launch()
+    }
+
+    private func snap(_ name: String) {
+        shot += 1
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = String(format: "%02d-%@", shot, name)
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    private func tapWhenReady(_ e: XCUIElement, timeout: TimeInterval = 15, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(e.waitForExistence(timeout: timeout), "\(e) never appeared", file: file, line: line)
+        let deadline = Date().addingTimeInterval(timeout)
+        while !e.isHittable || !e.isEnabled, Date() < deadline { RunLoop.current.run(until: Date().addingTimeInterval(0.3)) }
+        e.tap()
+    }
+
+    private func pause(_ s: TimeInterval) { RunLoop.current.run(until: Date().addingTimeInterval(s)) }
+
+    /// Location permission alerts belong to SpringBoard.
+    private func allowSystemAlerts() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for label in ["Allow While Using App", "Allow Once"] {
+            let b = springboard.buttons[label]
+            if b.waitForExistence(timeout: 2) { b.tap(); return }
+        }
+    }
+
+    func testTour() throws {
+        // Server setup
+        let server = app.textFields["serverField"]
+        XCTAssertTrue(server.waitForExistence(timeout: 20))
+        snap("server-setup")
+        server.tap()
+        server.typeText("http://localhost:5000")
+        tapWhenReady(app.buttons["Connect"])
+
+        // Enlist
+        tapWhenReady(app.segmentedControls.buttons["Enlist"])
+        let name = app.textFields["nameField"]
+        tapWhenReady(name)
+        name.typeText("Alon")
+        let email = app.textFields["emailField"]
+        email.tap()
+        email.typeText("pilot\(Int(Date().timeIntervalSince1970))@rebel.run")
+        let password = app.secureTextFields["passwordField"]
+        password.tap()
+        password.typeText("nebula runner 42 kilometres")
+        snap("enlist")
+        tapWhenReady(app.buttons["authSubmit"])
+
+        // Onboarding
+        XCTAssertTrue(app.staticTexts["Call sign".uppercased()].waitForExistence(timeout: 15) || app.buttons["Continue"].exists)
+        app.buttons["Violet"].tap()
+        snap("onboarding-pilot")
+        tapWhenReady(app.buttons["Continue"])
+        tapWhenReady(app.buttons["Returning runner"].firstMatch.exists ? app.buttons["Returning runner"].firstMatch : app.staticTexts["Returning runner"])
+        snap("onboarding-origin")
+        tapWhenReady(app.buttons["Continue"])
+        snap("onboarding-target")
+        tapWhenReady(app.buttons["Continue"])
+        snap("onboarding-schedule")
+        tapWhenReady(app.buttons["Continue"])
+        XCTAssertTrue(app.staticTexts["Ally Sabo Renn · Boss Sandlord Grusk"].waitForExistence(timeout: 20))
+        snap("onboarding-briefing")
+        tapWhenReady(app.buttons["Engage hyperdrive"])
+
+        // Opening crawl
+        let skip = app.buttons["Skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 20))
+        pause(9)
+        snap("crawl")
+        skip.tap()
+
+        // Story transmissions
+        let ack = app.buttons["Acknowledge"]
+        XCTAssertTrue(ack.waitForExistence(timeout: 15))
+        pause(3)
+        snap("transmission-intro")
+        ack.tap()
+        XCTAssertTrue(ack.waitForExistence(timeout: 10))
+        pause(3)
+        snap("transmission-dunerra")
+        ack.tap()
+
+        // Command deck
+        XCTAssertTrue(app.staticTexts["Med-bay"].waitForExistence(timeout: 15))
+        pause(1.5)
+        snap("dashboard")
+        app.swipeUp()
+        pause(1)
+        snap("dashboard-scrolled")
+
+        // Med-bay scan
+        let scan = app.buttons["Start scan"]
+        if scan.exists {
+            scan.tap()
+            for label in ["Good", "Light", "Charged"] { tapWhenReady(app.buttons[label].firstMatch) }
+            snap("medbay-scan")
+            tapWhenReady(app.buttons["Complete scan"])
+            pause(2)
+        }
+
+        // Free run → launch bay → live → debrief → reward
+        app.swipeDown()
+        tapWhenReady(app.buttons["Free run"])
+        allowSystemAlerts()
+        XCTAssertTrue(app.buttons["Ignite"].waitForExistence(timeout: 10))
+        pause(1.5)
+        snap("launch-bay")
+        app.buttons["Ignite"].tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 15))
+        pause(33)
+        snap("live-run")
+        app.buttons["Pause"].tap()
+        tapWhenReady(app.buttons["Finish run"])
+        tapWhenReady(app.buttons["Finish & debrief"])
+        let distance = app.textFields.firstMatch
+        XCTAssertTrue(app.staticTexts["Debrief"].waitForExistence(timeout: 10))
+        distance.tap()
+        distance.typeText("0.15")
+        app.buttons["4"].firstMatch.tap()
+        snap("debrief")
+        app.swipeUp()
+        tapWhenReady(app.buttons["Save to logbook"])
+        let cont = app.buttons["Continue"]
+        if cont.waitForExistence(timeout: 15) {
+            pause(1.5)
+            snap("reward")
+            cont.tap()
+        }
+
+        // Missions
+        tapWhenReady(app.tabBars.buttons["Missions"])
+        pause(2)
+        snap("missions")
+
+        // Logbook
+        tapWhenReady(app.tabBars.buttons["Logbook"])
+        pause(2)
+        snap("logbook")
+
+        // Galaxy
+        tapWhenReady(app.tabBars.buttons["Galaxy"])
+        pause(2)
+        snap("galaxy-map")
+        for section in ["Crew", "Hangar", "Badges"] {
+            tapWhenReady(app.segmentedControls.buttons[section])
+            pause(1.5)
+            snap("galaxy-\(section.lowercased())")
+        }
+
+        // Settings
+        tapWhenReady(app.tabBars.buttons["Settings"])
+        pause(1.5)
+        snap("settings")
+    }
+}

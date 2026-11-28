@@ -1,0 +1,519 @@
+{
+ "achievements": [
+  {
+   "code": "first_steps",
+   "desc": "Log your very first run.",
+   "glyph": "boot",
+   "name": "First Steps",
+   "tier": "bronze",
+   "unlocked_at": "2026-11-26T10:06:25Z",
+   "xp": 100
+  },
+  {
+   "code": "holo_cartographer",
+   "desc": "Record a run with live GPS.",
+   "glyph": "map",
+   "name": "Holo-Cartographer",
+   "tier": "bronze",
+   "unlocked_at": "2026-11-28T10:06:25Z",
+   "xp": 100
+  },
+  {
+   "code": "dawn_patrol",
+   "desc": "Start a run before 07:00.",
+   "glyph": "sunrise",
+   "name": "Dawn Patrol",
+   "tier": "bronze",
+   "unlocked_at": null,
+   "xp": 100
+  },
+  {
+   "code": "night_shift",
+   "desc": "Start a run after 20:00.",
+   "glyph": "moon",
+   "name": "Night Shift",
+   "tier": "bronze",
+   "unlocked_at": null,
+   "xp": 100
+  },
+  {
+   "code": "hyperspace_jump",
+   "desc": "Run 30 minutes without a walk break.",
+   "glyph": "warp",
+   "name": "Hyperspace Jump",
+   "tier": "silver",
+   "unlocked_at": "2026-11-26T10:06:25Z",
+   "xp": 200
+  },
+  {
+   "code": "comeback",
+   "desc": "Return to running after 10+ days away. Every comeback counts.",
+   "glyph": "return",
+   "name": "Comeback Pilot",
+   "tier": "bronze",
+   "unlocked_at": null,
+   "xp": 150
+  },
+  {
+   "code": "holo_5k",
+   "desc": "Complete a single run of 5 km.",
+   "glyph": "5k",
+   "name": "5K Holo-Badge",
+   "tier": "bronze",
+   "unlocked_at": "2026-11-26T10:06:25Z",
+   "xp": 150
+  },
+  {
+   "code": "holo_10k",
+   "desc": "Complete a single run of 10 km.",
+   "glyph": "10k",
+   "name": "10K Starfighter",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 250
+  },
+  {
+   "code": "half_galaxy",
+   "desc": "Complete a half-marathon distance (21.1 km).",
+   "glyph": "half",
+   "name": "Half the Galaxy",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 500
+  },
+  {
+   "code": "wall_30k",
+   "desc": "Complete a single run of 30 km.",
+   "glyph": "wall",
+   "name": "Through the Wall",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 600
+  },
+  {
+   "code": "legend",
+   "desc": "Run the full 42.195 km.",
+   "glyph": "crown",
+   "name": "Legend of the Long Run",
+   "tier": "legendary",
+   "unlocked_at": null,
+   "xp": 2000
+  },
+  {
+   "code": "sector_cleared",
+   "desc": "Finish at least 80% of a week's missions.",
+   "glyph": "shield",
+   "name": "Sector Cleared",
+   "tier": "bronze",
+   "unlocked_at": null,
+   "xp": 100
+  },
+  {
+   "code": "flawless_sector",
+   "desc": "Complete every mission in a week.",
+   "glyph": "star",
+   "name": "Flawless Sector",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 150
+  },
+  {
+   "code": "hyperlane_4",
+   "desc": "Clear 4 weeks in a row.",
+   "glyph": "chain",
+   "name": "Unbroken Hyperlane",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 300
+  },
+  {
+   "code": "hyperlane_12",
+   "desc": "Clear 12 weeks in a row.",
+   "glyph": "chain",
+   "name": "Iron Discipline",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 800
+  },
+  {
+   "code": "boss_5",
+   "desc": "Defeat 5 long-run bosses.",
+   "glyph": "skull",
+   "name": "Boss Hunter",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 250
+  },
+  {
+   "code": "boss_15",
+   "desc": "Defeat 15 long-run bosses.",
+   "glyph": "skull",
+   "name": "Boss Slayer",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 600
+  },
+  {
+   "code": "parsecs_100",
+   "desc": "Run 100 km in total.",
+   "glyph": "galaxy",
+   "name": "100 Parsecs",
+   "tier": "bronze",
+   "unlocked_at": null,
+   "xp": 200
+  },
+  {
+   "code": "parsecs_250",
+   "desc": "Run 250 km in total.",
+   "glyph": "galaxy",
+   "name": "250 Parsecs",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 300
+  },
+  {
+   "code": "parsecs_500",
+   "desc": "Run 500 km in total.",
+   "glyph": "galaxy",
+   "name": "500 Parsecs",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 500
+  },
+  {
+   "code": "parsecs_1000",
+   "desc": "Run 1,000 km in total.",
+   "glyph": "galaxy",
+   "name": "Thousand Parsecs",
+   "tier": "legendary",
+   "unlocked_at": null,
+   "xp": 1000
+  },
+  {
+   "code": "droid_maintenance",
+   "desc": "Complete 10 strength missions.",
+   "glyph": "wrench",
+   "name": "Droid Maintenance",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 200
+  },
+  {
+   "code": "negative_split",
+   "desc": "Run the second half of a 5 km+ GPS run faster than the first.",
+   "glyph": "bolt",
+   "name": "Negative Split",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 200
+  },
+  {
+   "code": "consistency_25",
+   "desc": "Log 25 runs.",
+   "glyph": "orbit",
+   "name": "The Way of Consistency",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 300
+  },
+  {
+   "code": "consistency_100",
+   "desc": "Log 100 runs.",
+   "glyph": "orbit",
+   "name": "Centurion",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 1000
+  },
+  {
+   "code": "medbay_7",
+   "desc": "Complete 7 recovery check-ins.",
+   "glyph": "heart",
+   "name": "Med-Bay Regular",
+   "tier": "bronze",
+   "unlocked_at": null,
+   "xp": 150
+  },
+  {
+   "code": "medbay_30",
+   "desc": "Complete 30 recovery check-ins.",
+   "glyph": "heart",
+   "name": "Iron Hull",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 400
+  },
+  {
+   "code": "liberated_dunerra",
+   "desc": "Complete 75% of the missions on Dunerra.",
+   "glyph": "planet",
+   "name": "Dunerra Liberated",
+   "planet": "dunerra",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 400
+  },
+  {
+   "code": "liberated_glacivar",
+   "desc": "Complete 75% of the missions on Glacivar.",
+   "glyph": "planet",
+   "name": "Glacivar Liberated",
+   "planet": "glacivar",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 400
+  },
+  {
+   "code": "liberated_verdalis",
+   "desc": "Complete 75% of the missions on Verdalis.",
+   "glyph": "planet",
+   "name": "Verdalis Liberated",
+   "planet": "verdalis",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 400
+  },
+  {
+   "code": "liberated_pyrrhos",
+   "desc": "Complete 75% of the missions on Pyrrhos.",
+   "glyph": "planet",
+   "name": "Pyrrhos Liberated",
+   "planet": "pyrrhos",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 400
+  },
+  {
+   "code": "liberated_nimbara",
+   "desc": "Complete 75% of the missions on Nimbara.",
+   "glyph": "planet",
+   "name": "Nimbara Liberated",
+   "planet": "nimbara",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 400
+  }
+ ],
+ "heat": {
+  "acute_km": 7.5,
+  "chronic_km": 1.9,
+  "level": "cool",
+  "ratio": 4.0
+ },
+ "legend": false,
+ "planets": [
+  {
+   "biome": "Desert homeworld",
+   "boss": "Sandlord Grusk",
+   "code": "dunerra",
+   "color": "#f2b25c",
+   "end": "2027-01-09",
+   "lore": "A sun-scorched outpost squeezed by Sandlord Grusk's tax patrols. Old courier Sabo Renn teaches recruits to cross the dunes in bursts \u2014 run, walk, repeat \u2014 until your legs remember what they were built for.",
+   "missions": 25,
+   "name": "Dunerra",
+   "phase": "foundation",
+   "progress": 0.0,
+   "start": "2026-11-29",
+   "status": "active"
+  },
+  {
+   "biome": "Ice world",
+   "boss": "Frost Marshal Ysolde",
+   "code": "glacivar",
+   "color": "#8fdcff",
+   "end": "2027-03-06",
+   "lore": "The Dominion's frozen garrison. Scout Kiri Vos knows the secret of the ice: slow, steady kilometres forge an engine the cold can't stop.",
+   "missions": 32,
+   "name": "Glacivar",
+   "phase": "base",
+   "progress": 0.0,
+   "start": "2027-01-11",
+   "status": "locked"
+  },
+  {
+   "biome": "Forest moon",
+   "boss": "Warden-9",
+   "code": "verdalis",
+   "color": "#6be08a",
+   "end": "2027-05-01",
+   "lore": "A forest moon hunted by the Dominion droid Warden-9. Ranger Tamsin Oak leads you up the ridgelines \u2014 longer missions, the first tempo runs, and the galaxy starts to notice you.",
+   "missions": 32,
+   "name": "Verdalis",
+   "phase": "build",
+   "progress": 0.0,
+   "start": "2027-03-08",
+   "status": "locked"
+  },
+  {
+   "biome": "Lava world",
+   "boss": "Admiral Vorrhal",
+   "code": "pyrrhos",
+   "color": "#ff7a45",
+   "end": "2027-06-05",
+   "lore": "Admiral Vorrhal's magma foundries. Defector pilot Dax Ember knows every lava tunnel \u2014 this is where the 30-kilometre boss fights are won. Fuel well, sleep well, respect the fire.",
+   "missions": 20,
+   "name": "Pyrrhos",
+   "phase": "peak",
+   "progress": 0.0,
+   "start": "2027-05-03",
+   "status": "locked"
+  },
+  {
+   "biome": "Cloud city",
+   "boss": "The Tempest Engine",
+   "code": "nimbara",
+   "color": "#e7b8ff",
+   "end": "2027-06-19",
+   "lore": "A cloud city hidden from the Dominion. Baroness Seraphine Aerin insists you rest: less volume, sharp legs, reactor charging to full while the Tempest Engine prowls the storms below.",
+   "missions": 8,
+   "name": "Nimbara",
+   "phase": "taper",
+   "progress": 0.0,
+   "start": "2027-06-07",
+   "status": "locked"
+  },
+  {
+   "biome": "Dominion capital",
+   "boss": "Regent Vane",
+   "code": "aurelia",
+   "color": "#ffd95a",
+   "end": "2027-06-26",
+   "lore": "The capital of the Dominion of Stillness. Regent Vane's Wall rises at kilometre 32 \u2014 42.195 kilometres stand between you and a free galaxy.",
+   "missions": 3,
+   "name": "Aurelia Prime",
+   "phase": "race",
+   "progress": 0.0,
+   "start": "2027-06-21",
+   "status": "locked"
+  }
+ ],
+ "rank": {
+  "base_name": "Scout",
+  "index": 1,
+  "name": "Scout",
+  "next_name": "Pilot",
+  "next_threshold": 1200,
+  "progress": 0.2938,
+  "threshold": 400
+ },
+ "ranks": [
+  {
+   "name": "Cadet",
+   "threshold": 0
+  },
+  {
+   "name": "Scout",
+   "threshold": 400
+  },
+  {
+   "name": "Pilot",
+   "threshold": 1200
+  },
+  {
+   "name": "Pathfinder",
+   "threshold": 2500
+  },
+  {
+   "name": "Ranger",
+   "threshold": 4500
+  },
+  {
+   "name": "Knight",
+   "threshold": 7000
+  },
+  {
+   "name": "Commander",
+   "threshold": 10500
+  },
+  {
+   "name": "Vanguard",
+   "threshold": 15000
+  },
+  {
+   "name": "Master",
+   "threshold": 20500
+  },
+  {
+   "name": "Grandmaster",
+   "threshold": 27000
+  }
+ ],
+ "recent_xp": [
+  {
+   "amount": 10,
+   "at": "2026-11-28T12:00:00Z",
+   "label": "Med-bay scan",
+   "reason": "checkin",
+   "ref": "ae3cbbd9-d242-45c8-9085-5509541e8db9"
+  },
+  {
+   "amount": 13,
+   "at": "2026-11-28T10:06:25Z",
+   "label": "1.3 km run",
+   "reason": "run",
+   "ref": "40ed43f0-bc94-4520-b81e-aace7a541180"
+  },
+  {
+   "amount": 100,
+   "at": "2026-11-28T10:06:25Z",
+   "label": "Holo-Cartographer",
+   "reason": "achievement",
+   "ref": "holo_cartographer"
+  },
+  {
+   "amount": 62,
+   "at": "2026-11-26T10:06:25Z",
+   "label": "6.2 km run",
+   "reason": "run",
+   "ref": "6fe0a8b0-ea67-4cf5-abbd-fee882b4184a"
+  },
+  {
+   "amount": 100,
+   "at": "2026-11-26T10:06:25Z",
+   "label": "First Steps",
+   "reason": "achievement",
+   "ref": "first_steps"
+  },
+  {
+   "amount": 200,
+   "at": "2026-11-26T10:06:25Z",
+   "label": "Hyperspace Jump",
+   "reason": "achievement",
+   "ref": "hyperspace_jump"
+  },
+  {
+   "amount": 150,
+   "at": "2026-11-26T10:06:25Z",
+   "label": "5K Holo-Badge",
+   "reason": "achievement",
+   "ref": "holo_5k"
+  }
+ ],
+ "streak": {
+  "best": 0,
+  "current": 0
+ },
+ "totals": {
+  "km": 7.5,
+  "longest_km": 6.2,
+  "runs": 2,
+  "seconds": 2780
+ },
+ "unlocked_codes": [
+  "first_steps",
+  "holo_5k",
+  "holo_cartographer",
+  "hyperspace_jump"
+ ],
+ "weeks": [
+  {
+   "cleared": false,
+   "evaluated": false,
+   "flawless": false,
+   "missions": 1,
+   "score": 0.0,
+   "start": "2026-11-23"
+  }
+ ],
+ "xp": 635
+}

@@ -1,0 +1,3692 @@
+{
+ "created_at": "2026-11-28T12:06:25Z",
+ "id": "f1ee8a2e-b071-461c-8cff-99b425ff9724",
+ "params": {
+  "ability": "returning",
+  "days_per_week": 4,
+  "goal_time_sec": 16200,
+  "long_run_day": 5,
+  "race_date": "2027-06-26",
+  "race_name": null,
+  "recent_5k_sec": null,
+  "strength": true
+ },
+ "race_date": "2027-06-26",
+ "start_date": "2026-11-28",
+ "summary": {
+  "ability": "returning",
+  "foundation_weeks": 6,
+  "goal_time_sec": 16200,
+  "paces": null,
+  "peak_long_run_km": 30.0,
+  "peak_week_km": 56.5,
+  "phases": [
+   {
+    "end_week": 6,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start_week": 1
+   },
+   {
+    "end_week": 14,
+    "phase": "base",
+    "planet": "glacivar",
+    "start_week": 7
+   },
+   {
+    "end_week": 22,
+    "phase": "build",
+    "planet": "verdalis",
+    "start_week": 15
+   },
+   {
+    "end_week": 27,
+    "phase": "peak",
+    "planet": "pyrrhos",
+    "start_week": 23
+   },
+   {
+    "end_week": 29,
+    "phase": "taper",
+    "planet": "nimbara",
+    "start_week": 28
+   },
+   {
+    "end_week": 30,
+    "phase": "race",
+    "planet": "aurelia",
+    "start_week": 30
+   }
+  ],
+  "race_date": "2027-06-26",
+  "recommended_weeks": 26,
+  "start_date": "2026-11-28",
+  "total_km": 889.4,
+  "warnings": [],
+  "weekly": [
+   {
+    "cutback": false,
+    "km": 19.4,
+    "long_run_km": 5.3,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start": "2026-11-30",
+    "week": 1
+   },
+   {
+    "cutback": false,
+    "km": 19.6,
+    "long_run_km": 5.5,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start": "2026-12-07",
+    "week": 2
+   },
+   {
+    "cutback": false,
+    "km": 23.5,
+    "long_run_km": 6.7,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start": "2026-12-14",
+    "week": 3
+   },
+   {
+    "cutback": false,
+    "km": 22.2,
+    "long_run_km": 6.6,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start": "2026-12-21",
+    "week": 4
+   },
+   {
+    "cutback": false,
+    "km": 22.5,
+    "long_run_km": 7.2,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start": "2026-12-28",
+    "week": 5
+   },
+   {
+    "cutback": false,
+    "km": 21.3,
+    "long_run_km": 6.3,
+    "phase": "foundation",
+    "planet": "dunerra",
+    "start": "2027-01-04",
+    "week": 6
+   },
+   {
+    "cutback": false,
+    "km": 17.0,
+    "long_run_km": 6.5,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-01-11",
+    "week": 7
+   },
+   {
+    "cutback": false,
+    "km": 17.5,
+    "long_run_km": 7.0,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-01-18",
+    "week": 8
+   },
+   {
+    "cutback": false,
+    "km": 19.5,
+    "long_run_km": 8.0,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-01-25",
+    "week": 9
+   },
+   {
+    "cutback": true,
+    "km": 14.5,
+    "long_run_km": 5.5,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-02-01",
+    "week": 10
+   },
+   {
+    "cutback": false,
+    "km": 20.5,
+    "long_run_km": 9.0,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-02-08",
+    "week": 11
+   },
+   {
+    "cutback": false,
+    "km": 22.5,
+    "long_run_km": 10.0,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-02-15",
+    "week": 12
+   },
+   {
+    "cutback": false,
+    "km": 24.0,
+    "long_run_km": 11.0,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-02-22",
+    "week": 13
+   },
+   {
+    "cutback": true,
+    "km": 17.0,
+    "long_run_km": 7.5,
+    "phase": "base",
+    "planet": "glacivar",
+    "start": "2027-03-01",
+    "week": 14
+   },
+   {
+    "cutback": false,
+    "km": 25.5,
+    "long_run_km": 12.0,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-03-08",
+    "week": 15
+   },
+   {
+    "cutback": false,
+    "km": 28.5,
+    "long_run_km": 13.5,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-03-15",
+    "week": 16
+   },
+   {
+    "cutback": false,
+    "km": 30.0,
+    "long_run_km": 14.5,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-03-22",
+    "week": 17
+   },
+   {
+    "cutback": true,
+    "km": 21.0,
+    "long_run_km": 10.5,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-03-29",
+    "week": 18
+   },
+   {
+    "cutback": false,
+    "km": 33.5,
+    "long_run_km": 16.5,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-04-05",
+    "week": 19
+   },
+   {
+    "cutback": false,
+    "km": 36.5,
+    "long_run_km": 18.0,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-04-12",
+    "week": 20
+   },
+   {
+    "cutback": false,
+    "km": 39.5,
+    "long_run_km": 20.0,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-04-19",
+    "week": 21
+   },
+   {
+    "cutback": true,
+    "km": 26.0,
+    "long_run_km": 14.0,
+    "phase": "build",
+    "planet": "verdalis",
+    "start": "2027-04-26",
+    "week": 22
+   },
+   {
+    "cutback": false,
+    "km": 43.0,
+    "long_run_km": 22.0,
+    "phase": "peak",
+    "planet": "pyrrhos",
+    "start": "2027-05-03",
+    "week": 23
+   },
+   {
+    "cutback": false,
+    "km": 47.5,
+    "long_run_km": 24.5,
+    "phase": "peak",
+    "planet": "pyrrhos",
+    "start": "2027-05-10",
+    "week": 24
+   },
+   {
+    "cutback": false,
+    "km": 51.5,
+    "long_run_km": 27.0,
+    "phase": "peak",
+    "planet": "pyrrhos",
+    "start": "2027-05-17",
+    "week": 25
+   },
+   {
+    "cutback": true,
+    "km": 34.0,
+    "long_run_km": 19.0,
+    "phase": "peak",
+    "planet": "pyrrhos",
+    "start": "2027-05-24",
+    "week": 26
+   },
+   {
+    "cutback": false,
+    "km": 56.5,
+    "long_run_km": 30.0,
+    "phase": "peak",
+    "planet": "pyrrhos",
+    "start": "2027-05-31",
+    "week": 27
+   },
+   {
+    "cutback": false,
+    "km": 45.5,
+    "long_run_km": 22.5,
+    "phase": "taper",
+    "planet": "nimbara",
+    "start": "2027-06-07",
+    "week": 28
+   },
+   {
+    "cutback": false,
+    "km": 35.0,
+    "long_run_km": 16.5,
+    "phase": "taper",
+    "planet": "nimbara",
+    "start": "2027-06-14",
+    "week": 29
+   },
+   {
+    "cutback": false,
+    "km": 50.2,
+    "long_run_km": 42.195,
+    "phase": "race",
+    "planet": "aurelia",
+    "start": "2027-06-21",
+    "week": 30
+   }
+  ],
+  "weeks": 30
+ },
+ "weeks": 30,
+ "workouts": [
+  {
+   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+   "date": "2026-11-29",
+   "id": "70fa7948-e922-4c5f-aef2-b36377020f84",
+   "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10). This first flight calibrates your droid \u2014 note how it feels, no heroics.",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 6,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 240
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Calibration Flight",
+   "week_index": 0,
+   "xp": 50
+  },
+  {
+   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+   "date": "2026-11-30",
+   "id": "28e9dbcd-13f7-431d-9ef3-deea3068d6ad",
+   "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 6,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 240
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Dune Crossing",
+   "week_index": 1,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2026-12-01",
+   "id": "0b858a51-5a96-4b13-93c1-401a9dafbc35",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 1,
+   "xp": 30
+  },
+  {
+   "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
+   "date": "2026-12-02",
+   "id": "92ab3eda-111d-4cb9-bd41-946e684a3900",
+   "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 6,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 240
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Dune Crossing",
+   "week_index": 1,
+   "xp": 50
+  },
+  {
+   "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
+   "date": "2026-12-03",
+   "id": "6b84cea0-368b-412f-b40d-e427d3a848d5",
+   "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 6,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 240
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Dune Crossing",
+   "week_index": 1,
+   "xp": 50
+  },
+  {
+   "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
+   "date": "2026-12-05",
+   "id": "bc9e8e78-6fe3-4a88-8275-27786e375730",
+   "instructions": "5 min brisk walk warm-up \u00b7 7 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "long",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 7,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 240
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.3,
+   "target_duration_sec": 2640,
+   "title": "Boss: Sandlord Grusk",
+   "week_index": 1,
+   "xp": 100
+  },
+  {
+   "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
+   "date": "2026-12-07",
+   "id": "5f908ff5-aae0-4020-8d09-0733e892c9c2",
+   "instructions": "5 min brisk walk warm-up \u00b7 5 \u00d7 (5 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 5,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 300
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Dune Crossing",
+   "week_index": 2,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2026-12-08",
+   "id": "14599116-dae8-4ab5-8b31-458b2872b78e",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 2,
+   "xp": 30
+  },
+  {
+   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+   "date": "2026-12-09",
+   "id": "402f1218-0c7a-444c-b1c3-e35b869b0cac",
+   "instructions": "5 min brisk walk warm-up \u00b7 5 \u00d7 (5 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 5,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 300
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Dune Crossing",
+   "week_index": 2,
+   "xp": 50
+  },
+  {
+   "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
+   "date": "2026-12-10",
+   "id": "4faf0d85-663c-4622-baa1-e2aface61533",
+   "instructions": "5 min brisk walk warm-up \u00b7 5 \u00d7 (5 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 5,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 300
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 4.7,
+   "target_duration_sec": 2340,
+   "title": "Dune Crossing",
+   "week_index": 2,
+   "xp": 50
+  },
+  {
+   "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
+   "date": "2026-12-12",
+   "id": "22f7f470-7c2d-46ee-87a8-518f611a179e",
+   "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (5 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "long",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 6,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 300
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.5,
+   "target_duration_sec": 2700,
+   "title": "Boss: Sandlord Grusk",
+   "week_index": 2,
+   "xp": 100
+  },
+  {
+   "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
+   "date": "2026-12-14",
+   "id": "d681ea02-3025-40c0-badd-e25b5655b810",
+   "instructions": "5 min brisk walk warm-up \u00b7 4 \u00d7 (8 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 4,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 480
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.6,
+   "target_duration_sec": 2700,
+   "title": "Dune Crossing",
+   "week_index": 3,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2026-12-15",
+   "id": "b3ac8f05-45b4-43e5-b809-60bc79ea66e0",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 3,
+   "xp": 30
+  },
+  {
+   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+   "date": "2026-12-16",
+   "id": "bf01f63b-42e0-4148-ac09-418d80116405",
+   "instructions": "5 min brisk walk warm-up \u00b7 4 \u00d7 (8 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 4,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 480
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.6,
+   "target_duration_sec": 2700,
+   "title": "Dune Crossing",
+   "week_index": 3,
+   "xp": 50
+  },
+  {
+   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+   "date": "2026-12-17",
+   "id": "475ce83d-1a9f-4878-8322-2d0874ee24f7",
+   "instructions": "5 min brisk walk warm-up \u00b7 4 \u00d7 (8 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 4,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 480
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.6,
+   "target_duration_sec": 2700,
+   "title": "Dune Crossing",
+   "week_index": 3,
+   "xp": 50
+  },
+  {
+   "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
+   "date": "2026-12-19",
+   "id": "f94f4bbe-ec75-4f03-8853-53ed2f664c81",
+   "instructions": "5 min brisk walk warm-up \u00b7 5 \u00d7 (8 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "long",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 5,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 480
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 6.7,
+   "target_duration_sec": 3240,
+   "title": "Boss: Sandlord Grusk",
+   "week_index": 3,
+   "xp": 100
+  },
+  {
+   "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
+   "date": "2026-12-21",
+   "id": "7cd7a5be-cb00-41be-8169-852dda083fd8",
+   "instructions": "5 min brisk walk warm-up \u00b7 3 \u00d7 (10 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 3,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 600
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.2,
+   "target_duration_sec": 2520,
+   "title": "Dune Crossing",
+   "week_index": 4,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2026-12-22",
+   "id": "ab82d68b-c24d-420c-87f8-77c8c0b257a1",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 4,
+   "xp": 30
+  },
+  {
+   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+   "date": "2026-12-23",
+   "id": "e4c92cde-0359-4c43-bf00-0af8d92b5013",
+   "instructions": "5 min brisk walk warm-up \u00b7 3 \u00d7 (10 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 3,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 600
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.2,
+   "target_duration_sec": 2520,
+   "title": "Dune Crossing",
+   "week_index": 4,
+   "xp": 50
+  },
+  {
+   "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
+   "date": "2026-12-24",
+   "id": "ca69f43e-3165-45aa-878c-66cf0e2a3246",
+   "instructions": "5 min brisk walk warm-up \u00b7 3 \u00d7 (10 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 3,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 600
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.2,
+   "target_duration_sec": 2520,
+   "title": "Dune Crossing",
+   "week_index": 4,
+   "xp": 50
+  },
+  {
+   "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
+   "date": "2026-12-26",
+   "id": "a7cf4be6-6918-430c-be97-802bb5e36d4b",
+   "instructions": "5 min brisk walk warm-up \u00b7 4 \u00d7 (10 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "long",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 4,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 600
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 6.6,
+   "target_duration_sec": 3180,
+   "title": "Boss: Sandlord Grusk",
+   "week_index": 4,
+   "xp": 100
+  },
+  {
+   "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
+   "date": "2026-12-28",
+   "id": "ce55f468-b5a2-44ea-9f91-40d573009a6f",
+   "instructions": "5 min brisk walk warm-up \u00b7 2 \u00d7 (15 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 2,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 900
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.1,
+   "target_duration_sec": 2460,
+   "title": "Dune Crossing",
+   "week_index": 5,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2026-12-29",
+   "id": "e23a9825-761f-4e2d-8421-e7aa64d22168",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 5,
+   "xp": 30
+  },
+  {
+   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+   "date": "2026-12-30",
+   "id": "eeb6313a-04ed-43f2-acce-c92eb78a4ba4",
+   "instructions": "5 min brisk walk warm-up \u00b7 2 \u00d7 (15 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 2,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 900
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.1,
+   "target_duration_sec": 2460,
+   "title": "Dune Crossing",
+   "week_index": 5,
+   "xp": 50
+  },
+  {
+   "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
+   "date": "2026-12-31",
+   "id": "fada0ad3-660d-4c20-9e54-f2fd5d3a2425",
+   "instructions": "5 min brisk walk warm-up \u00b7 2 \u00d7 (15 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 2,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 900
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.1,
+   "target_duration_sec": 2460,
+   "title": "Dune Crossing",
+   "week_index": 5,
+   "xp": 50
+  },
+  {
+   "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
+   "date": "2027-01-02",
+   "id": "17181e3f-38a1-4faf-bb8d-5eee8ff6fe75",
+   "instructions": "5 min brisk walk warm-up \u00b7 3 \u00d7 (15 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "long",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 3,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 900
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 7.2,
+   "target_duration_sec": 3420,
+   "title": "Boss: Sandlord Grusk",
+   "week_index": 5,
+   "xp": 100
+  },
+  {
+   "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
+   "date": "2027-01-04",
+   "id": "ca744700-f34d-400b-8113-2a380e5957e2",
+   "instructions": "5 min brisk walk warm-up \u00b7 30 min continuous easy running \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 1,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 1800
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": 2400,
+   "title": "Steady Flight",
+   "week_index": 6,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2027-01-05",
+   "id": "b7cd94eb-5757-4ea3-b399-f67f3a78a664",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 6,
+   "xp": 30
+  },
+  {
+   "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
+   "date": "2027-01-06",
+   "id": "18906209-2a47-49d3-815f-294a7ea28eee",
+   "instructions": "5 min brisk walk warm-up \u00b7 30 min continuous easy running \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 1,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 1800
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": 2400,
+   "title": "Steady Flight",
+   "week_index": 6,
+   "xp": 50
+  },
+  {
+   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+   "date": "2027-01-07",
+   "id": "7e576200-44ea-4b1b-a520-dc6ec63936a9",
+   "instructions": "5 min brisk walk warm-up \u00b7 30 min continuous easy running \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 1,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 1800
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": 2400,
+   "title": "Steady Flight",
+   "week_index": 6,
+   "xp": 50
+  },
+  {
+   "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
+   "date": "2027-01-09",
+   "id": "f892ccb2-a101-4617-bfda-12a5d2fe4bdb",
+   "instructions": "5 min brisk walk warm-up \u00b7 40 min continuous easy running \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "long",
+   "phase": "foundation",
+   "planet": "dunerra",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 1,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 2400
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": 6.3,
+   "target_duration_sec": 3000,
+   "title": "Boss: Sandlord Grusk",
+   "week_index": 6,
+   "xp": 100
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-01-11",
+   "id": "b64d1f3b-9cd6-481f-b6e6-ef4ec54356f8",
+   "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 7,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2027-01-12",
+   "id": "8095adbe-1825-41ee-9092-9ab2681c393d",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 7,
+   "xp": 30
+  },
+  {
+   "briefing": "Easy recon with a few thruster tests at the end. Smooth and quick, never strained.",
+   "date": "2027-01-13",
+   "id": "a1c10043-090c-4e38-8eec-5434b867320f",
+   "instructions": "4 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "intensity": "easy",
+   "kind": "strides",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.0,
+   "target_duration_sec": null,
+   "title": "Patrol + Thruster Bursts",
+   "week_index": 7,
+   "xp": 60
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-01-14",
+   "id": "1ddc1f83-71dc-40ea-855d-c93cf9fee4be",
+   "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 7,
+   "xp": 50
+  },
+  {
+   "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
+   "date": "2027-01-16",
+   "id": "fc330a31-1843-4185-8ad7-dc93ac96ab3c",
+   "instructions": "6.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 6.5,
+   "target_duration_sec": null,
+   "title": "Boss: Frost Marshal Ysolde",
+   "week_index": 7,
+   "xp": 100
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-01-18",
+   "id": "5a6ecd2f-34a5-488c-87e5-144b3fd715fa",
+   "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 8,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2027-01-19",
+   "id": "e40a18cd-59ea-46d7-bd6c-2f18df61747f",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 8,
+   "xp": 30
+  },
+  {
+   "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
+   "date": "2027-01-20",
+   "id": "706cc428-76d9-4ac6-b5ed-bea32a475d71",
+   "instructions": "4 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "intensity": "easy",
+   "kind": "strides",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.0,
+   "target_duration_sec": null,
+   "title": "Patrol + Thruster Bursts",
+   "week_index": 8,
+   "xp": 60
+  },
+  {
+   "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
+   "date": "2027-01-21",
+   "id": "b4b8f6ac-4544-4880-9c1d-a2deaa5fe62e",
+   "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 8,
+   "xp": 50
+  },
+  {
+   "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
+   "date": "2027-01-23",
+   "id": "94c3df07-5053-49bb-9de6-6b02748ded30",
+   "instructions": "7 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 7.0,
+   "target_duration_sec": null,
+   "title": "Boss: Frost Marshal Ysolde",
+   "week_index": 8,
+   "xp": 100
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-01-25",
+   "id": "1588d9f5-e370-4dc8-9c59-7641377d283d",
+   "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 9,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2027-01-26",
+   "id": "09fdced7-b43b-42cf-a318-15bfb9c772b1",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 9,
+   "xp": 30
+  },
+  {
+   "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
+   "date": "2027-01-27",
+   "id": "3a2275a9-c272-4ed1-b651-fd5f36709346",
+   "instructions": "4.5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "intensity": "easy",
+   "kind": "strides",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.5,
+   "target_duration_sec": null,
+   "title": "Patrol + Thruster Bursts",
+   "week_index": 9,
+   "xp": 60
+  },
+  {
+   "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
+   "date": "2027-01-28",
+   "id": "a5e5bc87-0308-491f-b462-9864cc245043",
+   "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 9,
+   "xp": 50
+  },
+  {
+   "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
+   "date": "2027-01-30",
+   "id": "d8244471-339e-4c1a-ae45-24751cfe9a37",
+   "instructions": "8 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 8.0,
+   "target_duration_sec": null,
+   "title": "Boss: Frost Marshal Ysolde",
+   "week_index": 9,
+   "xp": 100
+  },
+  {
+   "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
+   "date": "2027-02-01",
+   "id": "e7b8fc7d-325a-4795-a54f-daa9d3c4a8fd",
+   "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 10,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2027-02-02",
+   "id": "66169e90-f4ff-45c0-a075-2c75d8b4dd25",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 10,
+   "xp": 30
+  },
+  {
+   "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
+   "date": "2027-02-03",
+   "id": "441fca75-85e1-4ff2-926b-78c3a3a48ae5",
+   "instructions": "3 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "intensity": "easy",
+   "kind": "strides",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.0,
+   "target_duration_sec": null,
+   "title": "Patrol + Thruster Bursts",
+   "week_index": 10,
+   "xp": 60
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-02-04",
+   "id": "947bd202-9054-4039-9a4a-bc68409110e3",
+   "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 10,
+   "xp": 50
+  },
+  {
+   "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
+   "date": "2027-02-06",
+   "id": "333b54c5-08f8-48ba-b724-427d81966cb4",
+   "instructions": "5.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 5.5,
+   "target_duration_sec": null,
+   "title": "Boss: Frost Marshal Ysolde",
+   "week_index": 10,
+   "xp": 100
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-02-08",
+   "id": "02c45c21-92a7-471d-882e-e7a15885db97",
+   "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 11,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2027-02-09",
+   "id": "bbcbe032-cb0f-4acc-a7b3-4fa3999656c3",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 11,
+   "xp": 30
+  },
+  {
+   "briefing": "Easy recon with a few thruster tests at the end. Smooth and quick, never strained.",
+   "date": "2027-02-10",
+   "id": "355908cf-cbfd-4a5f-8f01-02acf61efd15",
+   "instructions": "4.5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "intensity": "easy",
+   "kind": "strides",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.5,
+   "target_duration_sec": null,
+   "title": "Patrol + Thruster Bursts",
+   "week_index": 11,
+   "xp": 60
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-02-11",
+   "id": "f7936531-82a5-406a-9aea-ac1653b40c8b",
+   "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 11,
+   "xp": 50
+  },
+  {
+   "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
+   "date": "2027-02-13",
+   "id": "94893018-6a01-413d-8847-f6bcea95a9ec",
+   "instructions": "9 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 9.0,
+   "target_duration_sec": null,
+   "title": "Boss: Frost Marshal Ysolde",
+   "week_index": 11,
+   "xp": 100
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-02-15",
+   "id": "458bc91f-c977-4a0e-8ea5-53fc1371d3d8",
+   "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 12,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2027-02-16",
+   "id": "741c0bed-5439-43d8-ae9d-8880f3be1d7e",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 12,
+   "xp": 30
+  },
+  {
+   "briefing": "Ridge assault: drive up the hill with quick steps and strong arms, jog back down to recover.",
+   "date": "2027-02-17",
+   "id": "892b830b-0d2a-4614-9ccd-47b1254ff56b",
+   "instructions": "15 min easy warm-up \u00b7 6 \u00d7 60 s uphill at strong effort (RPE 7/10), jog back down \u00b7 easy running to finish 5 km.",
+   "intensity": "moderate",
+   "kind": "hills",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 600,
+    "reps": 6,
+    "segments": [
+     {
+      "kind": "hill",
+      "sec": 60
+     },
+     {
+      "kind": "jog",
+      "sec": 90
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 900,
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": null,
+   "title": "Ridge Assault",
+   "week_index": 12,
+   "xp": 75
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-02-18",
+   "id": "1c384fc7-3f68-4ee1-b084-058759d171b3",
+   "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 12,
+   "xp": 50
+  },
+  {
+   "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
+   "date": "2027-02-20",
+   "id": "97c0be79-f467-4499-8f3b-ff1690712af1",
+   "instructions": "10 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 10.0,
+   "target_duration_sec": null,
+   "title": "Boss: Frost Marshal Ysolde",
+   "week_index": 12,
+   "xp": 100
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-02-22",
+   "id": "a3c9f408-0e17-4968-a489-a1ba3615504d",
+   "instructions": "4.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 13,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2027-02-23",
+   "id": "d54405ba-0ef2-4128-a6cc-e7716472b083",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 13,
+   "xp": 30
+  },
+  {
+   "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
+   "date": "2027-02-24",
+   "id": "cb01d1c3-fcd0-4495-8e1c-bb488fdc8ad0",
+   "instructions": "5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "intensity": "easy",
+   "kind": "strides",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": null,
+   "title": "Patrol + Thruster Bursts",
+   "week_index": 13,
+   "xp": 60
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-02-25",
+   "id": "5ba12256-1859-4084-abd2-79e3cc89ad16",
+   "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 13,
+   "xp": 50
+  },
+  {
+   "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
+   "date": "2027-02-27",
+   "id": "8c7e836e-3bbc-4360-ac8f-222fd814f088",
+   "instructions": "11 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 11.0,
+   "target_duration_sec": null,
+   "title": "Boss: Frost Marshal Ysolde",
+   "week_index": 13,
+   "xp": 100
+  },
+  {
+   "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
+   "date": "2027-03-01",
+   "id": "e8007232-8100-4f48-bb75-079dfc5754ad",
+   "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 14,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2027-03-02",
+   "id": "37638d77-1848-4754-8496-9ae05337f991",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 14,
+   "xp": 30
+  },
+  {
+   "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
+   "date": "2027-03-03",
+   "id": "f24a27b3-de2a-4039-9382-e5bde20c22b6",
+   "instructions": "3.5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "intensity": "easy",
+   "kind": "strides",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.5,
+   "target_duration_sec": null,
+   "title": "Patrol + Thruster Bursts",
+   "week_index": 14,
+   "xp": 60
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-03-04",
+   "id": "bebbe7e5-3605-415e-9573-4e7b187cf230",
+   "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 14,
+   "xp": 50
+  },
+  {
+   "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
+   "date": "2027-03-06",
+   "id": "d6cda21b-72f7-48be-8940-6ef8faabbad6",
+   "instructions": "7.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "base",
+   "planet": "glacivar",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 7.5,
+   "target_duration_sec": null,
+   "title": "Boss: Frost Marshal Ysolde",
+   "week_index": 14,
+   "xp": 100
+  },
+  {
+   "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
+   "date": "2027-03-08",
+   "id": "edf7258d-1008-4ed3-bcb8-70c784b03652",
+   "instructions": "4.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 15,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2027-03-09",
+   "id": "698d7e31-3f35-44f4-9e21-c6f5b73a533e",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 15,
+   "xp": 30
+  },
+  {
+   "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
+   "date": "2027-03-10",
+   "id": "cff54633-9d9d-4615-a61d-943cff5c5d0c",
+   "instructions": "1.5 km easy warm-up \u00b7 2.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 1.5 km easy cool-down.",
+   "intensity": "hard",
+   "kind": "tempo",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_km": 1.5,
+    "main_km": 2.5,
+    "type": "tempo",
+    "warmup_km": 1.5,
+    "zone": "tempo"
+   },
+   "target_distance_km": 5.5,
+   "target_duration_sec": null,
+   "title": "Hyperlane Run",
+   "week_index": 15,
+   "xp": 75
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-03-11",
+   "id": "ee6fbb6a-4b23-4143-843b-8439a3799eb5",
+   "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 15,
+   "xp": 50
+  },
+  {
+   "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
+   "date": "2027-03-13",
+   "id": "91369929-c240-43db-88b1-2ae31db86992",
+   "instructions": "12 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 12.0,
+   "target_duration_sec": null,
+   "title": "Boss: Warden-9",
+   "week_index": 15,
+   "xp": 100
+  },
+  {
+   "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
+   "date": "2027-03-15",
+   "id": "941f4904-1f87-4e8d-89ef-b47e40a807af",
+   "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 16,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2027-03-16",
+   "id": "86a75660-026b-4fc1-9320-52d21bd5f34b",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 16,
+   "xp": 30
+  },
+  {
+   "briefing": "Asteroid field ahead: weave between fast and easy segments. Keep it playful.",
+   "date": "2027-03-17",
+   "id": "66d6ee88-6cf1-4128-9e44-2a36db8c128f",
+   "instructions": "10 min easy \u00b7 6 \u00d7 (1 min surge at RPE 7/10 / 2 min easy) \u00b7 easy running to finish 6 km.",
+   "intensity": "moderate",
+   "kind": "fartlek",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 600,
+    "reps": 6,
+    "segments": [
+     {
+      "kind": "fast",
+      "sec": 60
+     },
+     {
+      "kind": "easy",
+      "sec": 120
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 600,
+    "zone": "easy"
+   },
+   "target_distance_km": 6.0,
+   "target_duration_sec": null,
+   "title": "Evasive Manoeuvres",
+   "week_index": 16,
+   "xp": 75
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-03-18",
+   "id": "a37879f6-3189-4c63-ae51-3d9aaef078e1",
+   "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 16,
+   "xp": 50
+  },
+  {
+   "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
+   "date": "2027-03-20",
+   "id": "40d250a2-c17f-4b76-a4ad-7b45ec1354c6",
+   "instructions": "13.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 13.5,
+   "target_duration_sec": null,
+   "title": "Boss: Warden-9",
+   "week_index": 16,
+   "xp": 100
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-03-22",
+   "id": "5036ff2c-15ec-4c21-bf8d-5dd50f8049a3",
+   "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 17,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2027-03-23",
+   "id": "1236e8fe-ccc6-44b9-8a19-130521eba87b",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 17,
+   "xp": 30
+  },
+  {
+   "briefing": "Hold the hyperlane at threshold \u2014 steady, controlled pressure. This is where race fitness is forged.",
+   "date": "2027-03-24",
+   "id": "5a38eb3e-8c0f-48a7-8696-caf6953cfdad",
+   "instructions": "2 km easy warm-up \u00b7 3 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 1.5 km easy cool-down.",
+   "intensity": "hard",
+   "kind": "tempo",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_km": 1.5,
+    "main_km": 3.0,
+    "type": "tempo",
+    "warmup_km": 2.0,
+    "zone": "tempo"
+   },
+   "target_distance_km": 6.5,
+   "target_duration_sec": null,
+   "title": "Hyperlane Run",
+   "week_index": 17,
+   "xp": 75
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-03-25",
+   "id": "d8084c28-76a2-47b1-ba51-ebf11e04d088",
+   "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 17,
+   "xp": 50
+  },
+  {
+   "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
+   "date": "2027-03-27",
+   "id": "ad746a42-be34-4d4b-876c-272491680fc0",
+   "instructions": "14.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 14.5,
+   "target_duration_sec": null,
+   "title": "Boss: Warden-9",
+   "week_index": 17,
+   "xp": 100
+  },
+  {
+   "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
+   "date": "2027-03-29",
+   "id": "c32e7089-f616-4a43-930d-a5343f57dba4",
+   "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 18,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2027-03-30",
+   "id": "6f9c47b6-47d9-4709-8bd8-0100c5aed7ed",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 18,
+   "xp": 30
+  },
+  {
+   "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
+   "date": "2027-03-31",
+   "id": "f5451958-03b4-48f5-b2e7-ae1ee959d103",
+   "instructions": "4 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "intensity": "easy",
+   "kind": "strides",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.0,
+   "target_duration_sec": null,
+   "title": "Patrol + Thruster Bursts",
+   "week_index": 18,
+   "xp": 60
+  },
+  {
+   "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
+   "date": "2027-04-01",
+   "id": "2558300e-b3f1-4f5d-b21c-bf0badedbaeb",
+   "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 18,
+   "xp": 50
+  },
+  {
+   "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
+   "date": "2027-04-03",
+   "id": "cf2fd685-e651-40ec-844f-0ef85f33f0ed",
+   "instructions": "10.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 10.5,
+   "target_duration_sec": null,
+   "title": "Boss: Warden-9",
+   "week_index": 18,
+   "xp": 100
+  },
+  {
+   "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
+   "date": "2027-04-05",
+   "id": "585db5e5-5b02-478f-90df-7004f438a241",
+   "instructions": "5.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 5.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 19,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2027-04-06",
+   "id": "a0f12022-7b7c-4884-9827-4bc549428254",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 19,
+   "xp": 30
+  },
+  {
+   "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
+   "date": "2027-04-07",
+   "id": "081ca7bc-8bc7-4849-845a-9246638144ec",
+   "instructions": "2 km easy warm-up \u00b7 3 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
+   "intensity": "hard",
+   "kind": "tempo",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_km": 2.0,
+    "main_km": 3.0,
+    "type": "tempo",
+    "warmup_km": 2.0,
+    "zone": "tempo"
+   },
+   "target_distance_km": 7.0,
+   "target_duration_sec": null,
+   "title": "Hyperlane Run",
+   "week_index": 19,
+   "xp": 75
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-04-08",
+   "id": "40f9a5d1-ad00-4a47-8ddd-4d6f4956e112",
+   "instructions": "4.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 19,
+   "xp": 50
+  },
+  {
+   "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
+   "date": "2027-04-10",
+   "id": "fd117383-0471-4fa5-8b30-e37737b5ad9e",
+   "instructions": "16.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 16.5,
+   "target_duration_sec": null,
+   "title": "Boss: Warden-9",
+   "week_index": 19,
+   "xp": 100
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-04-12",
+   "id": "3db2680b-2d99-4ee9-9e94-9f108628d5b5",
+   "instructions": "6 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 6.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 20,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2027-04-13",
+   "id": "789a2028-21bf-44fe-9e2c-8fd6040bb1cd",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 20,
+   "xp": 30
+  },
+  {
+   "briefing": "Asteroid field ahead: weave between fast and easy segments. Keep it playful.",
+   "date": "2027-04-14",
+   "id": "d0b44f09-5e09-4188-8660-7bf9feb22079",
+   "instructions": "10 min easy \u00b7 7 \u00d7 (1 min surge at RPE 7/10 / 2 min easy) \u00b7 easy running to finish 7.5 km.",
+   "intensity": "moderate",
+   "kind": "fartlek",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 600,
+    "reps": 7,
+    "segments": [
+     {
+      "kind": "fast",
+      "sec": 60
+     },
+     {
+      "kind": "easy",
+      "sec": 120
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 600,
+    "zone": "easy"
+   },
+   "target_distance_km": 7.5,
+   "target_duration_sec": null,
+   "title": "Evasive Manoeuvres",
+   "week_index": 20,
+   "xp": 75
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-04-15",
+   "id": "cba98fa5-383d-494f-84f8-7aa4a5dd0b5c",
+   "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 20,
+   "xp": 50
+  },
+  {
+   "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
+   "date": "2027-04-17",
+   "id": "459aa93e-1746-40da-83c5-f0e5a311a429",
+   "instructions": "18 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 18.0,
+   "target_duration_sec": null,
+   "title": "Boss: Warden-9",
+   "week_index": 20,
+   "xp": 100
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-04-19",
+   "id": "fe193723-e749-4104-9e68-477437599440",
+   "instructions": "6.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 6.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 21,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2027-04-20",
+   "id": "3538864a-207d-45ab-a58e-ead80946e6f7",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 21,
+   "xp": 30
+  },
+  {
+   "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
+   "date": "2027-04-21",
+   "id": "ada6c678-8013-469d-a70b-e3582c7b4723",
+   "instructions": "2.5 km easy warm-up \u00b7 3.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
+   "intensity": "hard",
+   "kind": "tempo",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_km": 2.0,
+    "main_km": 3.5,
+    "type": "tempo",
+    "warmup_km": 2.5,
+    "zone": "tempo"
+   },
+   "target_distance_km": 8.0,
+   "target_duration_sec": null,
+   "title": "Hyperlane Run",
+   "week_index": 21,
+   "xp": 75
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-04-22",
+   "id": "6f5f3bd3-1eb3-4f6e-aefb-a3ffab012c05",
+   "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 21,
+   "xp": 50
+  },
+  {
+   "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
+   "date": "2027-04-24",
+   "id": "36bedfbe-39c8-43a9-b1c9-26676503137f",
+   "instructions": "20 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 20.0,
+   "target_duration_sec": null,
+   "title": "Boss: Warden-9",
+   "week_index": 21,
+   "xp": 100
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-04-26",
+   "id": "177e00d2-3a92-4c39-8c8b-180de038ffb8",
+   "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 22,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2027-04-27",
+   "id": "4a364fe1-b9c8-45e4-a5e5-f22077b4961a",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 22,
+   "xp": 30
+  },
+  {
+   "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
+   "date": "2027-04-28",
+   "id": "619f0d59-c0b5-4a97-9cb3-b227a309ed2d",
+   "instructions": "5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "intensity": "easy",
+   "kind": "strides",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": null,
+   "title": "Patrol + Thruster Bursts",
+   "week_index": 22,
+   "xp": 60
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-04-29",
+   "id": "84e60955-847c-4389-975d-3738d271c270",
+   "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 22,
+   "xp": 50
+  },
+  {
+   "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
+   "date": "2027-05-01",
+   "id": "cd8914d1-9bd7-4b46-acbb-b4c7e80848d6",
+   "instructions": "14 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "build",
+   "planet": "verdalis",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 14.0,
+   "target_duration_sec": null,
+   "title": "Boss: Warden-9",
+   "week_index": 22,
+   "xp": 100
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-05-03",
+   "id": "b37946a9-b4e3-4f26-a459-10dff8954738",
+   "instructions": "7 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 7.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 23,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2027-05-04",
+   "id": "d953553c-dc96-4064-9e46-76ee5543573f",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 23,
+   "xp": 30
+  },
+  {
+   "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
+   "date": "2027-05-05",
+   "id": "35c9720b-0bc8-4079-8f4c-161fbad85087",
+   "instructions": "2.5 km easy warm-up \u00b7 4 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
+   "intensity": "hard",
+   "kind": "tempo",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_km": 2.0,
+    "main_km": 4.0,
+    "type": "tempo",
+    "warmup_km": 2.5,
+    "zone": "tempo"
+   },
+   "target_distance_km": 8.5,
+   "target_duration_sec": null,
+   "title": "Hyperlane Run",
+   "week_index": 23,
+   "xp": 75
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-05-06",
+   "id": "c343b1cd-de8e-46a9-96c9-85e4b7749f82",
+   "instructions": "5.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 5.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 23,
+   "xp": 50
+  },
+  {
+   "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
+   "date": "2027-05-08",
+   "id": "8017cf97-c003-438e-a79e-cc2876005b5a",
+   "instructions": "22 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 22.0,
+   "target_duration_sec": null,
+   "title": "Boss: Admiral Vorrhal",
+   "week_index": 23,
+   "xp": 100
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-05-10",
+   "id": "e71cea29-7676-468d-bfe6-936e5e158d8f",
+   "instructions": "7.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 7.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 24,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2027-05-11",
+   "id": "d180917d-ebca-486e-b33c-b27b7ff79f6c",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 24,
+   "xp": 30
+  },
+  {
+   "briefing": "Squadron training: fast reps with jog recoveries. Fly hard, recover fully, repeat.",
+   "date": "2027-05-12",
+   "id": "3728dfff-08dd-4754-8e05-6a52148dd4b7",
+   "instructions": "15 min easy warm-up \u00b7 4 \u00d7 (4 min hard at 5\u201310K effort, RPE 7\u20138/10 / 2 min easy jog) \u00b7 10 min easy cool-down.",
+   "intensity": "hard",
+   "kind": "intervals",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_sec": 600,
+    "reps": 4,
+    "segments": [
+     {
+      "kind": "fast",
+      "sec": 240
+     },
+     {
+      "kind": "jog",
+      "sec": 120
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 900,
+    "zone": "interval"
+   },
+   "target_distance_km": 9.5,
+   "target_duration_sec": null,
+   "title": "Starfighter Drills",
+   "week_index": 24,
+   "xp": 75
+  },
+  {
+   "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
+   "date": "2027-05-13",
+   "id": "e9a63c5f-55ed-49f9-aa12-5708848864b5",
+   "instructions": "6 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 6.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 24,
+   "xp": 50
+  },
+  {
+   "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
+   "date": "2027-05-15",
+   "id": "b2128b8b-b584-4369-a92c-1d29c62f6559",
+   "instructions": "24.5 km. Run the first 19.5 km easy, then the final 5 km at goal marathon effort (RPE 5\u20136/10). Take fuel every 40\u201345 min and practise race-day nutrition.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "mp_km": 5.0,
+    "zone": "long"
+   },
+   "target_distance_km": 24.5,
+   "target_duration_sec": null,
+   "title": "Boss: Admiral Vorrhal",
+   "week_index": 24,
+   "xp": 100
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-05-17",
+   "id": "429eab12-1443-4473-9b02-9d0afe50baf0",
+   "instructions": "8 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 8.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 25,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2027-05-18",
+   "id": "ec2db3e6-b2ed-4df3-87b0-da3fa8898327",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 25,
+   "xp": 30
+  },
+  {
+   "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
+   "date": "2027-05-19",
+   "id": "ad2d380f-679f-43e6-b793-74996f88af56",
+   "instructions": "3 km easy warm-up \u00b7 4.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2.5 km easy cool-down.",
+   "intensity": "hard",
+   "kind": "tempo",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_km": 2.5,
+    "main_km": 4.5,
+    "type": "tempo",
+    "warmup_km": 3.0,
+    "zone": "tempo"
+   },
+   "target_distance_km": 10.0,
+   "target_duration_sec": null,
+   "title": "Hyperlane Run",
+   "week_index": 25,
+   "xp": 75
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-05-20",
+   "id": "2730fadc-3943-4897-a105-0511221d1f4c",
+   "instructions": "6.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 6.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 25,
+   "xp": 50
+  },
+  {
+   "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
+   "date": "2027-05-22",
+   "id": "ce329d3a-d7a2-4896-88ea-2269f8fa9c0c",
+   "instructions": "27 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 27.0,
+   "target_duration_sec": null,
+   "title": "Boss: Admiral Vorrhal",
+   "week_index": 25,
+   "xp": 100
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-05-24",
+   "id": "c56ef159-a34b-406f-ac62-71c6c436eca8",
+   "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 26,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2027-05-25",
+   "id": "b728ea61-e572-4a91-9571-e4d217de65a6",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 26,
+   "xp": 30
+  },
+  {
+   "briefing": "Easy recon with a few thruster tests at the end. Smooth and quick, never strained.",
+   "date": "2027-05-26",
+   "id": "80125f4d-0653-4183-a0e4-45f61163ba74",
+   "instructions": "6 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "intensity": "easy",
+   "kind": "strides",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 6.0,
+   "target_duration_sec": null,
+   "title": "Patrol + Thruster Bursts",
+   "week_index": 26,
+   "xp": 60
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-05-27",
+   "id": "4d8d8bd4-c811-4fe6-b6ed-46703034fa64",
+   "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 4.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 26,
+   "xp": 50
+  },
+  {
+   "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
+   "date": "2027-05-29",
+   "id": "48ed8600-a573-4fdb-8568-51bd3c42f4ce",
+   "instructions": "19 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 19.0,
+   "target_duration_sec": null,
+   "title": "Boss: Admiral Vorrhal",
+   "week_index": 26,
+   "xp": 100
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-05-31",
+   "id": "ba062aa9-8e90-44a2-9256-c9718ca39c86",
+   "instructions": "8.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 8.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 27,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2027-06-01",
+   "id": "ab5ba0f2-b2bd-4c29-aef4-4629e05e81a3",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 27,
+   "xp": 30
+  },
+  {
+   "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
+   "date": "2027-06-02",
+   "id": "230f5275-81ad-4771-8003-a4dae1fb439e",
+   "instructions": "3.5 km easy warm-up \u00b7 5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2.5 km easy cool-down.",
+   "intensity": "hard",
+   "kind": "tempo",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_km": 2.5,
+    "main_km": 5.0,
+    "type": "tempo",
+    "warmup_km": 3.5,
+    "zone": "tempo"
+   },
+   "target_distance_km": 11.0,
+   "target_duration_sec": null,
+   "title": "Hyperlane Run",
+   "week_index": 27,
+   "xp": 75
+  },
+  {
+   "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
+   "date": "2027-06-03",
+   "id": "64cbd43b-b239-405a-84cd-ff844f96b6d8",
+   "instructions": "7 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 7.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 27,
+   "xp": 50
+  },
+  {
+   "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
+   "date": "2027-06-05",
+   "id": "d6841b20-4890-48af-864d-dcdfb19fd93c",
+   "instructions": "30 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "peak",
+   "planet": "pyrrhos",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 30.0,
+   "target_duration_sec": null,
+   "title": "Boss: Admiral Vorrhal",
+   "week_index": 27,
+   "xp": 100
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-06-07",
+   "id": "75496e8c-7e39-405b-a863-ba417b9b85f1",
+   "instructions": "7.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "taper",
+   "planet": "nimbara",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 7.5,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 28,
+   "xp": 50
+  },
+  {
+   "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
+   "date": "2027-06-08",
+   "id": "f8b24e9a-63ff-495b-b169-622d4196017d",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "taper",
+   "planet": "nimbara",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 28,
+   "xp": 30
+  },
+  {
+   "briefing": "Hold the hyperlane at threshold \u2014 steady, controlled pressure. This is where race fitness is forged.",
+   "date": "2027-06-09",
+   "id": "92b44a4f-14d4-432a-adf3-5262f660b696",
+   "instructions": "3 km easy warm-up \u00b7 4.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
+   "intensity": "hard",
+   "kind": "tempo",
+   "phase": "taper",
+   "planet": "nimbara",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_km": 2.0,
+    "main_km": 4.5,
+    "type": "tempo",
+    "warmup_km": 3.0,
+    "zone": "tempo"
+   },
+   "target_distance_km": 9.5,
+   "target_duration_sec": null,
+   "title": "Hyperlane Run",
+   "week_index": 28,
+   "xp": 75
+  },
+  {
+   "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
+   "date": "2027-06-10",
+   "id": "eae29571-6831-4b21-a149-c7def020cb9f",
+   "instructions": "6 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "taper",
+   "planet": "nimbara",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 6.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 28,
+   "xp": 50
+  },
+  {
+   "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
+   "date": "2027-06-12",
+   "id": "3ffcc867-c745-439f-a43a-cb7f6ca5c425",
+   "instructions": "22.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "taper",
+   "planet": "nimbara",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 22.5,
+   "target_duration_sec": null,
+   "title": "Boss: The Tempest Engine",
+   "week_index": 28,
+   "xp": 100
+  },
+  {
+   "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
+   "date": "2027-06-14",
+   "id": "5ed3be7d-b35b-4ece-95cd-56b3963de11f",
+   "instructions": "6 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "taper",
+   "planet": "nimbara",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 6.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 29,
+   "xp": 50
+  },
+  {
+   "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+   "date": "2027-06-15",
+   "id": "a07d13ba-e811-4996-9105-6ce40d2ecefe",
+   "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
+   "intensity": "strength",
+   "kind": "strength",
+   "phase": "taper",
+   "planet": "nimbara",
+   "run": null,
+   "status": "upcoming",
+   "structure": null,
+   "target_distance_km": null,
+   "target_duration_sec": 1200,
+   "title": "Droid Maintenance",
+   "week_index": 29,
+   "xp": 30
+  },
+  {
+   "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
+   "date": "2027-06-16",
+   "id": "264a263e-573e-4678-9e36-4cc9dbdd73f2",
+   "instructions": "2 km easy warm-up \u00b7 3.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
+   "intensity": "hard",
+   "kind": "tempo",
+   "phase": "taper",
+   "planet": "nimbara",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "cooldown_km": 2.0,
+    "main_km": 3.5,
+    "type": "tempo",
+    "warmup_km": 2.0,
+    "zone": "tempo"
+   },
+   "target_distance_km": 7.5,
+   "target_duration_sec": null,
+   "title": "Hyperlane Run",
+   "week_index": 29,
+   "xp": 75
+  },
+  {
+   "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
+   "date": "2027-06-17",
+   "id": "3d7f1403-008c-4c3b-9c5d-a989a0d6a6e7",
+   "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "intensity": "easy",
+   "kind": "easy",
+   "phase": "taper",
+   "planet": "nimbara",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": null,
+   "title": "Patrol Run",
+   "week_index": 29,
+   "xp": 50
+  },
+  {
+   "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
+   "date": "2027-06-19",
+   "id": "97062029-51b3-413a-bd06-0d394afc26bf",
+   "instructions": "16.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "intensity": "long",
+   "kind": "long",
+   "phase": "taper",
+   "planet": "nimbara",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "long"
+   },
+   "target_distance_km": 16.5,
+   "target_duration_sec": null,
+   "title": "Boss: The Tempest Engine",
+   "week_index": 29,
+   "xp": 100
+  },
+  {
+   "briefing": "Easy recon with a few thruster tests at the end. Smooth and quick, never strained.",
+   "date": "2027-06-21",
+   "id": "d2cca7f7-d173-44b7-b67a-6506f39de0d9",
+   "instructions": "5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "intensity": "easy",
+   "kind": "strides",
+   "phase": "race",
+   "planet": "aurelia",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 5.0,
+   "target_duration_sec": null,
+   "title": "Patrol + Thruster Bursts",
+   "week_index": 30,
+   "xp": 60
+  },
+  {
+   "briefing": "Pre-flight systems check. A short, easy jog to keep the engines warm. Save everything for the jump.",
+   "date": "2027-06-24",
+   "id": "b8bcd238-fb59-43b8-acc7-79614c5fef6f",
+   "instructions": "3 km very easy with 3 \u00d7 15 s relaxed strides. Lay out your gear tonight.",
+   "intensity": "easy",
+   "kind": "shakeout",
+   "phase": "race",
+   "planet": "aurelia",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "easy"
+   },
+   "target_distance_km": 3.0,
+   "target_duration_sec": null,
+   "title": "Pre-flight Check",
+   "week_index": 30,
+   "xp": 30
+  },
+  {
+   "briefing": "This is it. Start slower than you want to, fuel early, and when it gets hard remember every mission that got you here.",
+   "date": "2027-06-26",
+   "id": "33ce6caf-4e40-4587-9a65-4d359a095e19",
+   "instructions": "42.195 km. Start 10\u201315 s/km slower than goal pace for the first 5 km, fuel every 30\u201340 min from the start, and save your surge for after 32 km.",
+   "intensity": "race",
+   "kind": "race",
+   "phase": "race",
+   "planet": "aurelia",
+   "run": null,
+   "status": "upcoming",
+   "structure": {
+    "zone": "marathon"
+   },
+   "target_distance_km": 42.195,
+   "target_duration_sec": null,
+   "title": "The Final Jump: Marathon",
+   "week_index": 30,
+   "xp": 1000
+  }
+ ]
+}
