@@ -224,3 +224,58 @@ class StorySeenIn(Strict):
         if not STORY_RE.match(v):
             raise ValueError("Invalid story event.")
         return v
+
+
+SPOTIFY_URI_RE = re.compile(r"^spotify:(playlist|album|track):[A-Za-z0-9]{22}$")
+SPOTIFY_IMAGE_RE = re.compile(
+    r"^(https://[a-z0-9.-]+\.(scdn\.co|spotifycdn\.com)/[A-Za-z0-9/._~%-]+|data:image/(png|jpeg|svg\+xml);base64,[A-Za-z0-9+/=]+)$"
+)
+
+
+class SoundtrackItem(Strict):
+    uri: str = Field(max_length=60)
+    name: Stripped = Field(min_length=1, max_length=120)
+    subtitle: Stripped | None = Field(default=None, max_length=120)
+    image: str | None = Field(default=None, max_length=30000)
+
+    @field_validator("uri")
+    @classmethod
+    def _uri(cls, v: str) -> str:
+        if not SPOTIFY_URI_RE.match(v):
+            raise ValueError("Not a Spotify playlist, album or track.")
+        return v
+
+    @field_validator("image")
+    @classmethod
+    def _img(cls, v: str | None) -> str | None:
+        if v is not None and not SPOTIFY_IMAGE_RE.match(v):
+            return None  # silently drop images from unexpected hosts
+        return v
+
+
+class SoundtrackIn(Strict):
+    easy: SoundtrackItem | None = None
+    long: SoundtrackItem | None = None
+    quality: SoundtrackItem | None = None
+    race: SoundtrackItem | None = None
+    power: SoundtrackItem | None = None
+    autoplay: bool = True
+    shuffle: bool = True
+
+    @model_validator(mode="after")
+    def _kinds(self) -> SoundtrackIn:
+        for slot in ("easy", "long", "quality", "race"):
+            item = getattr(self, slot)
+            if item is not None and item.uri.startswith("spotify:track:"):
+                raise ValueError("Mission soundtracks must be playlists or albums.")
+        if self.power is not None and not self.power.uri.startswith("spotify:track:"):
+            raise ValueError("The power song must be a single track.")
+        return self
+
+
+class SpotifyPlayIn(Strict):
+    slot: Literal["easy", "long", "quality", "race", "power"]
+
+
+class SpotifyControlIn(Strict):
+    action: Literal["pause", "resume", "next", "previous"]

@@ -9,7 +9,8 @@ _CSP = "; ".join(
         "default-src 'self'",
         "script-src 'self'",
         "style-src 'self'",
-        "img-src 'self' data: blob:",
+        # Album art / playlist covers from Spotify's image CDNs (images only).
+        "img-src 'self' data: blob: https://*.scdn.co https://*.spotifycdn.com",
         "font-src 'self'",
         "connect-src 'self'",
         "media-src 'self' data: blob:",

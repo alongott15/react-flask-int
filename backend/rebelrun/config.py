@@ -77,6 +77,13 @@ class Config:
 
     HSTS_ENABLED = _bool("HSTS_ENABLED", True)
 
+    # Spotify (optional). Create an app at developer.spotify.com and add the
+    # redirect URI  {APP_ORIGIN}/api/spotify/callback . Only the client ID is
+    # needed: the authorization-code flow uses PKCE, no client secret.
+    SPOTIFY_CLIENT_ID = os.environ.get("SPOTIFY_CLIENT_ID", "")
+    SPOTIFY_ACCOUNTS_BASE = os.environ.get("SPOTIFY_ACCOUNTS_BASE", "https://accounts.spotify.com")
+    SPOTIFY_API_BASE = os.environ.get("SPOTIFY_API_BASE", "https://api.spotify.com/v1")
+
     @property
     def allowed_origins(self) -> set[str]:
         return {self.APP_ORIGIN.rstrip("/"), *[o.rstrip("/") for o in self.EXTRA_ORIGINS]}
@@ -93,6 +100,9 @@ class DevelopmentConfig(Config):
 class TestingConfig(Config):
     ENV_NAME = "testing"
     TESTING = True
+    SPOTIFY_CLIENT_ID = "test-client-id"
+    SPOTIFY_ACCOUNTS_BASE = "https://accounts.spotify.test"
+    SPOTIFY_API_BASE = "https://api.spotify.test/v1"
     SECRET_KEY = "test-secret-key-that-is-long-enough-1234567890"  # noqa: S105  # nosec B105
     SQLALCHEMY_DATABASE_URI = "sqlite://"
     APP_ORIGIN = "http://localhost"
@@ -126,6 +136,8 @@ def validate_production(cfg: Config) -> None:
         problems.append("COOKIE_SECURE must be true in production")
     if cfg.REGISTRATION_MODE not in {"first_user", "invite", "open", "closed"}:
         problems.append("REGISTRATION_MODE must be first_user, invite, open or closed")
+    if cfg.SPOTIFY_ACCOUNTS_BASE != "https://accounts.spotify.com" or cfg.SPOTIFY_API_BASE != "https://api.spotify.com/v1":
+        problems.append("SPOTIFY_ACCOUNTS_BASE / SPOTIFY_API_BASE overrides are for local development only")
     if cfg.REGISTRATION_MODE == "invite" and len(cfg.INVITE_CODE) < 12:
         problems.append("INVITE_CODE must be at least 12 characters when REGISTRATION_MODE=invite")
     if problems:

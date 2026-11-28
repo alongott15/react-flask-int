@@ -79,6 +79,8 @@ class User(db.Model):
     runs: Mapped[list[Run]] = relationship(cascade="all, delete-orphan", back_populates="user")
     audit_events: Mapped[list[AuditEvent]] = relationship(cascade="all, delete-orphan", back_populates="user")
     unlocks: Mapped[list[Unlock]] = relationship(cascade="all, delete-orphan", back_populates="user")
+    spotify: Mapped[SpotifyLink | None] = relationship(cascade="all, delete-orphan", back_populates="user", uselist=False)
+    oauth_states: Mapped[list[OAuthState]] = relationship(cascade="all, delete-orphan", back_populates="user")
     checkins: Mapped[list[CheckIn]] = relationship(cascade="all, delete-orphan", back_populates="user")
 
 
@@ -278,3 +280,38 @@ class CheckIn(db.Model):
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
 
     user: Mapped[User] = relationship(back_populates="checkins")
+
+
+class SpotifyLink(db.Model):
+    """A connected Spotify account. Tokens are encrypted at rest and never sent to the browser."""
+
+    __tablename__ = "spotify_links"
+
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    spotify_user_id: Mapped[str] = mapped_column(String(128))
+    display_name: Mapped[str | None] = mapped_column(String(120))
+    product: Mapped[str | None] = mapped_column(String(20))
+    scopes: Mapped[str] = mapped_column(String(400), default="")
+    access_token_enc: Mapped[str] = mapped_column(Text)
+    refresh_token_enc: Mapped[str] = mapped_column(Text)
+    expires_at: Mapped[datetime] = mapped_column(DateTime)
+    settings: Mapped[dict[str, Any] | None] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    user: Mapped[User] = relationship(back_populates="spotify")
+
+
+class OAuthState(db.Model):
+    """Single-use OAuth state + PKCE verifier, bound to the user who started the flow."""
+
+    __tablename__ = "oauth_states"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    state_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    provider: Mapped[str] = mapped_column(String(16))
+    verifier_enc: Mapped[str] = mapped_column(Text)
+    expires_at: Mapped[datetime] = mapped_column(DateTime)
+
+    user: Mapped[User] = relationship(back_populates="oauth_states")

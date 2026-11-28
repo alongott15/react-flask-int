@@ -70,6 +70,11 @@ def export():
         "user": user_dict(user),
         "plans": [plan_dict(p, today) for p in user.plans],
         "runs": [run_detail(r) for r in sorted(user.runs, key=lambda r: r.started_at)],
+        # Spotify: which account is linked and your soundtracks — never the tokens.
+        "spotify": (
+            {"display_name": user.spotify.display_name, "soundtracks": user.spotify.settings}
+            if user.spotify else None
+        ),
     }
     audit.record("data_exported", user.id)
     db.session.commit()
