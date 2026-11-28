@@ -84,6 +84,10 @@ class Config:
     SPOTIFY_ACCOUNTS_BASE = os.environ.get("SPOTIFY_ACCOUNTS_BASE", "https://accounts.spotify.com")
     SPOTIFY_API_BASE = os.environ.get("SPOTIFY_API_BASE", "https://api.spotify.com/v1")
 
+    # Native iOS app IDs allowed to use this domain's passkeys, e.g. "ABCDE12345.run.rebel.app"
+    # (Team ID + bundle ID). Served at /.well-known/apple-app-site-association.
+    APPLE_APP_IDS = [a.strip() for a in os.environ.get("APPLE_APP_IDS", "").split(",") if a.strip()]
+
     @property
     def allowed_origins(self) -> set[str]:
         return {self.APP_ORIGIN.rstrip("/"), *[o.rstrip("/") for o in self.EXTRA_ORIGINS]}

@@ -227,3 +227,50 @@ def test_csp_allows_spotify_images_only(auth_client):
     csp = auth_client.get("/api/auth/me").headers["Content-Security-Policy"]
     assert "img-src 'self' data: blob: https://*.scdn.co https://*.spotifycdn.com" in csp
     assert "connect-src 'self'" in csp and "script-src 'self'" in csp
+
+
+# ----------------------------------------------------------------- native iOS flow
+
+
+def test_ios_connect_uses_one_time_handoff_and_browser_binding(app, auth_client, fake):
+    r = auth_client.post("/api/spotify/connect", json={"client": "ios"})
+    handoff_url = r.json["url"]
+    assert handoff_url.startswith("http://localhost/api/spotify/start?handoff=")
+    browser = app.test_client()  # ASWebAuthenticationSession: no app session cookie
+    start = browser.get(handoff_url.replace("http://localhost", ""))
+    assert start.status_code == 302 and start.headers["Location"].startswith("https://accounts.spotify.test/authorize")
+    assert "HttpOnly" in start.headers["Set-Cookie"] and "rebelrun_oauth=" in start.headers["Set-Cookie"]
+    state = parse_qs(urlparse(start.headers["Location"]).query)["state"][0]
+    # the handoff link is single use
+    assert browser.get(handoff_url.replace("http://localhost", "")).headers["Location"] == "rebelrun://spotify?result=error"
+    # a different browser (no binding cookie) can't complete the flow
+    assert app.test_client().get(f"/api/spotify/callback?code=good-code&state={state}").headers["Location"] == "rebelrun://spotify?result=error"
+    cb = browser.get(f"/api/spotify/callback?code=good-code&state={state}")
+    assert cb.headers["Location"] == "rebelrun://spotify?result=connected"
+    assert auth_client.get("/api/spotify/status").json["connected"] is True
+
+
+def test_ios_callback_rejects_wrong_binding_cookie(app, auth_client, fake):
+    url = auth_client.post("/api/spotify/connect", json={"client": "ios"}).json["url"].replace("http://localhost", "")
+    browser = app.test_client()
+    state = parse_qs(urlparse(browser.get(url).headers["Location"]).query)["state"][0]
+    attacker = app.test_client()
+    attacker.set_cookie("rebelrun_oauth", "forged-binding-value")
+    assert attacker.get(f"/api/spotify/callback?code=good-code&state={state}").headers["Location"] == "rebelrun://spotify?result=error"
+    assert db.session.scalar(db.select(SpotifyLink)) is None
+
+
+def test_ios_denied_and_unknown_client(app, auth_client, fake):
+    assert auth_client.post("/api/spotify/connect", json={"client": "android-tv"}).status_code == 400
+    url = auth_client.post("/api/spotify/connect", json={"client": "ios"}).json["url"].replace("http://localhost", "")
+    browser = app.test_client()
+    state = parse_qs(urlparse(browser.get(url).headers["Location"]).query)["state"][0]
+    assert browser.get(f"/api/spotify/callback?error=access_denied&state={state}").headers["Location"] == "rebelrun://spotify?result=denied"
+
+
+def test_apple_app_site_association(app, client):
+    assert client.get("/.well-known/apple-app-site-association").status_code == 404
+    app.config["APPLE_APP_IDS"] = ["ABCDE12345.run.rebel.app", "bad id"]
+    r = client.get("/.well-known/apple-app-site-association")
+    assert r.status_code == 200 and r.mimetype == "application/json"
+    assert r.json == {"webcredentials": {"apps": ["ABCDE12345.run.rebel.app"]}}

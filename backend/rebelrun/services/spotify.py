@@ -50,10 +50,13 @@ def redirect_uri() -> str:
     return current_app.config["APP_ORIGIN"].rstrip("/") + "/api/spotify/callback"
 
 
+def challenge_for(verifier: str) -> str:
+    return base64.urlsafe_b64encode(hashlib.sha256(verifier.encode("ascii")).digest()).rstrip(b"=").decode("ascii")
+
+
 def new_pkce() -> tuple[str, str]:
     verifier = secrets.token_urlsafe(64)[:96]
-    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode("ascii")).digest()).rstrip(b"=").decode("ascii")
-    return verifier, challenge
+    return verifier, challenge_for(verifier)
 
 
 def authorize_url(state: str, challenge: str) -> str:

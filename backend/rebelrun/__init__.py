@@ -74,6 +74,18 @@ def _register_blueprints(app: Flask) -> None:
     def health():
         return jsonify({"status": "ok"})
 
+    @app.get("/.well-known/apple-app-site-association")
+    def apple_app_site_association():
+        """Lets the native iOS app use this domain's passkeys (webcredentials)."""
+        import re
+
+        apps = [a for a in app.config.get("APPLE_APP_IDS", []) if re.fullmatch(r"[A-Z0-9]{10}\.[A-Za-z0-9.-]{1,120}", a)]
+        if not apps:
+            abort(404)
+        resp = jsonify({"webcredentials": {"apps": apps}})
+        resp.headers["Cache-Control"] = "public, max-age=3600"
+        return resp
+
 
 def _register_errors(app: Flask) -> None:
     from .api.common import ApiError, error_response

@@ -311,6 +311,9 @@ class OAuthState(db.Model):
     state_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     provider: Mapped[str] = mapped_column(String(16))
+    client: Mapped[str] = mapped_column(String(8), default="web")  # web | ios
+    handoff_hash: Mapped[str | None] = mapped_column(String(64), index=True)
+    binding_hash: Mapped[str | None] = mapped_column(String(64))
     verifier_enc: Mapped[str] = mapped_column(Text)
     expires_at: Mapped[datetime] = mapped_column(DateTime)
 
