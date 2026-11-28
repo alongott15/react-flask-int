@@ -50,7 +50,8 @@ struct OnboardingView: View {
                     .padding(Theme.gutter)
                     .padding(.bottom, 100)
                     .id(step)
-                    .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
+                    .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                            removal: .move(edge: .leading).combined(with: .opacity)))
                 }
                 .scrollDismissesKeyboard(.interactively)
             }

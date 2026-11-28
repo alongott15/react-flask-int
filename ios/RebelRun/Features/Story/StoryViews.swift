@@ -44,16 +44,29 @@ struct CrawlView: View {
                         .scaleEffect(reduceMotion ? 1 : 0.6)
                         .transition(.asymmetric(insertion: .scale(scale: 2.5).combined(with: .opacity), removal: .opacity))
                 default:
-                    crawlText(name: name, weeks: weeks, raceDate: raceDate, race: race)
-                        .frame(width: min(g.size.width - 40, 420))
-                        .offset(y: reduceMotion ? 0 : offset)
-                        .rotation3DEffect(.degrees(reduceMotion ? 0 : 28), axis: (x: 1, y: 0, z: 0), anchor: .bottom, perspective: 0.6)
-                        .mask(LinearGradient(colors: [.clear, .black, .black], startPoint: .top, endPoint: .init(x: 0.5, y: 0.35)))
-                        .onAppear {
-                            guard !reduceMotion else { return }
-                            offset = g.size.height
-                            withAnimation(.linear(duration: 48)) { offset = -g.size.height * 1.6 }
+                    if reduceMotion {
+                        ScrollView {
+                            crawlText(name: name, weeks: weeks, raceDate: raceDate, race: race)
+                                .frame(width: min(g.size.width - 40, 420))
+                                .padding(.vertical, 80)
                         }
+                    } else {
+                        ZStack(alignment: .top) {
+                            Color.clear
+                            crawlText(name: name, weeks: weeks, raceDate: raceDate, race: race)
+                                .frame(width: min(g.size.width - 48, 400))
+                                .fixedSize(horizontal: false, vertical: true)
+                                .offset(y: offset)
+                        }
+                        .frame(width: g.size.width, height: g.size.height)
+                        .clipped()
+                        .rotation3DEffect(.degrees(32), axis: (x: 1, y: 0, z: 0), anchor: .bottom, perspective: 0.55)
+                        .mask(LinearGradient(colors: [.clear, .black.opacity(0.9), .black], startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.45)))
+                        .onAppear {
+                            offset = g.size.height * 0.85
+                            withAnimation(.linear(duration: 48)) { offset = -g.size.height * 2.2 }
+                        }
+                    }
                 }
                 VStack {
                     HStack {
@@ -81,15 +94,15 @@ struct CrawlView: View {
 
     private func crawlText(name: String, weeks: Int, raceDate: String, race: String) -> some View {
         VStack(spacing: 22) {
-            Text("Episode I").font(AppFont.display(20, .semibold))
-            Text("THE RETURN OF THE RUNNER").font(AppFont.display(28, .heavy)).multilineTextAlignment(.center)
+            Text("Episode I").font(AppFont.display(22, .semibold))
+            Text("THE RETURN OF THE RUNNER").font(AppFont.display(32, .heavy)).multilineTextAlignment(.center)
             Group {
                 Text("The galaxy lies frozen under the DOMINION OF STILLNESS. From his throne on Aurelia Prime, REGENT VANE has jammed every transmission, so that no world can speak to another.")
                 Text("But the REBELLION has found a way: its messages travel on foot, carried by couriers who refuse to stand still. \(origin) — \(name) — has answered Commander Vela Tor's call.")
                 Text("With the loyal droid BX-42, our courier must cross \(weeks) weeks of Dominion space — the dunes of Dunerra, the ice of Glacivar, the forests of Verdalis, the fires of Pyrrhos and the clouds of Nimbara — to deliver the final message on \(Fmt.longDate(raceDate)): \(race), all 42.195 kilometres of it….")
             }
-            .font(AppFont.body(19, .semibold))
-            .multilineTextAlignment(.leading)
+            .font(AppFont.body(21, .semibold))
+            .multilineTextAlignment(.center)
             .lineSpacing(4)
         }
         .foregroundStyle(Theme.gold)

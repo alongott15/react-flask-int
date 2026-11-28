@@ -225,6 +225,7 @@ struct CharacterSheet: View {
 
 struct BadgeGrid: View {
     var game: GameState
+    @Environment(AppModel.self) private var app
     @State private var selected: Achievement?
 
     var body: some View {
@@ -233,7 +234,7 @@ struct BadgeGrid: View {
             HStack {
                 StatTile(label: "Badges", value: "\(unlocked)/\(game.achievements.count)")
                 StatTile(label: "Runs", value: "\(game.totals.runs)")
-                StatTile(label: "Total", value: Fmt.dist(game.totals.km, .km, digits: 0), unit: "km")
+                StatTile(label: "Total", value: Fmt.dist(game.totals.km, app.units), unit: Fmt.unit(app.units))
             }
             .holo(hud: true)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 12)], spacing: 14) {

@@ -75,7 +75,7 @@ struct LogbookView: View {
                     }
                 }
             }
-            .chartXAxis { AxisMarks(values: .stride(by: .weekOfYear, count: 2)) { _ in AxisValueLabel(format: .dateTime.day().month(.narrow)) } }
+            .chartXAxis { AxisMarks(values: .stride(by: .weekOfYear, count: 2)) { _ in AxisValueLabel(format: .dateTime.month(.abbreviated).day()) } }
             .chartYAxis { AxisMarks(position: .leading) }
             .frame(height: 150)
             HStack(spacing: 6) {

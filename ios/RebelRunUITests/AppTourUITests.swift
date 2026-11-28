@@ -91,11 +91,16 @@ final class AppTourUITests: XCTestCase {
         app.buttons["Violet"].tap()
         snap("onboarding-pilot")
         tapWhenReady(app.buttons["Continue"])
+        pause(1)
         tapWhenReady(app.buttons["Returning runner"].firstMatch.exists ? app.buttons["Returning runner"].firstMatch : app.staticTexts["Returning runner"])
         snap("onboarding-origin")
         tapWhenReady(app.buttons["Continue"])
+        pause(1)
+        type("Tel Aviv Marathon\n", into: app.textFields.firstMatch)
+        pause(0.8)
         snap("onboarding-target")
         tapWhenReady(app.buttons["Continue"])
+        pause(1)
         snap("onboarding-schedule")
         tapWhenReady(app.buttons["Continue"])
         XCTAssertTrue(app.staticTexts["Ally Sabo Renn · Boss Sandlord Grusk"].waitForExistence(timeout: 20))
@@ -105,7 +110,9 @@ final class AppTourUITests: XCTestCase {
         // Opening crawl
         let skip = app.buttons["Skip"]
         XCTAssertTrue(skip.waitForExistence(timeout: 20))
-        pause(9)
+        pause(5)
+        snap("crawl-logo")
+        pause(10)
         snap("crawl")
         skip.tap()
 
