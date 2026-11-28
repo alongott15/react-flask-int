@@ -29,6 +29,7 @@ final class AppTourUITests: XCTestCase {
             }
             return false
         }
+        app.launchArguments += ["-uiTesting"]
         app.launch()
     }
 
@@ -49,6 +50,17 @@ final class AppTourUITests: XCTestCase {
 
     private func pause(_ s: TimeInterval) { RunLoop.current.run(until: Date().addingTimeInterval(s)) }
 
+    /// Taps a field until it has keyboard focus, then types.
+    private func type(_ text: String, into field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(field.waitForExistence(timeout: 10), "\(field) never appeared", file: file, line: line)
+        for _ in 0..<4 {
+            field.tap()
+            pause(0.6)
+            if (field.value(forKey: "hasKeyboardFocus") as? Bool) == true { break }
+        }
+        field.typeText(text)
+    }
+
     /// Location permission alerts belong to SpringBoard.
     private func allowSystemAlerts() {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -63,21 +75,14 @@ final class AppTourUITests: XCTestCase {
         let server = app.textFields["serverField"]
         XCTAssertTrue(server.waitForExistence(timeout: 20))
         snap("server-setup")
-        server.tap()
-        server.typeText("http://localhost:5000")
+        type("http://localhost:5000", into: server)
         tapWhenReady(app.buttons["Connect"])
 
         // Enlist
         tapWhenReady(app.segmentedControls.buttons["Enlist"])
-        let name = app.textFields["nameField"]
-        tapWhenReady(name)
-        name.typeText("Alon")
-        let email = app.textFields["emailField"]
-        email.tap()
-        email.typeText("pilot\(Int(Date().timeIntervalSince1970))@rebel.run")
-        let password = app.secureTextFields["passwordField"]
-        password.tap()
-        password.typeText("nebula runner 42 kilometres")
+        type("Alon", into: app.textFields["nameField"])
+        type("pilot\(Int(Date().timeIntervalSince1970))@rebel.run", into: app.textFields["emailField"])
+        type("nebula runner 42 kilometres", into: app.secureTextFields["passwordField"])
         snap("enlist")
         tapWhenReady(app.buttons["authSubmit"])
 
@@ -149,9 +154,7 @@ final class AppTourUITests: XCTestCase {
         tapWhenReady(app.buttons["Finish & debrief"])
         XCTAssertTrue(app.staticTexts["Debrief"].waitForExistence(timeout: 10))
         app.buttons["4"].firstMatch.tap()          // effort, before the keyboard is up
-        let distance = app.textFields.firstMatch
-        distance.tap()
-        distance.typeText("0.15")
+        type("0.15", into: app.textFields.firstMatch)
         tapWhenReady(app.toolbars.buttons["Done"].exists ? app.toolbars.buttons["Done"] : app.buttons["Done"].firstMatch)
         snap("debrief")
         app.swipeUp()

@@ -1,10 +1,10 @@
 {
  "calendar_enabled": false,
- "created_at": "2026-11-28T12:06:25Z",
+ "created_at": "2026-11-28T12:35:10Z",
  "display_name": "Fixture Pilot",
  "email": "pilot@example.com",
  "has_password": true,
- "id": "a6a8c493-83e4-4e0e-a316-21dd662a867c",
+ "id": "497c81e2-5b96-47f8-8534-63a2c06ce264",
  "passkey_count": 0,
  "profile": {
   "ability": "returning",

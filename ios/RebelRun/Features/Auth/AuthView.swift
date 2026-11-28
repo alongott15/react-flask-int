@@ -51,7 +51,7 @@ struct AuthView: View {
                         .accessibilityIdentifier("emailField")
                     FieldLabel(text: "Password")
                     SecureField("", text: $password, prompt: Text(mode == .enlist ? "At least 10 characters" : "").foregroundStyle(Theme.textFaint))
-                        .textContentType(mode == .enlist ? .newPassword : .password)
+                        .textContentType(AppEnv.isUITesting ? nil : (mode == .enlist ? .newPassword : .password))
                         .submitLabel(.go)
                         .onSubmit { Task { await submit() } }
                         .holoField()

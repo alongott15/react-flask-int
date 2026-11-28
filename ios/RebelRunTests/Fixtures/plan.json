@@ -1,6 +1,6 @@
 {
- "created_at": "2026-11-28T12:06:25Z",
- "id": "f1ee8a2e-b071-461c-8cff-99b425ff9724",
+ "created_at": "2026-11-28T12:35:10Z",
+ "id": "ebaff4b7-3171-4471-9145-5cc474f3e07a",
  "params": {
   "ability": "returning",
   "days_per_week": 4,
@@ -8,7 +8,7 @@
   "long_run_day": 5,
   "race_date": "2027-06-26",
   "race_name": null,
-  "recent_5k_sec": null,
+  "recent_5k_sec": 1920,
   "strength": true
  },
  "race_date": "2027-06-26",
@@ -17,9 +17,28 @@
   "ability": "returning",
   "foundation_weeks": 6,
   "goal_time_sec": 16200,
-  "paces": null,
-  "peak_long_run_km": 30.0,
-  "peak_week_km": 56.5,
+  "paces": {
+   "easy": [
+    468,
+    522
+   ],
+   "interval": [
+    376,
+    392
+   ],
+   "long": [
+    480,
+    530
+   ],
+   "marathon": 436,
+   "projected_marathon_sec": 18415,
+   "tempo": [
+    403,
+    419
+   ]
+  },
+  "peak_long_run_km": 26.0,
+  "peak_week_km": 49.5,
   "phases": [
    {
     "end_week": 6,
@@ -61,7 +80,7 @@
   "race_date": "2027-06-26",
   "recommended_weeks": 26,
   "start_date": "2026-11-28",
-  "total_km": 889.4,
+  "total_km": 835.9,
   "warnings": [],
   "weekly": [
    {
@@ -138,7 +157,7 @@
    },
    {
     "cutback": false,
-    "km": 19.5,
+    "km": 19.0,
     "long_run_km": 8.0,
     "phase": "base",
     "planet": "glacivar",
@@ -156,8 +175,8 @@
    },
    {
     "cutback": false,
-    "km": 20.5,
-    "long_run_km": 9.0,
+    "km": 20.0,
+    "long_run_km": 8.5,
     "phase": "base",
     "planet": "glacivar",
     "start": "2027-02-08",
@@ -165,8 +184,8 @@
    },
    {
     "cutback": false,
-    "km": 22.5,
-    "long_run_km": 10.0,
+    "km": 22.0,
+    "long_run_km": 9.5,
     "phase": "base",
     "planet": "glacivar",
     "start": "2027-02-15",
@@ -174,8 +193,8 @@
    },
    {
     "cutback": false,
-    "km": 24.0,
-    "long_run_km": 11.0,
+    "km": 23.5,
+    "long_run_km": 10.5,
     "phase": "base",
     "planet": "glacivar",
     "start": "2027-02-22",
@@ -183,8 +202,8 @@
    },
    {
     "cutback": true,
-    "km": 17.0,
-    "long_run_km": 7.5,
+    "km": 16.5,
+    "long_run_km": 7.0,
     "phase": "base",
     "planet": "glacivar",
     "start": "2027-03-01",
@@ -192,8 +211,8 @@
    },
    {
     "cutback": false,
-    "km": 25.5,
-    "long_run_km": 12.0,
+    "km": 25.0,
+    "long_run_km": 11.5,
     "phase": "build",
     "planet": "verdalis",
     "start": "2027-03-08",
@@ -201,8 +220,8 @@
    },
    {
     "cutback": false,
-    "km": 28.5,
-    "long_run_km": 13.5,
+    "km": 26.5,
+    "long_run_km": 12.5,
     "phase": "build",
     "planet": "verdalis",
     "start": "2027-03-15",
@@ -210,8 +229,8 @@
    },
    {
     "cutback": false,
-    "km": 30.0,
-    "long_run_km": 14.5,
+    "km": 28.5,
+    "long_run_km": 13.5,
     "phase": "build",
     "planet": "verdalis",
     "start": "2027-03-22",
@@ -219,8 +238,8 @@
    },
    {
     "cutback": true,
-    "km": 21.0,
-    "long_run_km": 10.5,
+    "km": 20.0,
+    "long_run_km": 9.5,
     "phase": "build",
     "planet": "verdalis",
     "start": "2027-03-29",
@@ -228,8 +247,8 @@
    },
    {
     "cutback": false,
-    "km": 33.5,
-    "long_run_km": 16.5,
+    "km": 31.0,
+    "long_run_km": 15.0,
     "phase": "build",
     "planet": "verdalis",
     "start": "2027-04-05",
@@ -237,8 +256,8 @@
    },
    {
     "cutback": false,
-    "km": 36.5,
-    "long_run_km": 18.0,
+    "km": 33.5,
+    "long_run_km": 16.5,
     "phase": "build",
     "planet": "verdalis",
     "start": "2027-04-12",
@@ -246,8 +265,8 @@
    },
    {
     "cutback": false,
-    "km": 39.5,
-    "long_run_km": 20.0,
+    "km": 36.5,
+    "long_run_km": 18.0,
     "phase": "build",
     "planet": "verdalis",
     "start": "2027-04-19",
@@ -255,8 +274,8 @@
    },
    {
     "cutback": true,
-    "km": 26.0,
-    "long_run_km": 14.0,
+    "km": 24.0,
+    "long_run_km": 12.5,
     "phase": "build",
     "planet": "verdalis",
     "start": "2027-04-26",
@@ -264,8 +283,8 @@
    },
    {
     "cutback": false,
-    "km": 43.0,
-    "long_run_km": 22.0,
+    "km": 39.0,
+    "long_run_km": 19.5,
     "phase": "peak",
     "planet": "pyrrhos",
     "start": "2027-05-03",
@@ -273,8 +292,8 @@
    },
    {
     "cutback": false,
-    "km": 47.5,
-    "long_run_km": 24.5,
+    "km": 42.5,
+    "long_run_km": 21.5,
     "phase": "peak",
     "planet": "pyrrhos",
     "start": "2027-05-10",
@@ -282,8 +301,8 @@
    },
    {
     "cutback": false,
-    "km": 51.5,
-    "long_run_km": 27.0,
+    "km": 45.5,
+    "long_run_km": 23.5,
     "phase": "peak",
     "planet": "pyrrhos",
     "start": "2027-05-17",
@@ -291,8 +310,8 @@
    },
    {
     "cutback": true,
-    "km": 34.0,
-    "long_run_km": 19.0,
+    "km": 30.0,
+    "long_run_km": 16.5,
     "phase": "peak",
     "planet": "pyrrhos",
     "start": "2027-05-24",
@@ -300,8 +319,8 @@
    },
    {
     "cutback": false,
-    "km": 56.5,
-    "long_run_km": 30.0,
+    "km": 49.5,
+    "long_run_km": 26.0,
     "phase": "peak",
     "planet": "pyrrhos",
     "start": "2027-05-31",
@@ -309,8 +328,8 @@
    },
    {
     "cutback": false,
-    "km": 45.5,
-    "long_run_km": 22.5,
+    "km": 39.5,
+    "long_run_km": 19.5,
     "phase": "taper",
     "planet": "nimbara",
     "start": "2027-06-07",
@@ -318,8 +337,8 @@
    },
    {
     "cutback": false,
-    "km": 35.0,
-    "long_run_km": 16.5,
+    "km": 31.5,
+    "long_run_km": 14.5,
     "phase": "taper",
     "planet": "nimbara",
     "start": "2027-06-14",
@@ -342,7 +361,7 @@
   {
    "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
    "date": "2026-11-29",
-   "id": "70fa7948-e922-4c5f-aef2-b36377020f84",
+   "id": "c31e5f95-bc89-42fb-baae-8d4cd520858f",
    "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10). This first flight calibrates your droid \u2014 note how it feels, no heroics.",
    "intensity": "easy",
    "kind": "runwalk",
@@ -376,7 +395,7 @@
   {
    "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
    "date": "2026-11-30",
-   "id": "28e9dbcd-13f7-431d-9ef3-deea3068d6ad",
+   "id": "2bc9e518-8c38-4534-8707-10488374e44e",
    "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -410,7 +429,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2026-12-01",
-   "id": "0b858a51-5a96-4b13-93c1-401a9dafbc35",
+   "id": "de6d497a-f435-4516-a80e-c7f8b192a47a",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -428,7 +447,7 @@
   {
    "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
    "date": "2026-12-02",
-   "id": "92ab3eda-111d-4cb9-bd41-946e684a3900",
+   "id": "f614ad7a-af52-4168-bcd3-e342403077a6",
    "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -462,7 +481,7 @@
   {
    "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
    "date": "2026-12-03",
-   "id": "6b84cea0-368b-412f-b40d-e427d3a848d5",
+   "id": "b7fb1ebc-80bd-4a88-8258-d92b3f567065",
    "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -496,7 +515,7 @@
   {
    "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
    "date": "2026-12-05",
-   "id": "bc9e8e78-6fe3-4a88-8275-27786e375730",
+   "id": "d67c76f3-d601-4887-b29e-467667045d23",
    "instructions": "5 min brisk walk warm-up \u00b7 7 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "long",
@@ -530,7 +549,7 @@
   {
    "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
    "date": "2026-12-07",
-   "id": "5f908ff5-aae0-4020-8d09-0733e892c9c2",
+   "id": "78cde853-2d0e-4fe5-a87e-8bff7314d7a7",
    "instructions": "5 min brisk walk warm-up \u00b7 5 \u00d7 (5 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -564,7 +583,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2026-12-08",
-   "id": "14599116-dae8-4ab5-8b31-458b2872b78e",
+   "id": "892480dc-c890-4f1a-9eb3-c295f142e082",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -582,7 +601,7 @@
   {
    "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
    "date": "2026-12-09",
-   "id": "402f1218-0c7a-444c-b1c3-e35b869b0cac",
+   "id": "c8843c74-df1e-487c-bbd0-edcf46374036",
    "instructions": "5 min brisk walk warm-up \u00b7 5 \u00d7 (5 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -616,7 +635,7 @@
   {
    "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
    "date": "2026-12-10",
-   "id": "4faf0d85-663c-4622-baa1-e2aface61533",
+   "id": "dcf2e718-b7d6-4424-8997-00269f4f7568",
    "instructions": "5 min brisk walk warm-up \u00b7 5 \u00d7 (5 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -650,7 +669,7 @@
   {
    "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
    "date": "2026-12-12",
-   "id": "22f7f470-7c2d-46ee-87a8-518f611a179e",
+   "id": "04c86c64-5c34-44d8-a8fe-fcaf49fb30ef",
    "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (5 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "long",
@@ -684,7 +703,7 @@
   {
    "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
    "date": "2026-12-14",
-   "id": "d681ea02-3025-40c0-badd-e25b5655b810",
+   "id": "74ac2843-d761-4879-80a9-bbf44bd8222e",
    "instructions": "5 min brisk walk warm-up \u00b7 4 \u00d7 (8 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -718,7 +737,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2026-12-15",
-   "id": "b3ac8f05-45b4-43e5-b809-60bc79ea66e0",
+   "id": "ea63bf5a-c4de-4307-8f8e-e25d70819117",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -736,7 +755,7 @@
   {
    "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
    "date": "2026-12-16",
-   "id": "bf01f63b-42e0-4148-ac09-418d80116405",
+   "id": "6c36d78c-dd0a-4427-8c31-1e8931f060b1",
    "instructions": "5 min brisk walk warm-up \u00b7 4 \u00d7 (8 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -770,7 +789,7 @@
   {
    "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
    "date": "2026-12-17",
-   "id": "475ce83d-1a9f-4878-8322-2d0874ee24f7",
+   "id": "e056ed0d-6dc8-4213-a601-056fb6801ee0",
    "instructions": "5 min brisk walk warm-up \u00b7 4 \u00d7 (8 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -804,7 +823,7 @@
   {
    "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
    "date": "2026-12-19",
-   "id": "f94f4bbe-ec75-4f03-8853-53ed2f664c81",
+   "id": "188d13d9-dc08-4e19-bf89-51353b724d29",
    "instructions": "5 min brisk walk warm-up \u00b7 5 \u00d7 (8 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "long",
@@ -838,7 +857,7 @@
   {
    "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
    "date": "2026-12-21",
-   "id": "7cd7a5be-cb00-41be-8169-852dda083fd8",
+   "id": "76cdd32d-6a44-4519-9e33-30c5c7501a54",
    "instructions": "5 min brisk walk warm-up \u00b7 3 \u00d7 (10 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -872,7 +891,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2026-12-22",
-   "id": "ab82d68b-c24d-420c-87f8-77c8c0b257a1",
+   "id": "2d3efbed-c0d1-46ee-9602-f201ac9ad4c3",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -890,7 +909,7 @@
   {
    "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
    "date": "2026-12-23",
-   "id": "e4c92cde-0359-4c43-bf00-0af8d92b5013",
+   "id": "4373c104-48d4-4080-b961-897414358b66",
    "instructions": "5 min brisk walk warm-up \u00b7 3 \u00d7 (10 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -924,7 +943,7 @@
   {
    "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
    "date": "2026-12-24",
-   "id": "ca69f43e-3165-45aa-878c-66cf0e2a3246",
+   "id": "0cf4d836-8124-4ab0-92dd-db5bf9185cf8",
    "instructions": "5 min brisk walk warm-up \u00b7 3 \u00d7 (10 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -958,7 +977,7 @@
   {
    "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
    "date": "2026-12-26",
-   "id": "a7cf4be6-6918-430c-be97-802bb5e36d4b",
+   "id": "dc2f93ba-711e-4e03-a5f7-b38ffab35605",
    "instructions": "5 min brisk walk warm-up \u00b7 4 \u00d7 (10 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "long",
@@ -992,7 +1011,7 @@
   {
    "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
    "date": "2026-12-28",
-   "id": "ce55f468-b5a2-44ea-9f91-40d573009a6f",
+   "id": "186513b6-0ff5-44fd-9cfc-d38ae2f7096a",
    "instructions": "5 min brisk walk warm-up \u00b7 2 \u00d7 (15 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -1026,7 +1045,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2026-12-29",
-   "id": "e23a9825-761f-4e2d-8421-e7aa64d22168",
+   "id": "13a74f23-6bd9-43c2-a6de-3a3d346b7031",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -1044,7 +1063,7 @@
   {
    "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
    "date": "2026-12-30",
-   "id": "eeb6313a-04ed-43f2-acce-c92eb78a4ba4",
+   "id": "6b00806f-8d30-4a51-8077-9f05e20fc6b4",
    "instructions": "5 min brisk walk warm-up \u00b7 2 \u00d7 (15 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -1078,7 +1097,7 @@
   {
    "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
    "date": "2026-12-31",
-   "id": "fada0ad3-660d-4c20-9e54-f2fd5d3a2425",
+   "id": "83e27893-0886-4c2f-b30e-4f3bcf62ff64",
    "instructions": "5 min brisk walk warm-up \u00b7 2 \u00d7 (15 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -1112,7 +1131,7 @@
   {
    "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
    "date": "2027-01-02",
-   "id": "17181e3f-38a1-4faf-bb8d-5eee8ff6fe75",
+   "id": "23c9672d-c94c-4852-87fd-6785b8f820f8",
    "instructions": "5 min brisk walk warm-up \u00b7 3 \u00d7 (15 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "long",
@@ -1146,7 +1165,7 @@
   {
    "briefing": "Your droid has plotted a safe route through the canyon. Respect the walk breaks; they are part of the mission.",
    "date": "2027-01-04",
-   "id": "ca744700-f34d-400b-8113-2a380e5957e2",
+   "id": "27c5b6c6-b933-4eb3-b963-ea32effd9b72",
    "instructions": "5 min brisk walk warm-up \u00b7 30 min continuous easy running \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -1176,7 +1195,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2027-01-05",
-   "id": "b7cd94eb-5757-4ea3-b399-f67f3a78a664",
+   "id": "761b5c80-c37c-4a59-a83d-75ef705e62d6",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -1194,7 +1213,7 @@
   {
    "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
    "date": "2027-01-06",
-   "id": "18906209-2a47-49d3-815f-294a7ea28eee",
+   "id": "10e49ed8-7785-4697-84ec-4a77b2945650",
    "instructions": "5 min brisk walk warm-up \u00b7 30 min continuous easy running \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -1224,7 +1243,7 @@
   {
    "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
    "date": "2027-01-07",
-   "id": "7e576200-44ea-4b1b-a520-dc6ec63936a9",
+   "id": "37104152-3983-4ddc-80e0-7b298ff383b1",
    "instructions": "5 min brisk walk warm-up \u00b7 30 min continuous easy running \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -1254,7 +1273,7 @@
   {
    "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
    "date": "2027-01-09",
-   "id": "f892ccb2-a101-4617-bfda-12a5d2fe4bdb",
+   "id": "da6d4c45-af32-4b8a-9450-9921c826e480",
    "instructions": "5 min brisk walk warm-up \u00b7 40 min continuous easy running \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "long",
@@ -1284,7 +1303,7 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-01-11",
-   "id": "b64d1f3b-9cd6-481f-b6e6-ef4ec54356f8",
+   "id": "53343a1e-1e43-44e2-853f-5ba0ecdadfce",
    "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1304,7 +1323,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2027-01-12",
-   "id": "8095adbe-1825-41ee-9092-9ab2681c393d",
+   "id": "6e6f609c-ef96-43e3-a0a1-ccd6285ef086",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -1322,7 +1341,7 @@
   {
    "briefing": "Easy recon with a few thruster tests at the end. Smooth and quick, never strained.",
    "date": "2027-01-13",
-   "id": "a1c10043-090c-4e38-8eec-5434b867320f",
+   "id": "d9da5b3c-610b-47ca-8df9-6dadb778a0ed",
    "instructions": "4 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
    "intensity": "easy",
    "kind": "strides",
@@ -1342,7 +1361,7 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-01-14",
-   "id": "1ddc1f83-71dc-40ea-855d-c93cf9fee4be",
+   "id": "e6e89e25-0de1-417f-8c8d-40e8d9afc060",
    "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1362,7 +1381,7 @@
   {
    "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
    "date": "2027-01-16",
-   "id": "fc330a31-1843-4185-8ad7-dc93ac96ab3c",
+   "id": "7bdc3a07-0448-4c5d-883b-430a8fdf68d4",
    "instructions": "6.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
@@ -1382,7 +1401,7 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-01-18",
-   "id": "5a6ecd2f-34a5-488c-87e5-144b3fd715fa",
+   "id": "5e25a3cf-9e6e-497e-95ea-f45304b767ab",
    "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1402,7 +1421,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2027-01-19",
-   "id": "e40a18cd-59ea-46d7-bd6c-2f18df61747f",
+   "id": "2b639336-c36d-4dc8-9362-7e1ff8cbe084",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -1420,7 +1439,7 @@
   {
    "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
    "date": "2027-01-20",
-   "id": "706cc428-76d9-4ac6-b5ed-bea32a475d71",
+   "id": "accd1da5-5067-406b-ae82-27f1ecc5a258",
    "instructions": "4 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
    "intensity": "easy",
    "kind": "strides",
@@ -1440,7 +1459,7 @@
   {
    "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
    "date": "2027-01-21",
-   "id": "b4b8f6ac-4544-4880-9c1d-a2deaa5fe62e",
+   "id": "2bf36865-30e9-4021-a15e-06504d54e56f",
    "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1460,7 +1479,7 @@
   {
    "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
    "date": "2027-01-23",
-   "id": "94c3df07-5053-49bb-9de6-6b02748ded30",
+   "id": "f46a1c2b-2836-4e0a-838f-7c7a7d87b77f",
    "instructions": "7 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
@@ -1480,8 +1499,8 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-01-25",
-   "id": "1588d9f5-e370-4dc8-9c59-7641377d283d",
-   "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "67cda8b2-3e7c-4b6d-93a4-14c590a1f82d",
+   "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "base",
@@ -1491,7 +1510,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 4.0,
+   "target_distance_km": 3.5,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 9,
@@ -1500,7 +1519,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2027-01-26",
-   "id": "09fdced7-b43b-42cf-a318-15bfb9c772b1",
+   "id": "18ee1902-641f-4bb8-8ec1-50942c0b7397",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -1518,7 +1537,7 @@
   {
    "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
    "date": "2027-01-27",
-   "id": "3a2275a9-c272-4ed1-b651-fd5f36709346",
+   "id": "8309dcbc-5f4e-40f8-8ec6-97ce5c0372a8",
    "instructions": "4.5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
    "intensity": "easy",
    "kind": "strides",
@@ -1538,7 +1557,7 @@
   {
    "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
    "date": "2027-01-28",
-   "id": "a5e5bc87-0308-491f-b462-9864cc245043",
+   "id": "efd68d4d-4de9-465d-b0dc-1c7f8d65ea1b",
    "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1558,7 +1577,7 @@
   {
    "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
    "date": "2027-01-30",
-   "id": "d8244471-339e-4c1a-ae45-24751cfe9a37",
+   "id": "33af1aa6-13bc-45e0-89b4-b2bd8ee6994d",
    "instructions": "8 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
@@ -1578,7 +1597,7 @@
   {
    "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
    "date": "2027-02-01",
-   "id": "e7b8fc7d-325a-4795-a54f-daa9d3c4a8fd",
+   "id": "fd3c674e-ba26-4b48-aff0-be865e72a33e",
    "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1598,7 +1617,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2027-02-02",
-   "id": "66169e90-f4ff-45c0-a075-2c75d8b4dd25",
+   "id": "91c8b603-d720-4812-bcf9-b69d03e3dfcb",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -1616,7 +1635,7 @@
   {
    "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
    "date": "2027-02-03",
-   "id": "441fca75-85e1-4ff2-926b-78c3a3a48ae5",
+   "id": "4d4f74ac-2e8a-4507-b1fb-af4056cf5055",
    "instructions": "3 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
    "intensity": "easy",
    "kind": "strides",
@@ -1636,7 +1655,7 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-02-04",
-   "id": "947bd202-9054-4039-9a4a-bc68409110e3",
+   "id": "f480bd11-086b-421e-98eb-f0e6282d66e0",
    "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1656,7 +1675,7 @@
   {
    "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
    "date": "2027-02-06",
-   "id": "333b54c5-08f8-48ba-b724-427d81966cb4",
+   "id": "39f2b578-e30a-4446-91b5-b7b67fc8700a",
    "instructions": "5.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
@@ -1676,7 +1695,7 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-02-08",
-   "id": "02c45c21-92a7-471d-882e-e7a15885db97",
+   "id": "bc5b6df2-3fe9-4f99-ad43-d21793237fd5",
    "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1696,7 +1715,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2027-02-09",
-   "id": "bbcbe032-cb0f-4acc-a7b3-4fa3999656c3",
+   "id": "b8eba874-2990-4bc3-b2b7-caa07e61d1f3",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -1714,7 +1733,7 @@
   {
    "briefing": "Easy recon with a few thruster tests at the end. Smooth and quick, never strained.",
    "date": "2027-02-10",
-   "id": "355908cf-cbfd-4a5f-8f01-02acf61efd15",
+   "id": "795d593a-de65-4176-b9b3-fff074c2a04c",
    "instructions": "4.5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
    "intensity": "easy",
    "kind": "strides",
@@ -1734,7 +1753,7 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-02-11",
-   "id": "f7936531-82a5-406a-9aea-ac1653b40c8b",
+   "id": "e681c262-653f-479e-8e96-e3ba9fbd797d",
    "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1754,8 +1773,8 @@
   {
    "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
    "date": "2027-02-13",
-   "id": "94893018-6a01-413d-8847-f6bcea95a9ec",
-   "instructions": "9 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "id": "a27f73e7-d3b4-4c8c-b7db-207e82509c96",
+   "instructions": "8.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
    "phase": "base",
@@ -1765,7 +1784,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 9.0,
+   "target_distance_km": 8.5,
    "target_duration_sec": null,
    "title": "Boss: Frost Marshal Ysolde",
    "week_index": 11,
@@ -1774,7 +1793,7 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-02-15",
-   "id": "458bc91f-c977-4a0e-8ea5-53fc1371d3d8",
+   "id": "af1cbf9c-5caa-44ad-896f-dfcc16349449",
    "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1794,7 +1813,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2027-02-16",
-   "id": "741c0bed-5439-43d8-ae9d-8880f3be1d7e",
+   "id": "3404b4a3-e249-4475-acf3-d5cde2e45295",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -1812,7 +1831,7 @@
   {
    "briefing": "Ridge assault: drive up the hill with quick steps and strong arms, jog back down to recover.",
    "date": "2027-02-17",
-   "id": "892b830b-0d2a-4614-9ccd-47b1254ff56b",
+   "id": "951bb8e8-fc8d-4e74-9cf9-3740eae37c29",
    "instructions": "15 min easy warm-up \u00b7 6 \u00d7 60 s uphill at strong effort (RPE 7/10), jog back down \u00b7 easy running to finish 5 km.",
    "intensity": "moderate",
    "kind": "hills",
@@ -1846,7 +1865,7 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-02-18",
-   "id": "1c384fc7-3f68-4ee1-b084-058759d171b3",
+   "id": "4dec34a9-737d-4070-8bfe-efe5a4a53d6b",
    "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1866,8 +1885,8 @@
   {
    "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
    "date": "2027-02-20",
-   "id": "97c0be79-f467-4499-8f3b-ff1690712af1",
-   "instructions": "10 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "id": "551c3ecc-7f08-472f-90ee-9b5d79a907bb",
+   "instructions": "9.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
    "phase": "base",
@@ -1877,7 +1896,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 10.0,
+   "target_distance_km": 9.5,
    "target_duration_sec": null,
    "title": "Boss: Frost Marshal Ysolde",
    "week_index": 12,
@@ -1886,7 +1905,7 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-02-22",
-   "id": "a3c9f408-0e17-4968-a489-a1ba3615504d",
+   "id": "9e9ae49f-3e07-4a26-8bef-04ff9c3f67f2",
    "instructions": "4.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1906,7 +1925,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2027-02-23",
-   "id": "d54405ba-0ef2-4128-a6cc-e7716472b083",
+   "id": "1fcf4a3c-2587-47aa-88bc-49a268142187",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -1924,7 +1943,7 @@
   {
    "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
    "date": "2027-02-24",
-   "id": "cb01d1c3-fcd0-4495-8e1c-bb488fdc8ad0",
+   "id": "e1cbe1d9-a5f6-40c4-ac07-14503a974b24",
    "instructions": "5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
    "intensity": "easy",
    "kind": "strides",
@@ -1944,7 +1963,7 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-02-25",
-   "id": "5ba12256-1859-4084-abd2-79e3cc89ad16",
+   "id": "ace17631-d333-40b3-b15e-ffef36df683c",
    "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -1964,8 +1983,8 @@
   {
    "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
    "date": "2027-02-27",
-   "id": "8c7e836e-3bbc-4360-ac8f-222fd814f088",
-   "instructions": "11 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "id": "a4ed537f-7c12-49e6-ba2f-b5925effed4b",
+   "instructions": "10.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
    "phase": "base",
@@ -1975,7 +1994,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 11.0,
+   "target_distance_km": 10.5,
    "target_duration_sec": null,
    "title": "Boss: Frost Marshal Ysolde",
    "week_index": 13,
@@ -1984,7 +2003,7 @@
   {
    "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
    "date": "2027-03-01",
-   "id": "e8007232-8100-4f48-bb75-079dfc5754ad",
+   "id": "ed96e6e9-a26d-4f76-a25e-d4983336d0ae",
    "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2004,7 +2023,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2027-03-02",
-   "id": "37638d77-1848-4754-8496-9ae05337f991",
+   "id": "91ebec3e-f1e3-4282-af23-91e4ba1b3d88",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -2022,7 +2041,7 @@
   {
    "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
    "date": "2027-03-03",
-   "id": "f24a27b3-de2a-4039-9382-e5bde20c22b6",
+   "id": "5660001a-3a20-40b1-ae63-bc8c43d8e362",
    "instructions": "3.5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
    "intensity": "easy",
    "kind": "strides",
@@ -2042,7 +2061,7 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-03-04",
-   "id": "bebbe7e5-3605-415e-9573-4e7b187cf230",
+   "id": "09eaf6de-4b77-47a9-922d-bb50284f1e5b",
    "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2062,8 +2081,8 @@
   {
    "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
    "date": "2027-03-06",
-   "id": "d6cda21b-72f7-48be-8940-6ef8faabbad6",
-   "instructions": "7.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "id": "6223e0c6-e23a-4ec4-90e5-d8b6b8ec8570",
+   "instructions": "7 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
    "phase": "base",
@@ -2073,7 +2092,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 7.5,
+   "target_distance_km": 7.0,
    "target_duration_sec": null,
    "title": "Boss: Frost Marshal Ysolde",
    "week_index": 14,
@@ -2082,7 +2101,7 @@
   {
    "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
    "date": "2027-03-08",
-   "id": "edf7258d-1008-4ed3-bcb8-70c784b03652",
+   "id": "98fb6ed3-08c9-4ed9-8327-b554709559a1",
    "instructions": "4.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2102,7 +2121,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2027-03-09",
-   "id": "698d7e31-3f35-44f4-9e21-c6f5b73a533e",
+   "id": "8424a537-e144-44ba-89b1-5b1aa9cdd213",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -2120,7 +2139,7 @@
   {
    "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
    "date": "2027-03-10",
-   "id": "cff54633-9d9d-4615-a61d-943cff5c5d0c",
+   "id": "e56ee9ae-6750-4575-99f7-76143d8575a5",
    "instructions": "1.5 km easy warm-up \u00b7 2.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 1.5 km easy cool-down.",
    "intensity": "hard",
    "kind": "tempo",
@@ -2144,7 +2163,7 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-03-11",
-   "id": "ee6fbb6a-4b23-4143-843b-8439a3799eb5",
+   "id": "78ec2dd9-8245-41a9-9da8-4f30e3bbef49",
    "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2164,8 +2183,8 @@
   {
    "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
    "date": "2027-03-13",
-   "id": "91369929-c240-43db-88b1-2ae31db86992",
-   "instructions": "12 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "id": "56b2b26e-06a5-4524-83eb-a3c461bae825",
+   "instructions": "11.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
    "phase": "build",
@@ -2175,7 +2194,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 12.0,
+   "target_distance_km": 11.5,
    "target_duration_sec": null,
    "title": "Boss: Warden-9",
    "week_index": 15,
@@ -2184,8 +2203,8 @@
   {
    "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
    "date": "2027-03-15",
-   "id": "941f4904-1f87-4e8d-89ef-b47e40a807af",
-   "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "0eee4cb3-fb97-4c5e-b902-25a8f1ed62ce",
+   "instructions": "4.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "build",
@@ -2195,7 +2214,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 5.0,
+   "target_distance_km": 4.5,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 16,
@@ -2204,7 +2223,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2027-03-16",
-   "id": "86a75660-026b-4fc1-9320-52d21bd5f34b",
+   "id": "672caa8e-f238-4bac-a4dc-522156c92a9e",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -2222,8 +2241,8 @@
   {
    "briefing": "Asteroid field ahead: weave between fast and easy segments. Keep it playful.",
    "date": "2027-03-17",
-   "id": "66d6ee88-6cf1-4128-9e44-2a36db8c128f",
-   "instructions": "10 min easy \u00b7 6 \u00d7 (1 min surge at RPE 7/10 / 2 min easy) \u00b7 easy running to finish 6 km.",
+   "id": "e1228e35-d189-4561-9acc-9ba119b5daa3",
+   "instructions": "10 min easy \u00b7 6 \u00d7 (1 min surge at RPE 7/10 / 2 min easy) \u00b7 easy running to finish 5.5 km.",
    "intensity": "moderate",
    "kind": "fartlek",
    "phase": "build",
@@ -2247,7 +2266,7 @@
     "warmup_sec": 600,
     "zone": "easy"
    },
-   "target_distance_km": 6.0,
+   "target_distance_km": 5.5,
    "target_duration_sec": null,
    "title": "Evasive Manoeuvres",
    "week_index": 16,
@@ -2256,7 +2275,7 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-03-18",
-   "id": "a37879f6-3189-4c63-ae51-3d9aaef078e1",
+   "id": "2c55d71e-9a96-4a83-9dbb-c37b41b67e5d",
    "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2276,8 +2295,8 @@
   {
    "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
    "date": "2027-03-20",
-   "id": "40d250a2-c17f-4b76-a4ad-7b45ec1354c6",
-   "instructions": "13.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "id": "130c3b24-e605-401c-b1fc-012121408c6f",
+   "instructions": "12.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
    "phase": "build",
@@ -2287,7 +2306,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 13.5,
+   "target_distance_km": 12.5,
    "target_duration_sec": null,
    "title": "Boss: Warden-9",
    "week_index": 16,
@@ -2296,7 +2315,7 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-03-22",
-   "id": "5036ff2c-15ec-4c21-bf8d-5dd50f8049a3",
+   "id": "b76b4d47-52e8-4150-960a-a16d6b6246fd",
    "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2316,7 +2335,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2027-03-23",
-   "id": "1236e8fe-ccc6-44b9-8a19-130521eba87b",
+   "id": "4b988a70-2062-47eb-b82c-bf723c2492aa",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -2334,8 +2353,8 @@
   {
    "briefing": "Hold the hyperlane at threshold \u2014 steady, controlled pressure. This is where race fitness is forged.",
    "date": "2027-03-24",
-   "id": "5a38eb3e-8c0f-48a7-8696-caf6953cfdad",
-   "instructions": "2 km easy warm-up \u00b7 3 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 1.5 km easy cool-down.",
+   "id": "14fde86f-7bdb-486a-92ba-a1f519892d38",
+   "instructions": "2 km easy warm-up \u00b7 2.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 1.5 km easy cool-down.",
    "intensity": "hard",
    "kind": "tempo",
    "phase": "build",
@@ -2344,12 +2363,12 @@
    "status": "upcoming",
    "structure": {
     "cooldown_km": 1.5,
-    "main_km": 3.0,
+    "main_km": 2.5,
     "type": "tempo",
     "warmup_km": 2.0,
     "zone": "tempo"
    },
-   "target_distance_km": 6.5,
+   "target_distance_km": 6.0,
    "target_duration_sec": null,
    "title": "Hyperlane Run",
    "week_index": 17,
@@ -2358,7 +2377,7 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-03-25",
-   "id": "d8084c28-76a2-47b1-ba51-ebf11e04d088",
+   "id": "79572c12-be71-4885-b681-117cce656288",
    "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2378,8 +2397,8 @@
   {
    "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
    "date": "2027-03-27",
-   "id": "ad746a42-be34-4d4b-876c-272491680fc0",
-   "instructions": "14.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "id": "943f4ac3-7773-45bd-8986-1dbf8f358bd1",
+   "instructions": "13.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
    "phase": "build",
@@ -2389,7 +2408,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 14.5,
+   "target_distance_km": 13.5,
    "target_duration_sec": null,
    "title": "Boss: Warden-9",
    "week_index": 17,
@@ -2398,7 +2417,7 @@
   {
    "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
    "date": "2027-03-29",
-   "id": "c32e7089-f616-4a43-930d-a5343f57dba4",
+   "id": "c547fb37-d531-40cf-9f5b-28ed7393b34a",
    "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2418,7 +2437,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2027-03-30",
-   "id": "6f9c47b6-47d9-4709-8bd8-0100c5aed7ed",
+   "id": "5e4f0236-963f-47ca-be26-34de1971284a",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -2436,7 +2455,7 @@
   {
    "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
    "date": "2027-03-31",
-   "id": "f5451958-03b4-48f5-b2e7-ae1ee959d103",
+   "id": "d1915619-21b3-4511-9d04-47ce35b8c8de",
    "instructions": "4 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
    "intensity": "easy",
    "kind": "strides",
@@ -2456,7 +2475,7 @@
   {
    "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
    "date": "2027-04-01",
-   "id": "2558300e-b3f1-4f5d-b21c-bf0badedbaeb",
+   "id": "a11b905d-69d0-4d74-8770-1ced219ae288",
    "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2476,8 +2495,8 @@
   {
    "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
    "date": "2027-04-03",
-   "id": "cf2fd685-e651-40ec-844f-0ef85f33f0ed",
-   "instructions": "10.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
+   "id": "e308db76-a522-45b8-a130-4a7be661a92a",
+   "instructions": "9.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
    "phase": "build",
@@ -2487,7 +2506,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 10.5,
+   "target_distance_km": 9.5,
    "target_duration_sec": null,
    "title": "Boss: Warden-9",
    "week_index": 18,
@@ -2496,7 +2515,7 @@
   {
    "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
    "date": "2027-04-05",
-   "id": "585db5e5-5b02-478f-90df-7004f438a241",
+   "id": "a9aebd7d-5af4-4cd9-8f3c-0725b8df2caa",
    "instructions": "5.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2516,7 +2535,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2027-04-06",
-   "id": "a0f12022-7b7c-4884-9827-4bc549428254",
+   "id": "ee191e42-6b32-4481-81f4-d63a6d2d1100",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -2534,8 +2553,8 @@
   {
    "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
    "date": "2027-04-07",
-   "id": "081ca7bc-8bc7-4849-845a-9246638144ec",
-   "instructions": "2 km easy warm-up \u00b7 3 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
+   "id": "1eca6eff-819d-4d8d-ad79-a0c62b19e705",
+   "instructions": "2 km easy warm-up \u00b7 3 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 1.5 km easy cool-down.",
    "intensity": "hard",
    "kind": "tempo",
    "phase": "build",
@@ -2543,13 +2562,13 @@
    "run": null,
    "status": "upcoming",
    "structure": {
-    "cooldown_km": 2.0,
+    "cooldown_km": 1.5,
     "main_km": 3.0,
     "type": "tempo",
     "warmup_km": 2.0,
     "zone": "tempo"
    },
-   "target_distance_km": 7.0,
+   "target_distance_km": 6.5,
    "target_duration_sec": null,
    "title": "Hyperlane Run",
    "week_index": 19,
@@ -2558,8 +2577,8 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-04-08",
-   "id": "40f9a5d1-ad00-4a47-8ddd-4d6f4956e112",
-   "instructions": "4.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "3201009a-7a00-472f-83bf-8e8f94a61cec",
+   "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "build",
@@ -2569,7 +2588,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 4.5,
+   "target_distance_km": 4.0,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 19,
@@ -2578,8 +2597,8 @@
   {
    "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
    "date": "2027-04-10",
-   "id": "fd117383-0471-4fa5-8b30-e37737b5ad9e",
-   "instructions": "16.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "id": "5cda2df4-9fec-4c1a-9179-3cd8880011d4",
+   "instructions": "15 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
    "intensity": "long",
    "kind": "long",
    "phase": "build",
@@ -2589,7 +2608,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 16.5,
+   "target_distance_km": 15.0,
    "target_duration_sec": null,
    "title": "Boss: Warden-9",
    "week_index": 19,
@@ -2598,8 +2617,8 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-04-12",
-   "id": "3db2680b-2d99-4ee9-9e94-9f108628d5b5",
-   "instructions": "6 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "a2078a2a-8eec-4183-97e9-d70b3bc3bedb",
+   "instructions": "5.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "build",
@@ -2609,7 +2628,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 6.0,
+   "target_distance_km": 5.5,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 20,
@@ -2618,7 +2637,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2027-04-13",
-   "id": "789a2028-21bf-44fe-9e2c-8fd6040bb1cd",
+   "id": "b8c1f92e-e40c-4d0d-8d4d-d19b61f503f1",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -2636,8 +2655,8 @@
   {
    "briefing": "Asteroid field ahead: weave between fast and easy segments. Keep it playful.",
    "date": "2027-04-14",
-   "id": "d0b44f09-5e09-4188-8660-7bf9feb22079",
-   "instructions": "10 min easy \u00b7 7 \u00d7 (1 min surge at RPE 7/10 / 2 min easy) \u00b7 easy running to finish 7.5 km.",
+   "id": "5d9461ba-a55a-4de2-ba9d-32c202ef8dbd",
+   "instructions": "10 min easy \u00b7 6 \u00d7 (1 min surge at RPE 7/10 / 2 min easy) \u00b7 easy running to finish 7 km.",
    "intensity": "moderate",
    "kind": "fartlek",
    "phase": "build",
@@ -2646,7 +2665,7 @@
    "status": "upcoming",
    "structure": {
     "cooldown_sec": 600,
-    "reps": 7,
+    "reps": 6,
     "segments": [
      {
       "kind": "fast",
@@ -2661,7 +2680,7 @@
     "warmup_sec": 600,
     "zone": "easy"
    },
-   "target_distance_km": 7.5,
+   "target_distance_km": 7.0,
    "target_duration_sec": null,
    "title": "Evasive Manoeuvres",
    "week_index": 20,
@@ -2670,8 +2689,8 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-04-15",
-   "id": "cba98fa5-383d-494f-84f8-7aa4a5dd0b5c",
-   "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "b4248834-e71e-4b5c-afa2-8246a4592b4e",
+   "instructions": "4.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "build",
@@ -2681,7 +2700,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 5.0,
+   "target_distance_km": 4.5,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 20,
@@ -2690,8 +2709,8 @@
   {
    "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
    "date": "2027-04-17",
-   "id": "459aa93e-1746-40da-83c5-f0e5a311a429",
-   "instructions": "18 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "id": "a61f7a7a-43b7-4e2d-9a17-66d0e62ba425",
+   "instructions": "16.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
    "intensity": "long",
    "kind": "long",
    "phase": "build",
@@ -2701,7 +2720,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 18.0,
+   "target_distance_km": 16.5,
    "target_duration_sec": null,
    "title": "Boss: Warden-9",
    "week_index": 20,
@@ -2710,8 +2729,8 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-04-19",
-   "id": "fe193723-e749-4104-9e68-477437599440",
-   "instructions": "6.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "723da61b-7a8a-4512-b425-5d552c143f4c",
+   "instructions": "6 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "build",
@@ -2721,7 +2740,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 6.5,
+   "target_distance_km": 6.0,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 21,
@@ -2730,7 +2749,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2027-04-20",
-   "id": "3538864a-207d-45ab-a58e-ead80946e6f7",
+   "id": "8fd52e99-9d50-4100-a3f7-216219290e5e",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -2748,8 +2767,8 @@
   {
    "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
    "date": "2027-04-21",
-   "id": "ada6c678-8013-469d-a70b-e3582c7b4723",
-   "instructions": "2.5 km easy warm-up \u00b7 3.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
+   "id": "e8fe14f0-a49b-4aa4-8d97-159f6b5c453d",
+   "instructions": "2 km easy warm-up \u00b7 3.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
    "intensity": "hard",
    "kind": "tempo",
    "phase": "build",
@@ -2760,10 +2779,10 @@
     "cooldown_km": 2.0,
     "main_km": 3.5,
     "type": "tempo",
-    "warmup_km": 2.5,
+    "warmup_km": 2.0,
     "zone": "tempo"
    },
-   "target_distance_km": 8.0,
+   "target_distance_km": 7.5,
    "target_duration_sec": null,
    "title": "Hyperlane Run",
    "week_index": 21,
@@ -2772,7 +2791,7 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-04-22",
-   "id": "6f5f3bd3-1eb3-4f6e-aefb-a3ffab012c05",
+   "id": "a3f06068-2fb4-418a-9f61-3ff15f2d325d",
    "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2792,8 +2811,8 @@
   {
    "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
    "date": "2027-04-24",
-   "id": "36bedfbe-39c8-43a9-b1c9-26676503137f",
-   "instructions": "20 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "id": "6ff2a960-118d-40cf-b817-bfb9a5428e08",
+   "instructions": "18 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
    "intensity": "long",
    "kind": "long",
    "phase": "build",
@@ -2803,7 +2822,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 20.0,
+   "target_distance_km": 18.0,
    "target_duration_sec": null,
    "title": "Boss: Warden-9",
    "week_index": 21,
@@ -2812,7 +2831,7 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-04-26",
-   "id": "177e00d2-3a92-4c39-8c8b-180de038ffb8",
+   "id": "171fa2f4-f07b-406c-997a-a7dcc84ded14",
    "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2832,7 +2851,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2027-04-27",
-   "id": "4a364fe1-b9c8-45e4-a5e5-f22077b4961a",
+   "id": "11d940b6-60c7-484d-8650-fff9ae9855cf",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -2850,8 +2869,8 @@
   {
    "briefing": "Patrol at cruising speed, then fire the thrusters: short, fast, relaxed bursts to wake up your legs.",
    "date": "2027-04-28",
-   "id": "619f0d59-c0b5-4a97-9cb3-b227a309ed2d",
-   "instructions": "5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "id": "da5db660-638d-4d05-bf64-616acea1ecac",
+   "instructions": "4.5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
    "intensity": "easy",
    "kind": "strides",
    "phase": "build",
@@ -2861,7 +2880,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 5.0,
+   "target_distance_km": 4.5,
    "target_duration_sec": null,
    "title": "Patrol + Thruster Bursts",
    "week_index": 22,
@@ -2870,7 +2889,7 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-04-29",
-   "id": "84e60955-847c-4389-975d-3738d271c270",
+   "id": "a7a32fe0-b9f3-4650-b5f3-1502e3cee0a8",
    "instructions": "3 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
@@ -2890,8 +2909,8 @@
   {
    "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
    "date": "2027-05-01",
-   "id": "cd8914d1-9bd7-4b46-acbb-b4c7e80848d6",
-   "instructions": "14 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "id": "0683a893-670f-4d14-a97d-5dff875bb217",
+   "instructions": "12.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further.",
    "intensity": "long",
    "kind": "long",
    "phase": "build",
@@ -2901,7 +2920,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 14.0,
+   "target_distance_km": 12.5,
    "target_duration_sec": null,
    "title": "Boss: Warden-9",
    "week_index": 22,
@@ -2910,8 +2929,8 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-05-03",
-   "id": "b37946a9-b4e3-4f26-a459-10dff8954738",
-   "instructions": "7 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "8eb1225b-d149-47da-9d42-a0f8dc23e447",
+   "instructions": "6.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "peak",
@@ -2921,7 +2940,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 7.0,
+   "target_distance_km": 6.5,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 23,
@@ -2930,7 +2949,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2027-05-04",
-   "id": "d953553c-dc96-4064-9e46-76ee5543573f",
+   "id": "d80562ac-3c90-4ae5-b8c0-31f8728cc0c7",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -2948,8 +2967,8 @@
   {
    "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
    "date": "2027-05-05",
-   "id": "35c9720b-0bc8-4079-8f4c-161fbad85087",
-   "instructions": "2.5 km easy warm-up \u00b7 4 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
+   "id": "7e9f4b68-7954-4f49-b40c-d6f1010dd22e",
+   "instructions": "2.5 km easy warm-up \u00b7 3.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
    "intensity": "hard",
    "kind": "tempo",
    "phase": "peak",
@@ -2958,12 +2977,12 @@
    "status": "upcoming",
    "structure": {
     "cooldown_km": 2.0,
-    "main_km": 4.0,
+    "main_km": 3.5,
     "type": "tempo",
     "warmup_km": 2.5,
     "zone": "tempo"
    },
-   "target_distance_km": 8.5,
+   "target_distance_km": 8.0,
    "target_duration_sec": null,
    "title": "Hyperlane Run",
    "week_index": 23,
@@ -2972,8 +2991,8 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-05-06",
-   "id": "c343b1cd-de8e-46a9-96c9-85e4b7749f82",
-   "instructions": "5.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "a25f75a3-9556-48ab-9c81-4aa765ad9953",
+   "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "peak",
@@ -2983,7 +3002,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 5.5,
+   "target_distance_km": 5.0,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 23,
@@ -2992,8 +3011,8 @@
   {
    "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
    "date": "2027-05-08",
-   "id": "8017cf97-c003-438e-a79e-cc2876005b5a",
-   "instructions": "22 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "id": "48b9cdb7-f721-4396-9c15-e309adfae26c",
+   "instructions": "19.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
    "intensity": "long",
    "kind": "long",
    "phase": "peak",
@@ -3003,7 +3022,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 22.0,
+   "target_distance_km": 19.5,
    "target_duration_sec": null,
    "title": "Boss: Admiral Vorrhal",
    "week_index": 23,
@@ -3012,8 +3031,8 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-05-10",
-   "id": "e71cea29-7676-468d-bfe6-936e5e158d8f",
-   "instructions": "7.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "8a800af8-aa99-4fb6-8ab2-60048aa78a14",
+   "instructions": "7 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "peak",
@@ -3023,7 +3042,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 7.5,
+   "target_distance_km": 7.0,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 24,
@@ -3032,7 +3051,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2027-05-11",
-   "id": "d180917d-ebca-486e-b33c-b27b7ff79f6c",
+   "id": "abfc311e-a89b-4aac-94bb-b7013903b6b6",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -3050,7 +3069,7 @@
   {
    "briefing": "Squadron training: fast reps with jog recoveries. Fly hard, recover fully, repeat.",
    "date": "2027-05-12",
-   "id": "3728dfff-08dd-4754-8e05-6a52148dd4b7",
+   "id": "ad5cd2fa-85aa-4264-b8ba-e5e6cfb02fee",
    "instructions": "15 min easy warm-up \u00b7 4 \u00d7 (4 min hard at 5\u201310K effort, RPE 7\u20138/10 / 2 min easy jog) \u00b7 10 min easy cool-down.",
    "intensity": "hard",
    "kind": "intervals",
@@ -3075,7 +3094,7 @@
     "warmup_sec": 900,
     "zone": "interval"
    },
-   "target_distance_km": 9.5,
+   "target_distance_km": 8.5,
    "target_duration_sec": null,
    "title": "Starfighter Drills",
    "week_index": 24,
@@ -3084,8 +3103,8 @@
   {
    "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
    "date": "2027-05-13",
-   "id": "e9a63c5f-55ed-49f9-aa12-5708848864b5",
-   "instructions": "6 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "cea70e1c-a628-4684-b0fe-a04464232ed4",
+   "instructions": "5.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "peak",
@@ -3095,7 +3114,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 6.0,
+   "target_distance_km": 5.5,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 24,
@@ -3104,8 +3123,8 @@
   {
    "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
    "date": "2027-05-15",
-   "id": "b2128b8b-b584-4369-a92c-1d29c62f6559",
-   "instructions": "24.5 km. Run the first 19.5 km easy, then the final 5 km at goal marathon effort (RPE 5\u20136/10). Take fuel every 40\u201345 min and practise race-day nutrition.",
+   "id": "c8f6d3a2-f319-4456-8afd-609fb3e60e89",
+   "instructions": "21.5 km. Run the first 17 km easy, then the final 4.5 km at goal marathon effort (RPE 5\u20136/10). Take fuel every 40\u201345 min and practise race-day nutrition.",
    "intensity": "long",
    "kind": "long",
    "phase": "peak",
@@ -3113,10 +3132,10 @@
    "run": null,
    "status": "upcoming",
    "structure": {
-    "mp_km": 5.0,
+    "mp_km": 4.5,
     "zone": "long"
    },
-   "target_distance_km": 24.5,
+   "target_distance_km": 21.5,
    "target_duration_sec": null,
    "title": "Boss: Admiral Vorrhal",
    "week_index": 24,
@@ -3125,8 +3144,8 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-05-17",
-   "id": "429eab12-1443-4473-9b02-9d0afe50baf0",
-   "instructions": "8 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "9816242b-3620-4db9-a86b-9486dfe42157",
+   "instructions": "7 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "peak",
@@ -3136,7 +3155,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 8.0,
+   "target_distance_km": 7.0,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 25,
@@ -3145,7 +3164,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2027-05-18",
-   "id": "ec2db3e6-b2ed-4df3-87b0-da3fa8898327",
+   "id": "089a7c69-5636-4312-9e0a-e2583eb9e04a",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -3163,8 +3182,8 @@
   {
    "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
    "date": "2027-05-19",
-   "id": "ad2d380f-679f-43e6-b793-74996f88af56",
-   "instructions": "3 km easy warm-up \u00b7 4.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2.5 km easy cool-down.",
+   "id": "e77e0fed-0164-4390-923c-1ea75a307c6f",
+   "instructions": "3 km easy warm-up \u00b7 4 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
    "intensity": "hard",
    "kind": "tempo",
    "phase": "peak",
@@ -3172,13 +3191,13 @@
    "run": null,
    "status": "upcoming",
    "structure": {
-    "cooldown_km": 2.5,
-    "main_km": 4.5,
+    "cooldown_km": 2.0,
+    "main_km": 4.0,
     "type": "tempo",
     "warmup_km": 3.0,
     "zone": "tempo"
    },
-   "target_distance_km": 10.0,
+   "target_distance_km": 9.0,
    "target_duration_sec": null,
    "title": "Hyperlane Run",
    "week_index": 25,
@@ -3187,8 +3206,8 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-05-20",
-   "id": "2730fadc-3943-4897-a105-0511221d1f4c",
-   "instructions": "6.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "754e26b2-d1d2-4ecd-ac62-f20515c5b6a7",
+   "instructions": "6 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "peak",
@@ -3198,7 +3217,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 6.5,
+   "target_distance_km": 6.0,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 25,
@@ -3207,8 +3226,8 @@
   {
    "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
    "date": "2027-05-22",
-   "id": "ce329d3a-d7a2-4896-88ea-2269f8fa9c0c",
-   "instructions": "27 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "id": "44afcd99-ecc0-4749-b3e4-ecef2f9c8952",
+   "instructions": "23.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
    "intensity": "long",
    "kind": "long",
    "phase": "peak",
@@ -3218,7 +3237,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 27.0,
+   "target_distance_km": 23.5,
    "target_duration_sec": null,
    "title": "Boss: Admiral Vorrhal",
    "week_index": 25,
@@ -3227,8 +3246,8 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-05-24",
-   "id": "c56ef159-a34b-406f-ac62-71c6c436eca8",
-   "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "c72e4cbe-b45c-4624-a1ad-4da9ab4da3d4",
+   "instructions": "4.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "peak",
@@ -3238,7 +3257,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 5.0,
+   "target_distance_km": 4.5,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 26,
@@ -3247,7 +3266,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2027-05-25",
-   "id": "b728ea61-e572-4a91-9571-e4d217de65a6",
+   "id": "45b34008-447f-456d-bb3e-1f2267dd6e5a",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -3265,8 +3284,8 @@
   {
    "briefing": "Easy recon with a few thruster tests at the end. Smooth and quick, never strained.",
    "date": "2027-05-26",
-   "id": "80125f4d-0653-4183-a0e4-45f61163ba74",
-   "instructions": "6 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
+   "id": "d2d65409-dc11-45b5-a563-68510b249c80",
+   "instructions": "5.5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
    "intensity": "easy",
    "kind": "strides",
    "phase": "peak",
@@ -3276,7 +3295,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 6.0,
+   "target_distance_km": 5.5,
    "target_duration_sec": null,
    "title": "Patrol + Thruster Bursts",
    "week_index": 26,
@@ -3285,8 +3304,8 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-05-27",
-   "id": "4d8d8bd4-c811-4fe6-b6ed-46703034fa64",
-   "instructions": "4 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "b3e81e3f-e785-4ed4-99da-e25069de21bf",
+   "instructions": "3.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "peak",
@@ -3296,7 +3315,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 4.0,
+   "target_distance_km": 3.5,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 26,
@@ -3305,8 +3324,8 @@
   {
    "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
    "date": "2027-05-29",
-   "id": "48ed8600-a573-4fdb-8568-51bd3c42f4ce",
-   "instructions": "19 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "id": "c3102787-f8d8-47d8-bc05-33bffacb78af",
+   "instructions": "16.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
    "intensity": "long",
    "kind": "long",
    "phase": "peak",
@@ -3316,7 +3335,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 19.0,
+   "target_distance_km": 16.5,
    "target_duration_sec": null,
    "title": "Boss: Admiral Vorrhal",
    "week_index": 26,
@@ -3325,8 +3344,8 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-05-31",
-   "id": "ba062aa9-8e90-44a2-9256-c9718ca39c86",
-   "instructions": "8.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "e5647ec2-2c10-4cea-9630-76973cccfcfc",
+   "instructions": "7.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "peak",
@@ -3336,7 +3355,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 8.5,
+   "target_distance_km": 7.5,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 27,
@@ -3345,7 +3364,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2027-06-01",
-   "id": "ab5ba0f2-b2bd-4c29-aef4-4629e05e81a3",
+   "id": "b5956d91-20c1-4807-aa8b-ea4319ea03d3",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -3363,8 +3382,8 @@
   {
    "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
    "date": "2027-06-02",
-   "id": "230f5275-81ad-4771-8003-a4dae1fb439e",
-   "instructions": "3.5 km easy warm-up \u00b7 5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2.5 km easy cool-down.",
+   "id": "9634b7f3-8de8-43ba-a837-504c1b10adac",
+   "instructions": "3 km easy warm-up \u00b7 4.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2.5 km easy cool-down.",
    "intensity": "hard",
    "kind": "tempo",
    "phase": "peak",
@@ -3373,12 +3392,12 @@
    "status": "upcoming",
    "structure": {
     "cooldown_km": 2.5,
-    "main_km": 5.0,
+    "main_km": 4.5,
     "type": "tempo",
-    "warmup_km": 3.5,
+    "warmup_km": 3.0,
     "zone": "tempo"
    },
-   "target_distance_km": 11.0,
+   "target_distance_km": 10.0,
    "target_duration_sec": null,
    "title": "Hyperlane Run",
    "week_index": 27,
@@ -3387,8 +3406,8 @@
   {
    "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
    "date": "2027-06-03",
-   "id": "64cbd43b-b239-405a-84cd-ff844f96b6d8",
-   "instructions": "7 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "1a45326b-cf8e-4c6d-864c-95aa79547184",
+   "instructions": "6 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "peak",
@@ -3398,7 +3417,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 7.0,
+   "target_distance_km": 6.0,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 27,
@@ -3407,8 +3426,8 @@
   {
    "briefing": "A boss guards this sector. Start slower than feels right, fuel every 40 minutes on longer runs, and finish strong.",
    "date": "2027-06-05",
-   "id": "d6841b20-4890-48af-864d-dcdfb19fd93c",
-   "instructions": "30 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "id": "0b2e455c-10ed-4aa6-92d1-575d45a11558",
+   "instructions": "26 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
    "intensity": "long",
    "kind": "long",
    "phase": "peak",
@@ -3418,7 +3437,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 30.0,
+   "target_distance_km": 26.0,
    "target_duration_sec": null,
    "title": "Boss: Admiral Vorrhal",
    "week_index": 27,
@@ -3427,8 +3446,8 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-06-07",
-   "id": "75496e8c-7e39-405b-a863-ba417b9b85f1",
-   "instructions": "7.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "19a73bf3-41e9-4839-bb41-06673216fe6d",
+   "instructions": "6.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "taper",
@@ -3438,7 +3457,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 7.5,
+   "target_distance_km": 6.5,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 28,
@@ -3447,7 +3466,7 @@
   {
    "briefing": "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
    "date": "2027-06-08",
-   "id": "f8b24e9a-63ff-495b-b169-622d4196017d",
+   "id": "3194c563-ee68-4f94-8f64-09a40bd83ddf",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -3465,8 +3484,8 @@
   {
    "briefing": "Hold the hyperlane at threshold \u2014 steady, controlled pressure. This is where race fitness is forged.",
    "date": "2027-06-09",
-   "id": "92b44a4f-14d4-432a-adf3-5262f660b696",
-   "instructions": "3 km easy warm-up \u00b7 4.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
+   "id": "f32c0520-9eee-4c65-8784-08173621c6fc",
+   "instructions": "2.5 km easy warm-up \u00b7 4 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
    "intensity": "hard",
    "kind": "tempo",
    "phase": "taper",
@@ -3475,12 +3494,12 @@
    "status": "upcoming",
    "structure": {
     "cooldown_km": 2.0,
-    "main_km": 4.5,
+    "main_km": 4.0,
     "type": "tempo",
-    "warmup_km": 3.0,
+    "warmup_km": 2.5,
     "zone": "tempo"
    },
-   "target_distance_km": 9.5,
+   "target_distance_km": 8.5,
    "target_duration_sec": null,
    "title": "Hyperlane Run",
    "week_index": 28,
@@ -3489,8 +3508,8 @@
   {
    "briefing": "Recon flight at cruising speed. Easy kilometres build the engine that carries you to the capital.",
    "date": "2027-06-10",
-   "id": "eae29571-6831-4b21-a149-c7def020cb9f",
-   "instructions": "6 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "a7a4afae-52a9-46ea-bf4e-6e2956a8b828",
+   "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "taper",
@@ -3500,7 +3519,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 6.0,
+   "target_distance_km": 5.0,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 28,
@@ -3509,8 +3528,8 @@
   {
    "briefing": "The longest mission of the week. Patience is your weapon \u2014 the boss falls in the final kilometres.",
    "date": "2027-06-12",
-   "id": "3ffcc867-c745-439f-a43a-cb7f6ca5c425",
-   "instructions": "22.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "id": "7f17b9f3-5b6f-426b-b6d3-15b16cd3b3ae",
+   "instructions": "19.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
    "intensity": "long",
    "kind": "long",
    "phase": "taper",
@@ -3520,7 +3539,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 22.5,
+   "target_distance_km": 19.5,
    "target_duration_sec": null,
    "title": "Boss: The Tempest Engine",
    "week_index": 28,
@@ -3529,8 +3548,8 @@
   {
    "briefing": "Routine perimeter patrol. Keep it conversational \u2014 if you can't chat with your droid, slow down.",
    "date": "2027-06-14",
-   "id": "5ed3be7d-b35b-4ece-95cd-56b3963de11f",
-   "instructions": "6 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "ab482be8-19df-4cf4-9302-8943f9e7010f",
+   "instructions": "5.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "taper",
@@ -3540,7 +3559,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 6.0,
+   "target_distance_km": 5.5,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 29,
@@ -3549,7 +3568,7 @@
   {
    "briefing": "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
    "date": "2027-06-15",
-   "id": "a07d13ba-e811-4996-9105-6ce40d2ecefe",
+   "id": "8260257e-4c7c-450c-a3d1-10db1c3480ba",
    "instructions": "2\u20133 rounds: 12 squats \u00b7 10 reverse lunges per leg \u00b7 15 calf raises \u00b7 12 glute bridges \u00b7 30 s plank \u00b7 20 s side plank per side \u00b7 10 bird-dogs per side. About 20 minutes.",
    "intensity": "strength",
    "kind": "strength",
@@ -3567,8 +3586,8 @@
   {
    "briefing": "Hyperlane run: comfortably hard. You can speak in short phrases, not full sentences.",
    "date": "2027-06-16",
-   "id": "264a263e-573e-4678-9e36-4cc9dbdd73f2",
-   "instructions": "2 km easy warm-up \u00b7 3.5 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
+   "id": "3d3f1450-d21e-467e-a86a-374a6b70805c",
+   "instructions": "2 km easy warm-up \u00b7 3 km comfortably hard (RPE 6\u20137/10, short phrases only) \u00b7 2 km easy cool-down.",
    "intensity": "hard",
    "kind": "tempo",
    "phase": "taper",
@@ -3577,12 +3596,12 @@
    "status": "upcoming",
    "structure": {
     "cooldown_km": 2.0,
-    "main_km": 3.5,
+    "main_km": 3.0,
     "type": "tempo",
     "warmup_km": 2.0,
     "zone": "tempo"
    },
-   "target_distance_km": 7.5,
+   "target_distance_km": 7.0,
    "target_duration_sec": null,
    "title": "Hyperlane Run",
    "week_index": 29,
@@ -3591,8 +3610,8 @@
   {
    "briefing": "Quiet sector, clear skies. Relax your shoulders, breathe through your nose, enjoy the patrol.",
    "date": "2027-06-17",
-   "id": "3d7f1403-008c-4c3b-9c5d-a989a0d6a6e7",
-   "instructions": "5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
+   "id": "c32155f5-7454-493f-bf82-b2612d5d02e0",
+   "instructions": "4.5 km easy. Conversational effort (RPE 3\u20134/10) \u2014 you should be able to talk in full sentences.",
    "intensity": "easy",
    "kind": "easy",
    "phase": "taper",
@@ -3602,7 +3621,7 @@
    "structure": {
     "zone": "easy"
    },
-   "target_distance_km": 5.0,
+   "target_distance_km": 4.5,
    "target_duration_sec": null,
    "title": "Patrol Run",
    "week_index": 29,
@@ -3611,8 +3630,8 @@
   {
    "briefing": "Pack water, check your gear, steady pace. Bosses aren't defeated by speed; they're outlasted.",
    "date": "2027-06-19",
-   "id": "97062029-51b3-413a-bd06-0d394afc26bf",
-   "instructions": "16.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
+   "id": "cf04e10a-6265-48d1-b344-e7d90ee38282",
+   "instructions": "14.5 km at an easy, patient effort (RPE 4\u20135/10). Finish feeling like you could go a bit further. Take water and fuel every 40\u201345 min.",
    "intensity": "long",
    "kind": "long",
    "phase": "taper",
@@ -3622,7 +3641,7 @@
    "structure": {
     "zone": "long"
    },
-   "target_distance_km": 16.5,
+   "target_distance_km": 14.5,
    "target_duration_sec": null,
    "title": "Boss: The Tempest Engine",
    "week_index": 29,
@@ -3631,7 +3650,7 @@
   {
    "briefing": "Easy recon with a few thruster tests at the end. Smooth and quick, never strained.",
    "date": "2027-06-21",
-   "id": "d2cca7f7-d173-44b7-b67a-6506f39de0d9",
+   "id": "a8541ac6-5393-4400-939c-32cd8abf734d",
    "instructions": "5 km easy, then 6 \u00d7 20 s strides: smooth, fast and relaxed with a full walk-back recovery.",
    "intensity": "easy",
    "kind": "strides",
@@ -3651,7 +3670,7 @@
   {
    "briefing": "Pre-flight systems check. A short, easy jog to keep the engines warm. Save everything for the jump.",
    "date": "2027-06-24",
-   "id": "b8bcd238-fb59-43b8-acc7-79614c5fef6f",
+   "id": "f6893076-8f99-458b-9e6a-818a7fbe8e5b",
    "instructions": "3 km very easy with 3 \u00d7 15 s relaxed strides. Lay out your gear tonight.",
    "intensity": "easy",
    "kind": "shakeout",
@@ -3671,7 +3690,7 @@
   {
    "briefing": "This is it. Start slower than you want to, fuel early, and when it gets hard remember every mission that got you here.",
    "date": "2027-06-26",
-   "id": "33ce6caf-4e40-4587-9a65-4d359a095e19",
+   "id": "56fd5b9e-96ed-414a-9492-a51bad792e69",
    "instructions": "42.195 km. Start 10\u201315 s/km slower than goal pace for the first 5 km, fuel every 30\u201340 min from the start, and save your surge for after 32 km.",
    "intensity": "race",
    "kind": "race",

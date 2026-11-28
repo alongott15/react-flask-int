@@ -1,6 +1,11 @@
 import Foundation
 import SwiftUI
 
+enum AppEnv {
+    /// Set by the UI test target so system autofill sheets don't interfere with automation.
+    static let isUITesting = ProcessInfo.processInfo.arguments.contains("-uiTesting")
+}
+
 /// Pending run launch (shown full-screen above the tabs).
 struct RunLaunch: Identifiable, Equatable {
     let id = UUID()

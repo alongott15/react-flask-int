@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import math
 import sys
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -39,10 +40,12 @@ def main(out_dir: str) -> None:
         save("plan_preview", c.post("/api/plan/preview", json={"race_date": race, "ability": "returning",
                                                                 "days_per_week": 4, "long_run_day": 5}))
         c.post("/api/plan", json={"race_date": race, "ability": "returning", "days_per_week": 4,
-                                  "long_run_day": 5, "goal_time_sec": 4 * 3600 + 30 * 60})
+                                  "long_run_day": 5, "goal_time_sec": 4 * 3600 + 30 * 60,
+                                  "recent_5k_sec": 32 * 60})
         save("plan", c.get("/api/plan"))
         start = datetime.now(UTC) - timedelta(hours=2)
-        pts = [[32.08 + i * 0.0001, 34.78 + i * 0.00005, i * 4000] for i in range(120)]
+        # A curved loop (straight lines get simplified away by the server).
+        pts = [[32.08 + 0.003 * math.sin(i / 19), 34.78 + 0.003 * math.cos(i / 19), i * 4000] for i in range(120)]
         save("run_save", c.post("/api/runs", json={
             "started_at": start.isoformat(), "distance_km": 1.3, "duration_sec": 480, "source": "gps",
             "rpe": 4, "notes": "Fixture run", "segments": [pts[:60], pts[60:]],
