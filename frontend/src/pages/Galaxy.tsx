@@ -24,7 +24,8 @@ function GalaxyMap({ planets, onPick }: { planets: PlanetState[]; onPick: (p: Pl
         const [x, y] = POS[i];
         const dim = p.status === "locked" || p.status === "bypassed";
         return (
-          <g key={p.code} transform={`translate(${x - 30} ${y - 30})`} onClick={() => onPick(p)} style={{ cursor: "pointer" }} role="button" aria-label={`${p.name}: ${p.status}`}>
+          <g key={p.code} transform={`translate(${x - 30} ${y - 30})`} onClick={() => onPick(p)} style={{ cursor: "pointer" }} role="button"
+            tabIndex={0} aria-label={`${p.name}: ${p.status}`} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onPick(p)}>
             <Planet code={p.code} color={p.color} size={60} dim={dim} glow={p.status === "active"} />
             {p.missions > 0 && (
               <circle cx="30" cy="30" r="33" fill="none" stroke={p.color} strokeWidth="2.5" strokeDasharray={`${2 * Math.PI * 33 * p.progress} 999`} transform="rotate(-90 30 30)" opacity="0.9" />
