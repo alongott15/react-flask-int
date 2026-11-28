@@ -9,6 +9,7 @@ import type { Mission, Paces, Units } from "../lib/types";
 import { Planet } from "../components/Art";
 import { Icon, KindIcon } from "../components/Icon";
 import { ErrorPanel, Field, Loading, Modal, StatusChip, TopBar, useToast } from "../components/ui";
+import { BossCard } from "../components/Story";
 
 const PLANET_COLOR: Record<string, string> = {
   dunerra: "#f2b25c", glacivar: "#8fdcff", verdalis: "#6be08a", pyrrhos: "#ff7a45", nimbara: "#e7b8ff", aurelia: "#ffd95a",
@@ -94,6 +95,8 @@ export function MissionDetail() {
         {missionTarget(m, units) && <span className="chip">{missionTarget(m, units)}</span>}
         <span className="chip chip--gold">+{m.xp} XP</span>
       </div>
+
+      {(m.kind === "long" || m.kind === "race") && !["completed", "done"].includes(m.status) && <BossCard planet={m.planet} />}
 
       <section className="holo holo--hud scanlines">
         <span className="label">Briefing</span>

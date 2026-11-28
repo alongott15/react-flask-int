@@ -1,18 +1,26 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router";
 import { useUser } from "../auth/AuthContext";
+import { CREW, PLANET_CAST } from "../lib/crew";
+import { Portrait } from "../components/Portrait";
+import { Ship } from "../components/Ship";
+import { CrewView } from "../components/Story";
+import { HangarView } from "../components/HangarView";
 import { errorMessage } from "../lib/api";
 import { clock, dist, distLabel, humanDuration, pace, paceLabel, shortDate } from "../lib/format";
-import { useGame, useStats } from "../lib/queries";
-import type { Achievement, GameState, PlanetState } from "../lib/types";
+import { useGame, useHangar, useStats } from "../lib/queries";
+import type { Achievement, GameState, PlanetState, ShipLoadout } from "../lib/types";
 import { Emblem, Planet } from "../components/Art";
 import { BladeBar } from "../components/BladeBar";
 import { WeekChart } from "../components/Charts";
 import { Icon } from "../components/Icon";
-import { ErrorPanel, Loading, Modal, PageTitle } from "../components/ui";
+import { ErrorPanel, Loading, Modal, PageTitle, Segmented } from "../components/ui";
+
+type Tab = "map" | "crew" | "hangar" | "badges";
 
 const POS: [number, number][] = [[70, 380], [235, 318], [95, 238], [240, 160], [92, 92], [228, 34]];
 
-function GalaxyMap({ planets, onPick }: { planets: PlanetState[]; onPick: (p: PlanetState) => void }) {
+function GalaxyMap({ planets, onPick, ship }: { planets: PlanetState[]; onPick: (p: PlanetState) => void; ship?: ShipLoadout }) {
   const activeIdx = Math.max(0, planets.findIndex((p) => p.status === "active"));
   const path = POS.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
   const travelled = POS.slice(0, activeIdx + 1).map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
@@ -35,10 +43,8 @@ function GalaxyMap({ planets, onPick }: { planets: PlanetState[]; onPick: (p: Pl
               {p.status === "bypassed" ? "HYPERSPACE SKIP" : p.missions ? `${Math.round(p.progress * 100)}% · ${p.status.toUpperCase()}` : p.status.toUpperCase()}
             </text>
             {p.status === "active" && (
-              <g transform="translate(22 -20)">
-                <path d="M8 0 L16 14 L8 10 L0 14 Z" fill="var(--blade)" style={{ filter: "drop-shadow(0 0 5px var(--blade))" }}>
-                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2s" repeatCount="indefinite" />
-                </path>
+              <g transform="translate(6 -34)">
+                <g className="map-ship"><Ship hull={ship?.hull} engine={ship?.engine} paint={ship?.paint} size={48} glow={false} /></g>
               </g>
             )}
           </g>
@@ -95,8 +101,12 @@ export function Galaxy() {
   const units = user.profile.units;
   const { data: g, isLoading, error, refetch } = useGame();
   const stats = useStats();
+  const hangar = useHangar();
   const [planet, setPlanet] = useState<PlanetState | null>(null);
   const [badge, setBadge] = useState<Achievement | null>(null);
+  const [params, setParams] = useSearchParams();
+  const tab = (["map", "crew", "hangar", "badges"].includes(params.get("tab") ?? "") ? params.get("tab") : "map") as Tab;
+  const setTab = (t: Tab) => setParams(t === "map" ? {} : { tab: t }, { replace: true });
 
   if (isLoading) return <Loading />;
   if (error || !g) return <main className="page"><ErrorPanel message={errorMessage(error)} onRetry={() => refetch()} /></main>;
@@ -107,15 +117,23 @@ export function Galaxy() {
     <main className="page">
       <PageTitle kicker="Campaign" title="Galaxy" />
       <RankPanel g={g} />
+      <Segmented label="Galaxy sections" value={tab} onChange={setTab}
+        options={[{ value: "map", label: "Map" }, { value: "crew", label: "Crew" }, { value: "hangar", label: "Hangar" }, { value: "badges", label: "Badges" }]} />
 
-      <section className="holo stack">
-        <div className="row row--between">
-          <span className="label">Route to Aurelia Prime</span>
-          <span className="tiny dim">Tap a planet</span>
-        </div>
-        <GalaxyMap planets={g.planets} onPick={setPlanet} />
-      </section>
+      {tab === "map" && (
+        <section className="holo stack">
+          <div className="row row--between">
+            <span className="label">Route to Aurelia Prime</span>
+            <span className="tiny dim">Tap a planet</span>
+          </div>
+          <GalaxyMap planets={g.planets} onPick={setPlanet} ship={hangar.data?.loadout} />
+        </section>
+      )}
 
+      {tab === "crew" && <CrewView planets={g.planets} seen={user.profile.story_seen} />}
+      {tab === "hangar" && <HangarView />}
+
+      {tab === "badges" && <>
       <section className="holo stack">
         <div className="row row--between">
           <span className="label">Achievements</span>
@@ -161,6 +179,7 @@ export function Galaxy() {
         )}
         <p className="tiny faint">Records use the average pace of runs at least that long.</p>
       </section>
+      </>}
 
       <Modal open={!!planet} onClose={() => setPlanet(null)} label="Planet details">
         {planet && (
@@ -174,6 +193,19 @@ export function Galaxy() {
               </div>
             </div>
             <p className="briefing">{planet.lore}</p>
+            {PLANET_CAST[planet.code] && (
+              <div className="grid-2">
+                {[PLANET_CAST[planet.code].ally, PLANET_CAST[planet.code].boss].map((code) => (
+                  <div key={code} className="row cast-chip">
+                    <Portrait c={CREW[code]} size={40} dim={planet.status === "locked" && code !== "vela" && code !== "vane"} />
+                    <div className="tiny">
+                      <b>{planet.status === "locked" && code !== "vela" && code !== "vane" ? "???" : CREW[code].name}</b>
+                      <div className="dim">{CREW[code].faction === "dominion" ? "Boss" : "Ally"}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
             {planet.missions > 0 && (
               <>
                 <BladeBar value={planet.progress} label={`${planet.name} progress`} />

@@ -3,7 +3,8 @@ import { useNavigate, useSearchParams } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useUser } from "../auth/AuthContext";
 import { api, errorMessage, NetworkError } from "../lib/api";
-import { beep, chirp, setVoice, speak, unlockAudio } from "../lib/audio";
+import { beep, chirp, say, setCrew, setVoice, speak, unlockAudio } from "../lib/audio";
+import { CREW, fill, pick, PLANET_CAST, type Character } from "../lib/crew";
 import { clock, dist, distLabel, KIND_LABEL, KM_PER_MI, missionTarget, pace, paceLabel, toKm } from "../lib/format";
 import { buildTimeline, cueFor, phaseAt } from "../lib/intervals";
 import { clearActiveRun, enqueueRun, loadActiveRun, saveActiveRun } from "../lib/offline";
@@ -24,11 +25,19 @@ const RPE_LABELS: Record<number, string> = {
   6: "Moderate", 7: "Hard", 8: "Very hard", 9: "Near max", 10: "All out",
 };
 
-function readVoicePref(): boolean {
+function readPref(key: string): boolean {
   try {
-    return localStorage.getItem("rebelrun-voice") !== "0";
+    return localStorage.getItem(key) !== "0";
   } catch {
     return true;
+  }
+}
+
+function writePref(key: string, on: boolean) {
+  try {
+    localStorage.setItem(key, on ? "1" : "0");
+  } catch {
+    /* storage unavailable */
   }
 }
 
@@ -49,12 +58,13 @@ export function RunTracker() {
 
   const [stage, setStage] = useState<Stage>("setup");
   const [count, setCount] = useState(3);
-  const [voice, setVoiceState] = useState(readVoicePref);
+  const [voice, setVoiceState] = useState(() => readPref("rebelrun-voice"));
+  const [crewOn, setCrewState] = useState(() => readPref("rebelrun-crew"));
   const [restorable, setRestorable] = useState<TrackerSnapshot | null>(null);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [missionId, setMissionId] = useState<string | null>(params.get("mission"));
-  const [reward, setReward] = useState<{ reward: Reward; runId: string; title: string } | null>(null);
+  const [reward, setReward] = useState<{ reward: Reward; runId: string; title: string; boss?: string } | null>(null);
   const [jump, setJump] = useState(false);
 
   // Summary form
@@ -118,10 +128,21 @@ export function RunTracker() {
   const lastBeep = useRef(-1);
   const lastUnit = useRef(0);
   const targetAnnounced = useRef(false);
+  const tauntMarks = useRef<Set<number>>(new Set());
   const snap = tracker.snap;
   const moving = tracker.movingSec();
   const distanceKm = snap.distanceM / 1000;
   const current = phaseAt(timeline, moving);
+
+  // Voice crew: this planet's rebel ally, BX-42, and the boss on long runs.
+  const planetCode = mission?.planet ?? dash.data?.plan?.planet.code;
+  const cast = planetCode ? PLANET_CAST[planetCode] : undefined;
+  const ally: Character = CREW[cast?.ally ?? "bx42"];
+  const boss: Character | undefined = mission && cast && (mission.kind === "long" || mission.kind === "race") ? CREW[cast.boss] : undefined;
+  const crewSay = (c: Character, text: string | undefined, important = false) => {
+    if (!crewOn || !text) return;
+    say(fill(text, user.display_name), c.voice, !important);
+  };
 
   useEffect(() => {
     if (stage !== "active" || snap.state !== "running") return;
@@ -148,11 +169,26 @@ export function RunTracker() {
       lastUnit.current = whole;
       const avg = moving / Math.max(distanceKm, 0.001);
       const p = pace(avg, units).split(":");
-      speak(`${whole} ${units === "mi" ? (whole === 1 ? "mile" : "miles") : (whole === 1 ? "kilometre" : "kilometres")}. Average pace ${Number(p[0])} ${p[1]}.`);
+      say(`${whole} ${units === "mi" ? (whole === 1 ? "mile" : "miles") : (whole === 1 ? "kilometre" : "kilometres")}. Average pace ${Number(p[0])} ${p[1]}.`);
+      const speaker = whole % 2 === 1 ? ally : CREW.bx42;
+      crewSay(speaker, pick(speaker.km, whole));
     }
-    if (!targetAnnounced.current && mission?.target_distance_km && mission.phase !== "foundation" && distanceKm >= mission.target_distance_km) {
+    const target = mission?.phase !== "foundation" ? mission?.target_distance_km ?? null : null;
+    if (boss && target) {
+      [0.25, 0.5, 0.75].forEach((mark, i) => {
+        if (distanceKm / target >= mark && !tauntMarks.current.has(mark)) {
+          tauntMarks.current.add(mark);
+          crewSay(boss, boss.taunts?.[i], true);
+        }
+      });
+    }
+    if (!targetAnnounced.current && target && distanceKm >= target) {
       targetAnnounced.current = true;
-      setTimeout(() => speak("Target distance reached. Mission objective complete. Cool down when ready."), 2500);
+      setTimeout(() => {
+        speak("Target distance reached. Mission objective complete. Cool down when ready.");
+        if (boss) crewSay(boss, pick(boss.defeat, Date.now()), true);
+        crewSay(ally, pick(ally.target, Date.now()), true);
+      }, 2500);
     }
   });
 
@@ -160,6 +196,7 @@ export function RunTracker() {
   const begin = useCallback(async () => {
     unlockAudio();
     setVoice(voice);
+    setCrew(crewOn);
     void acquireWakeLock();
     tracker.warmUpGps();
     setStage("countdown");
@@ -173,15 +210,27 @@ export function RunTracker() {
     lastPhase.current = -1;
     lastUnit.current = 0;
     targetAnnounced.current = false;
+    tauntMarks.current = new Set();
     tracker.start(missionId);
     if (!timeline.length) speak(mission ? `Mission started. ${mission.title}.` : "Free flight started.");
+    // Crew briefing after the first interval cue has been spoken.
+    setTimeout(() => {
+      if (mission?.kind === "race") {
+        crewSay(CREW.vela, CREW.vela.start?.[0], true);
+        crewSay(CREW.vane, CREW.vane.intro, true);
+      } else {
+        crewSay(ally, pick(ally.start, Date.now()), true);
+        if (boss) crewSay(boss, boss.intro, true);
+      }
+    }, timeline.length ? 4500 : 1800);
     setStage("active");
-  }, [voice, tracker, missionId, timeline.length, mission]);
+  }, [voice, crewOn, tracker, missionId, timeline.length, mission, ally, boss]);
 
   const resumeInterrupted = () => {
     if (!restorable) return;
     unlockAudio();
     setVoice(voice);
+    setCrew(crewOn);
     void acquireWakeLock();
     tracker.snap = restorable;
     setMissionId(restorable.missionId);
@@ -232,7 +281,8 @@ export function RunTracker() {
       await clearActiveRun();
       await invalidate();
       qc.removeQueries({ queryKey: ["mission"] });
-      if (res.reward) setReward({ reward: res.reward, runId: res.run.id, title: rewardTitle(res.mission_status) });
+      const defeated = res.mission_status === "completed" && boss ? boss.code : undefined;
+      if (res.reward) setReward({ reward: res.reward, runId: res.run.id, title: rewardTitle(res.mission_status), boss: defeated });
       else nav(`/logbook/${res.run.id}`, { replace: true });
     } catch (e) {
       if (e instanceof NetworkError) {
@@ -311,6 +361,7 @@ export function RunTracker() {
         <RewardModal
           reward={reward?.reward ?? null}
           title={reward?.title ?? "Run logged"}
+          boss={reward?.boss}
           onClose={() => nav(reward ? `/logbook/${reward.runId}` : "/", { replace: true })}
         />
       </main>
@@ -459,7 +510,15 @@ export function RunTracker() {
         <div className="row"><Icon name={voice ? "volume" : "mute"} /> <b>Voice cues</b></div>
         <input type="checkbox" className="toggle" checked={voice} onChange={(e) => {
           setVoiceState(e.target.checked);
-          try { localStorage.setItem("rebelrun-voice", e.target.checked ? "1" : "0"); } catch { /* ignore */ }
+          writePref("rebelrun-voice", e.target.checked);
+        }} />
+      </label>
+
+      <label className="toggle-row holo holo--flat">
+        <div className="row"><Icon name="user" /> <div><b>Voice crew</b><p className="tiny dim">{ally.name}{boss ? ` and ${boss.name}` : ""} talk during the run</p></div></div>
+        <input type="checkbox" className="toggle" checked={crewOn} disabled={!voice} onChange={(e) => {
+          setCrewState(e.target.checked);
+          writePref("rebelrun-crew", e.target.checked);
         }} />
       </label>
 

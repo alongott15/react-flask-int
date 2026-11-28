@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import type {
-  Dashboard, GameState, Mission, PasskeyInfo, Plan, PlanInput, PlanSummary, Profile, RunDetail, RunSaveResponse,
-  RunSummary, SessionInfo, Stats, User,
+  Dashboard, GameState, Hangar, Mission, PasskeyInfo, Plan, PlanInput, PlanSummary, Profile, Recovery, Reward, RunDetail,
+  RunSaveResponse, RunSummary, SessionInfo, Stats, User,
 } from "./types";
 
 export const keys = {
@@ -17,6 +17,8 @@ export const keys = {
   sessions: ["sessions"] as const,
   passkeys: ["passkeys"] as const,
   securityLog: ["security-log"] as const,
+  hangar: ["hangar"] as const,
+  checkins: ["checkins"] as const,
 };
 
 /** Everything that depends on runs/missions. */
@@ -24,7 +26,8 @@ export function useInvalidateGame() {
   const qc = useQueryClient();
   return () =>
     Promise.all(
-      [keys.dashboard, keys.plan, keys.game, keys.stats, keys.runs].map((k) => qc.invalidateQueries({ queryKey: k })),
+      [keys.dashboard, keys.plan, keys.game, keys.stats, keys.runs, keys.hangar, keys.checkins].map((k) =>
+        qc.invalidateQueries({ queryKey: k })),
     ).then(() => qc.invalidateQueries({ queryKey: ["mission"] }));
 }
 
@@ -96,5 +99,39 @@ export function useSaveRun() {
   return useMutation({
     mutationFn: (body: Record<string, unknown>) => api<RunSaveResponse>("/runs", { method: "POST", body }),
     onSuccess: () => invalidate(),
+  });
+}
+
+export const useHangar = () => useQuery({ queryKey: keys.hangar, queryFn: () => api<Hangar>("/hangar") });
+
+export function useHangarAction() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ action, code }: { action: "purchase" | "equip"; code: string }) =>
+      api<Hangar>(`/hangar/${action}`, { method: "POST", body: { code } }),
+    onSuccess: (h) => {
+      qc.setQueryData(keys.hangar, h);
+      void qc.invalidateQueries({ queryKey: keys.me });
+      void qc.invalidateQueries({ queryKey: keys.dashboard });
+    },
+  });
+}
+
+export function useSaveCheckin() {
+  const invalidate = useInvalidateGame();
+  return useMutation({
+    mutationFn: (body: { sleep: number; soreness: number; energy: number; pain: boolean; note?: string | null }) =>
+      api<Recovery & { reward: Reward }>("/checkins/today", { method: "PUT", body }),
+    onSuccess: () => invalidate(),
+  });
+}
+
+export function useStorySeen() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (code: string) => api<{ story_seen: string[] }>("/story/seen", { method: "POST", body: { code } }),
+    onSuccess: (r) => {
+      qc.setQueryData<User | null>(keys.me, (u) => (u ? { ...u, profile: { ...u.profile, story_seen: r.story_seen } } : u));
+    },
   });
 }

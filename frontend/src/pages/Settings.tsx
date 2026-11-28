@@ -4,14 +4,14 @@ import { useQueryClient } from "@tanstack/react-query";
 import { startRegistration } from "@simplewebauthn/browser";
 import { useAuth, useUser } from "../auth/AuthContext";
 import { api, errorMessage } from "../lib/api";
-import { keys, usePasskeys, useSecurityLog, useSessions, useUpdateProfile } from "../lib/queries";
+import { keys, useHangar, usePasskeys, useSecurityLog, useSessions, useUpdateProfile } from "../lib/queries";
 import { outbox } from "../lib/offline";
 import { passkeysSupported } from "../lib/platform";
 import type { BladeColor } from "../lib/types";
 import { Icon } from "../components/Icon";
 import { Field, Modal, PageTitle, Segmented, useToast } from "../components/ui";
 
-const BLADES: BladeColor[] = ["cyan", "emerald", "violet", "amber", "crimson"];
+const BLADES: BladeColor[] = ["cyan", "emerald", "violet", "amber", "crimson", "solar", "nebula", "frost"];
 
 function when(iso: string | null): string {
   if (!iso) return "never";
@@ -46,6 +46,8 @@ export function Settings() {
   const update = useUpdateProfile();
   const p = user.profile;
   const passkeys = usePasskeys();
+  const hangar = useHangar();
+  const ownedBlades = new Set(hangar.data?.items.filter((i) => i.category === "blade" && i.owned).map((i) => i.value) ?? BLADES.slice(0, 5));
   const sessions = useSessions();
   const [showLog, setShowLog] = useState(false);
   const log = useSecurityLog();
@@ -169,12 +171,13 @@ export function Settings() {
         <div className="field">
           <span>Blade colour</span>
           <div className="blade-picker" role="radiogroup" aria-label="Blade colour">
-            {BLADES.map((b) => (
+            {BLADES.filter((b) => ownedBlades.has(b)).map((b) => (
               <button key={b} type="button" role="radio" aria-checked={p.blade_color === b} data-blade={b} className={`blade-swatch${p.blade_color === b ? " on" : ""}`} onClick={() => patch({ blade_color: b })}>
                 <i /><span>{b}</span>
               </button>
             ))}
           </div>
+          <Link to="/galaxy?tab=hangar" className="small">Unlock rare blade crystals, droid skins and ships in the hangar →</Link>
         </div>
         <div className="field">
           <span>Units</span>

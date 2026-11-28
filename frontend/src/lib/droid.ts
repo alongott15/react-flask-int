@@ -22,6 +22,10 @@ export function dailyTip(todayIso: string): string {
 export function droidMessage(d: Dashboard, name: string): string {
   const first = name.split(" ")[0];
   const g = d.game;
+  const scan = d.recovery?.today;
+  if (scan && (scan.pain || scan.level === "red")) {
+    return `Med-bay scan flagged you, ${first}. ${d.recovery.advice.headline}. Your health outranks any mission.`;
+  }
   if (g.heat.level === "hot") {
     return `Reactor temperature critical, ${first}. This week is ${g.heat.ratio.toFixed(1)}× your usual load. Keep today easy — injuries end more campaigns than slow runs ever did.`;
   }

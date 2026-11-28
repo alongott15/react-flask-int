@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useUser } from "../auth/AuthContext";
-import { useDashboard, usePatchMission } from "../lib/queries";
+import { useDashboard, usePatchMission, useStorySeen } from "../lib/queries";
+import { nextStoryEvent, PLANET_CAST } from "../lib/crew";
 import { dailyTip, droidMessage } from "../lib/droid";
 import { addDays, DAY_NAMES, dist, distLabel, greeting, KIND_LABEL, missionTarget, relativeDay } from "../lib/format";
 import { errorMessage } from "../lib/api";
@@ -12,23 +13,42 @@ import { DroidBot, Emblem, Planet } from "../components/Art";
 import { HeatGauge } from "../components/Charts";
 import { Icon, KindIcon } from "../components/Icon";
 import { ErrorPanel, Loading, useToast } from "../components/ui";
+import { AllyTip, BossCard, Transmission } from "../components/Story";
+import { MedBayCard } from "../components/MedBay";
 
 export function Dashboard() {
   const user = useUser();
   const { data, isLoading, error, refetch } = useDashboard();
+  const storySeen = useStorySeen();
+  const [acked, setAcked] = useState<string[]>([]);
   if (isLoading) return <Loading />;
   if (error || !data) return <main className="page"><ErrorPanel message={errorMessage(error)} onRetry={() => refetch()} /></main>;
   const units = user.profile.units;
   const g = data.game;
   const runToday = data.today_missions.find((m) => m.kind !== "strength");
   const strengthToday = data.today_missions.find((m) => m.kind === "strength");
+  // Story transmissions wait until the opening crawl has been seen.
+  const story = user.profile.intro_seen
+    ? nextStoryEvent(data, [...user.profile.story_seen, ...acked], user.display_name)
+    : null;
 
   return (
     <main className="page">
+      {story && (
+        <Transmission
+          key={story.code}
+          event={story}
+          onDone={() => {
+            setAcked((a) => [...a, story.code]);
+            storySeen.mutate(story.code);
+          }}
+        />
+      )}
       <header className="topbar">
         <div className="stack stack--sm" style={{ gap: 2 }}>
           <span className="label">{greeting()}</span>
           <h1 className="dash-name">{user.display_name}</h1>
+          <span className="chip chip--gold dash-title">{data.loadout.title_name}</span>
         </div>
         <Link to="/settings" className="avatar-btn" aria-label="Pilot settings"><Icon name="user" /></Link>
       </header>
@@ -36,7 +56,7 @@ export function Dashboard() {
       {!isStandalone() && isIOS() && <InstallHint />}
 
       <div className="droid">
-        <DroidBot mood={g.heat.level === "hot" ? "alert" : "idle"} />
+        <DroidBot mood={g.heat.level === "hot" || data.recovery.today?.level === "red" ? "alert" : "idle"} skin={data.loadout.droid} />
         <div className="droid__bubble">
           <div className="droid__name">BX-42</div>
           {droidMessage(data, user.display_name)}
@@ -49,6 +69,8 @@ export function Dashboard() {
         <RestCard next={data.next_mission} units={units} today={data.today} />
       )}
       {strengthToday && <StrengthCard m={strengthToday} />}
+
+      <MedBayCard recovery={data.recovery} todayRun={runToday} />
 
       <WeekPanel data={data} units={units} />
 
@@ -71,6 +93,10 @@ export function Dashboard() {
           <span className="num">{g.xp.toLocaleString()} XP</span>
           <span>{g.rank.next_name ? `${(g.rank.next_threshold! - g.xp).toLocaleString()} XP to ${g.rank.next_name}` : "Highest rank reached"}</span>
         </div>
+        <Link to="/galaxy?tab=hangar" className="row row--between hangar-link">
+          <span className="credits"><Icon name="star" size={15} /> <b className="num">{g.credits.balance.toLocaleString()}</b> credits</span>
+          <span className="small">Hangar →</span>
+        </Link>
       </section>
 
       <div className="grid-2">
@@ -124,10 +150,7 @@ export function Dashboard() {
         </Link>
       )}
 
-      <section className="holo holo--flat row" style={{ alignItems: "flex-start" }}>
-        <Icon name="info" className="blade-text" />
-        <p className="small dim"><b className="blade-text">Holocron tip · </b>{dailyTip(data.today)}</p>
-      </section>
+      <AllyTip planet={data.plan?.planet.code} tip={dailyTip(data.today)} name={user.display_name} />
     </main>
   );
 }
@@ -150,6 +173,7 @@ function TodayCard({ m, units, planetColor }: { m: Mission; units: Units; planet
         </div>
       </div>
       <p className="small briefing">{m.briefing}</p>
+      {boss && !done && PLANET_CAST[m.planet] && <BossCard planet={m.planet} compact />}
       {done ? (
         <div className="row">
           <span className="chip chip--ok"><Icon name="check" size={14} /> {m.status === "completed" ? "Complete" : "Partial"}</span>

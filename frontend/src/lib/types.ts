@@ -1,5 +1,6 @@
 export type Units = "km" | "mi";
-export type BladeColor = "cyan" | "emerald" | "violet" | "amber" | "crimson";
+export type BladeColor = "cyan" | "emerald" | "violet" | "amber" | "crimson" | "solar" | "nebula" | "frost";
+export interface ShipLoadout { hull: string; engine: string; paint: string }
 export type Ability = "couch" | "returning" | "base" | "trained";
 
 export interface Profile {
@@ -16,6 +17,10 @@ export interface Profile {
   reminder_time: string;
   onboarded: boolean;
   intro_seen: boolean;
+  droid_skin: string;
+  title: string;
+  ship: ShipLoadout;
+  story_seen: string[];
 }
 
 export interface User {
@@ -169,7 +174,8 @@ export interface Dashboard {
   today: string;
   plan: null | {
     id: string; weeks: number; week_index: number; race_date: string; race_name: string | null; days_to_race: number;
-    phase: string; planet: { code: string; name: string; biome: string; color: string; boss: string; lore: string };
+    phase: string;
+    planet: { code: string; name: string; biome: string; color: string; boss: string; boss_code: string; ally: string; lore: string };
     warnings: string[]; paces: Paces | null;
   };
   today_missions: Mission[];
@@ -179,8 +185,27 @@ export interface Dashboard {
     xp: number; rank: Rank; legend: boolean; streak: { current: number; best: number }; heat: Heat;
     totals: GameState["totals"]; recent_unlocks: Achievement[]; recent_xp: XpEvent[];
     achievements_unlocked: number; achievements_total: number;
+    unlocked_codes: string[]; credits: Credits;
   };
+  loadout: Loadout;
+  recovery: Recovery;
 }
+
+export interface Credits { earned: number; spent: number; balance: number }
+export interface Loadout { hull: string; engine: string; paint: string; droid: string; blade: string; title: string; title_name: string }
+
+export interface CheckIn {
+  date: string; sleep: number; soreness: number; energy: number; pain: boolean; note: string | null;
+  readiness: number; level: "green" | "amber" | "red";
+}
+export interface Advice { level: "green" | "amber" | "red" | null; suggest: "go" | "go-easy" | "easy" | "rest" | null; headline: string; text: string }
+export interface Recovery { today: CheckIn | null; advice: Advice; recent: CheckIn[] }
+
+export interface HangarItem {
+  code: string; category: "hull" | "engine" | "paint" | "droid" | "blade" | "title"; value: string; name: string;
+  cost: number; desc: string; owned: boolean; purchased: boolean; equipped: boolean; locked_reason: string | null;
+}
+export interface Hangar { credits: Credits; items: HangarItem[]; loadout: Loadout }
 
 export interface RunSummary {
   id: string;
@@ -209,6 +234,7 @@ export interface RunDetail extends RunSummary {
 
 export interface Reward {
   xp_gained: number;
+  credits_gained: number;
   xp_total: number;
   rank_up: boolean;
   rank: Rank;

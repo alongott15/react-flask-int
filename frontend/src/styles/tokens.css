@@ -39,3 +39,7 @@
 [data-blade="violet"] { --blade: #b98bff; --blade-rgb: 185, 139, 255; --blade-ink: #12062a; }
 [data-blade="amber"] { --blade: #ffc94d; --blade-rgb: 255, 201, 77; --blade-ink: #1c1202; }
 [data-blade="crimson"] { --blade: #ff4d64; --blade-rgb: 255, 77, 100; --blade-ink: #1d0207; }
+/* Rare crystals from the hangar */
+[data-blade="solar"] { --blade: #ffe9a8; --blade-rgb: 255, 233, 168; --blade-ink: #1d1600; }
+[data-blade="nebula"] { --blade: #ff5fd2; --blade-rgb: 255, 95, 210; --blade-ink: #22021a; }
+[data-blade="frost"] { --blade: #d6f3ff; --blade-rgb: 214, 243, 255; --blade-ink: #031a24; }

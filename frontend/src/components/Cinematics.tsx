@@ -7,6 +7,8 @@ import { Emblem } from "./Art";
 import { BladeBar } from "./BladeBar";
 import { Icon } from "./Icon";
 import { Modal } from "./ui";
+import { CREW, pick } from "../lib/crew";
+import { Portrait } from "./Portrait";
 
 /* ------------------------------------------------------------------ opening crawl */
 
@@ -43,17 +45,17 @@ export function Crawl({ name, ability, raceDate, raceName, weeks, onDone }: {
             <p className="crawl__episode">Episode I</p>
             <h2 className="crawl__title">THE RETURN OF THE RUNNER</h2>
             <p>
-              It is a period of renewed ambition. {ORIGIN[ability]} — {name.toUpperCase()} — has answered the call of
-              the legendary 42.195-kilometre quest.
+              The galaxy lies frozen under the DOMINION OF STILLNESS. From his throne on Aurelia Prime, REGENT VANE has
+              jammed every transmission, so that no world can speak to another.
             </p>
             <p>
-              Guided by the loyal droid BX-42, our hero must cross {weeks} weeks of hostile space: from the sun-scorched
-              dunes of Dunerra, across the ice of Glacivar, the forests of Verdalis and the fires of Pyrrhos, to the
-              gleaming capital of Aurelia Prime.
+              But the REBELLION has found a way: its messages travel on foot, carried by couriers who refuse to stand
+              still. {ORIGIN[ability]} — {name.toUpperCase()} — has answered Commander Vela Tor's call.
             </p>
             <p>
-              There, on {longDate(raceDate)}, {race} awaits. Patience, consistency and rest days will be the hero's
-              greatest weapons. The first mission begins now....
+              With the loyal droid BX-42, our courier must cross {weeks} weeks of Dominion space — the dunes of Dunerra,
+              the ice of Glacivar, the forests of Verdalis, the fires of Pyrrhos and the clouds of Nimbara — to deliver
+              the final message on {longDate(raceDate)}: {race}, all 42.195 kilometres of it....
             </p>
           </div>
         </div>
@@ -136,7 +138,7 @@ function useCountUp(target: number, ms = 1200) {
   return v;
 }
 
-export function RewardModal({ reward, title, onClose }: { reward: Reward | null; title: string; onClose: () => void }) {
+export function RewardModal({ reward, title, boss, onClose }: { reward: Reward | null; title: string; boss?: string; onClose: () => void }) {
   const xp = useCountUp(reward?.xp_gained ?? 0);
   useEffect(() => {
     if (reward) chirp();
@@ -153,6 +155,18 @@ export function RewardModal({ reward, title, onClose }: { reward: Reward | null;
         </div>
         <span className="label">{title}</span>
         <div className="reward__xp num">+{xp}<small> XP</small></div>
+        {reward.credits_gained > 0 && (
+          <span className="credits"><Icon name="star" size={15} /> +{reward.credits_gained.toLocaleString()} credits</span>
+        )}
+        {boss && CREW[boss] && (
+          <div className="boss-defeat">
+            <Portrait c={CREW[boss]} size={56} />
+            <div className="grow" style={{ textAlign: "left" }}>
+              <span className="label" style={{ color: "var(--ok)" }}>Boss defeated · {CREW[boss].name}</span>
+              <p className="small">“{pick(CREW[boss].defeat, reward.xp_total)}”</p>
+            </div>
+          </div>
+        )}
         {reward.rank_up && (
           <div className="reward__promo">
             <Icon name="star" size={18} /> Promoted to <b>{r.name}</b>

@@ -3,16 +3,26 @@ import { useId, type ReactNode } from "react";
 import type { Achievement } from "../lib/types";
 import { Icon } from "./Icon";
 
-export function DroidBot({ size = 54, mood = "idle" }: { size?: number; mood?: "idle" | "happy" | "alert" }) {
+export const DROID_SKINS: Record<string, { hi: string; mid: string; lo: string; eye?: string; trim: string; camo?: boolean }> = {
+  classic: { hi: "#f4f6ff", mid: "#9aa4c4", lo: "#3a4160", trim: "#6c7594" },
+  dune: { hi: "#f6dcb4", mid: "#c08a4e", lo: "#5c3b1e", eye: "#ffd166", trim: "#8a5a2b" },
+  glacier: { hi: "#ffffff", mid: "#cfe6f5", lo: "#6f93b0", eye: "#8fdcff", trim: "#9cc3dc" },
+  canopy: { hi: "#d6eccb", mid: "#5f8a4e", lo: "#2b4524", eye: "#9bff8a", trim: "#3f6233", camo: true },
+  ember: { hi: "#ffb48a", mid: "#c2412b", lo: "#3a0f0a", eye: "#ffcf5a", trim: "#7a1f14" },
+  aurum: { hi: "#fff6c8", mid: "#e0b23c", lo: "#7a5410", eye: "#ffffff", trim: "#a87a1a" },
+};
+
+export function DroidBot({ size = 54, mood = "idle", skin = "classic" }: { size?: number; mood?: "idle" | "happy" | "alert"; skin?: string }) {
   const id = useId().replace(/:/g, "");
-  const eye = mood === "alert" ? "#ff8a4d" : "var(--blade)";
+  const s = DROID_SKINS[skin] ?? DROID_SKINS.classic;
+  const eye = mood === "alert" ? "#ff8a4d" : s.eye ?? "var(--blade)";
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="droid__bot">
       <defs>
         <radialGradient id={`body${id}`} cx="0.35" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#f4f6ff" />
-          <stop offset="0.55" stopColor="#9aa4c4" />
-          <stop offset="1" stopColor="#3a4160" />
+          <stop offset="0" stopColor={s.hi} />
+          <stop offset="0.55" stopColor={s.mid} />
+          <stop offset="1" stopColor={s.lo} />
         </radialGradient>
         <radialGradient id={`eye${id}`} cx="0.4" cy="0.35" r="0.7">
           <stop offset="0" stopColor="#ffffff" />
@@ -21,10 +31,15 @@ export function DroidBot({ size = 54, mood = "idle" }: { size?: number; mood?: "
         </radialGradient>
       </defs>
       <ellipse cx="32" cy="60" rx="14" ry="2.5" fill="rgba(var(--blade-rgb), .25)" />
-      <path d="M9 30 3 26v12l6-3Z M55 30l6-4v12l-6-3Z" fill="#6c7594" />
+      <path d="M9 30 3 26v12l6-3Z M55 30l6-4v12l-6-3Z" fill={s.trim} />
       <line x1="32" y1="9" x2="32" y2="3" stroke="#9aa4c4" strokeWidth="2" />
       <circle cx="32" cy="3" r="2.2" fill={eye} />
       <circle cx="32" cy="32" r="22" fill={`url(#body${id})`} />
+      {s.camo && (
+        <g fill={s.lo} opacity="0.55">
+          <ellipse cx="20" cy="40" rx="5" ry="3" /><ellipse cx="44" cy="44" rx="6" ry="3.5" /><ellipse cx="42" cy="18" rx="4" ry="2.5" />
+        </g>
+      )}
       <path d="M12 36c6 4 34 4 40 0" stroke="#4b536f" strokeWidth="2" fill="none" />
       <circle cx="32" cy="29" r="10" fill="#12172a" />
       <circle cx="32" cy="29" r="7.5" fill={`url(#eye${id})`} />
