@@ -319,6 +319,8 @@ struct RunView: View {
         app.activeRun = nil
         Task {
             await app.didChangeData()
+            // Let the full-screen run view finish dismissing before presenting the reward sheet.
+            try? await Task.sleep(for: .milliseconds(700))
             if result.reward != nil { app.reward = result } else { app.show(result.duplicate ? "Already in your logbook." : result.title) }
         }
     }

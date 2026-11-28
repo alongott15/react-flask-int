@@ -20,6 +20,8 @@ jobs:
     name: iOS app (build, unit + UI tests, screenshots, unsigned IPA)
     runs-on: macos-15
     timeout-minutes: 60
+    permissions:
+      contents: write   # only used to commit UI-tour screenshots when asked via "[screenshots]"
     steps:
       - uses: actions/checkout@v4
 
@@ -102,11 +104,25 @@ jobs:
                       stem = name.split("_")[0] if name[:2].isdigit() else name
                       src = raw / a["exportedFileName"]
                       dst = out / (pathlib.Path(stem).stem + ".jpg")
-                      subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "70", "-Z", "1100", str(src), "--out", str(dst)], check=False, capture_output=True)
+                      subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "65", "-Z", "1000", str(src), "--out", str(dst)], check=False, capture_output=True)
           print(sorted(p.name for p in out.iterdir()))
           PY
           fi
           tail -n 40 /tmp/backend.log || true
+
+      - name: Commit screenshots to the branch (only when the commit message contains [screenshots])
+        if: always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[screenshots]')
+        run: |
+          if [ -z "$(ls ios/build/shots 2>/dev/null)" ]; then echo "No screenshots to commit"; exit 0; fi
+          mkdir -p docs/screenshots/ios
+          rm -f docs/screenshots/ios/*.jpg
+          cp ios/build/shots/*.jpg docs/screenshots/ios/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/ios
+          if git diff --cached --quiet; then echo "Screenshots unchanged"; exit 0; fi
+          git commit -m "Update iOS app screenshots from the UI tour [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}" || echo "::warning::Could not push screenshots (branch moved on)"
 
       - uses: actions/upload-artifact@v4
         if: always()
