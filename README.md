@@ -1,9 +1,11 @@
 # REBEL RUN — a marathon quest across the galaxy
 
 **Rebel Run** is a personal, gamified marathon-training app for iPhone. It turns a
-6–8 month build-up into a space-opera campaign: every run is a mission, every
-long run is a boss fight, and every training phase is a planet to liberate on
-the way to the capital, Aurelia Prime, where your marathon awaits.
+6–8 month build-up into a space-opera campaign. The galaxy is ruled by the
+*Dominion of Stillness*, which jams every transmission, so the Rebellion carries
+its messages on foot — and you are its newest courier. Every run is a mission,
+every long run is a boss fight, and every training phase is a planet to liberate
+on the way to Aurelia Prime, where your marathon awaits.
 
 It is built for a runner **coming back after years away**: the plan starts with
 run/walk intervals, grows gently, protects you from doing too much too soon, and
@@ -12,15 +14,21 @@ rewards consistency rather than heroics.
 <table>
   <tr>
     <td><img src="docs/screenshots/dashboard.jpg" width="200" alt="Command deck with today's mission"></td>
+    <td><img src="docs/screenshots/transmission.jpg" width="200" alt="Story transmission from a rebel ally"></td>
     <td><img src="docs/screenshots/running.jpg" width="200" alt="Live run tracker with interval coaching"></td>
-    <td><img src="docs/screenshots/reward.jpg" width="200" alt="Rewards and achievements after a run"></td>
-    <td><img src="docs/screenshots/galaxy.jpg" width="200" alt="Galaxy map of training phases"></td>
+    <td><img src="docs/screenshots/reward.jpg" width="200" alt="XP, credits and achievements after a run"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/briefing.jpg" width="200" alt="Plan briefing during onboarding"></td>
-    <td><img src="docs/screenshots/crawl.jpg" width="200" alt="Opening crawl"></td>
-    <td><img src="docs/screenshots/missions.jpg" width="200" alt="Weekly missions"></td>
+    <td><img src="docs/screenshots/hangar.jpg" width="200" alt="Hangar with your upgradable starship"></td>
+    <td><img src="docs/screenshots/crew.jpg" width="200" alt="Crew roster of allies and bosses"></td>
+    <td><img src="docs/screenshots/boss.jpg" width="200" alt="Boss encounter on a long-run mission"></td>
+    <td><img src="docs/screenshots/medbay.jpg" width="200" alt="Med-bay recovery check-in"></td>
+  </tr>
+  <tr>
     <td><img src="docs/screenshots/welcome.jpg" width="200" alt="Sign-up screen"></td>
+    <td><img src="docs/screenshots/crawl.jpg" width="200" alt="Opening crawl"></td>
+    <td><img src="docs/screenshots/briefing.jpg" width="200" alt="Plan briefing during onboarding"></td>
+    <td><img src="docs/screenshots/missions.jpg" width="200" alt="Weekly missions"></td>
   </tr>
 </table>
 
@@ -43,11 +51,31 @@ rewards consistency rather than heroics.
 ### The game
 - **Ranks** from Cadet to Grandmaster — plus *Legend of the Long Run* when you finish.
 - **XP** for kilometres and completed missions, **weekly sector bonuses**, and **hyperlane streaks** (weeks in a row hitting ≥ 80% of missions — rest days never break a streak).
-- **30 achievements** (First Steps, Dawn Patrol, Comeback Pilot, Half the Galaxy, Through the Wall, planet liberations…).
-- **BX-42**, your coaching droid, with context-aware messages and daily tips.
+- **32 achievements** (First Steps, Dawn Patrol, Comeback Pilot, Half the Galaxy, Through the Wall, Med-Bay Regular, planet liberations…).
+- **BX-42**, your coaching droid, with context-aware messages.
 - **Reactor heat**: an acute:chronic workload gauge that warns when this week is far above your 4-week average.
 - **Anti-overtraining by design:** XP per km is capped at 125% of the planned distance, so running further than planned earns nothing extra.
 - Pick your **blade colour** (cyan, emerald, violet, amber, crimson), and it themes the whole UI. An opening crawl starts your campaign.
+
+### Characters along the way
+- **13 original characters**, each with a holo-portrait, bio and their own voice: Commander Vela Tor, BX-42, a **rebel ally** who coaches you through each planet's training phase (Sabo Renn, Kiri Vos, Ranger Tamsin Oak, Dax Ember, Baroness Seraphine Aerin) and a **Dominion boss** guarding its long runs (Sandlord Grusk, Frost Marshal Ysolde, Warden-9, Admiral Vorrhal, the Tempest Engine) — all the way to **Regent Vane** and his Wall at kilometre 32.
+- **Story transmissions** when you arrive on a planet, liberate it, and finish the marathon, with intercepted Dominion replies.
+- **Boss encounters** on long-run missions, and a "boss defeated" moment when you complete one.
+- **Crew roster** that fills in as you reach new planets; allies deliver your daily tip.
+
+### In-run voice crew
+- Your planet's ally briefs you at the start and cheers at kilometre marks; BX-42 adds commentary.
+- On long runs the boss introduces themselves, taunts you at 25/50/75% of the distance and concedes when you reach the target.
+- Each character has a distinct voice (iPhone system voice + pitch/rate); interval cues always take priority. Toggle in the launch bay.
+
+### Hangar & unlockables
+- Earn **credits** as you train (1 per 4 XP) and spend them on **starship hulls, engines and paint**, **BX-42 skins**, and **rare blade crystals** that re-theme the app; **titles** unlock free with big achievements.
+- Some items need a rank or a liberated planet; prices, requirements and ownership are enforced by the server.
+- Your ship flies on the galaxy map.
+
+### Recovery check-in (med-bay)
+- A 30-second daily scan: sleep, soreness, energy and pain → a **readiness score** with a 7-day trend.
+- Conservative advice: low readiness on a hard day suggests downgrading, **pain always means rest**, and pain on 3 of 5 scans recommends seeing a physio or doctor. One tap skips or moves today's mission.
 
 ### Running
 - **Live GPS tracker:** accuracy, jitter and spike filtering; pause-aware segments; rolling and average pace.
@@ -114,9 +142,11 @@ cd backend && pytest && ruff check rebelrun tests && bandit -q -r rebelrun -c py
 cd frontend && npm run typecheck && npm test && npm audit && npm run build
 ```
 
-The backend suite (82 tests) covers auth flows, lockout, CSRF/Origin checks, security
-headers, cookie flags, IDOR, plan safety rules, the game engine, GPX attacks, the
-calendar feed, and full passkey registration/login with a software authenticator.
+The backend suite (98 tests) covers auth flows, lockout, CSRF/Origin checks, security
+headers, cookie flags, IDOR, plan safety rules, the game engine, hangar purchase rules,
+recovery advice, GPX attacks, the calendar feed, and full passkey registration/login
+with a software authenticator. Frontend tests cover intervals, formatting, geometry
+and story progression.
 
 ---
 
@@ -138,17 +168,17 @@ iPhone (installed PWA)                     Your server (Docker)
 ```
 backend/
   rebelrun/
-    api/            auth, passkeys, account, plan, runs, game, calendar endpoints
+    api/            auth, passkeys, account, plan, runs, game, hangar, recovery, calendar endpoints
     security/       passwords (Argon2id), sessions + CSRF, headers, audit log
-    services/       plan_generator, gamification, lore, geo, gpx, ics
+    services/       plan_generator, gamification, hangar, recovery, lore, geo, gpx, ics
     models.py       SQLAlchemy models (UUID keys, user-scoped)
     schemas.py      Pydantic request validation (extra fields forbidden)
   migrations/       Alembic
   tests/            pytest suite
 frontend/
   src/pages/        Welcome, Onboarding, Dashboard, Missions, RunTracker, LogRun, Logbook, Galaxy, Settings
-  src/components/   design system: holo panels, blade bars, droid, planets, emblems, charts, cinematics
-  src/lib/          API client, tracker, intervals, audio, wake lock, offline queue
+  src/components/   design system: holo panels, blade bars, droid, portraits, ships, planets, emblems, charts, cinematics
+  src/lib/          API client, tracker, intervals, crew & story, audio voices, wake lock, offline queue
 deploy/             Caddyfile for automatic HTTPS
 ```
 
