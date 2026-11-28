@@ -25,10 +25,10 @@ rewards consistency rather than heroics.
     <td><img src="docs/screenshots/medbay.jpg" width="200" alt="Med-bay recovery check-in"></td>
   </tr>
   <tr>
+    <td><img src="docs/screenshots/soundtracks.jpg" width="200" alt="Spotify mission soundtracks"></td>
+    <td><img src="docs/screenshots/music-run.jpg" width="200" alt="Run screen with Spotify now playing and power song"></td>
     <td><img src="docs/screenshots/welcome.jpg" width="200" alt="Sign-up screen"></td>
     <td><img src="docs/screenshots/crawl.jpg" width="200" alt="Opening crawl"></td>
-    <td><img src="docs/screenshots/briefing.jpg" width="200" alt="Plan briefing during onboarding"></td>
-    <td><img src="docs/screenshots/missions.jpg" width="200" alt="Weekly missions"></td>
   </tr>
 </table>
 
