@@ -1,5 +1,7 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router";
+import { RadioSettings } from "../components/Music";
+import { useSpotifyStatus } from "../lib/spotify";
 import { useQueryClient } from "@tanstack/react-query";
 import { startRegistration } from "@simplewebauthn/browser";
 import { useAuth, useUser } from "../auth/AuthContext";
@@ -36,6 +38,8 @@ const EVENT_LABEL: Record<string, string> = {
   passkey_add_denied: "Passkey setup denied", passkey_login_failed: "Failed passkey sign-in", session_revoked: "Session revoked",
   sessions_revoked: "Other sessions revoked", data_exported: "Data exported", calendar_token_created: "Calendar link created",
   calendar_token_revoked: "Calendar link revoked", account_delete_denied: "Account deletion denied",
+  spotify_connected: "Spotify connected", spotify_disconnected: "Spotify disconnected", spotify_connect_failed: "Spotify connection failed",
+  hangar_purchase: "Hangar purchase",
 };
 
 export function Settings() {
@@ -46,6 +50,18 @@ export function Settings() {
   const update = useUpdateProfile();
   const p = user.profile;
   const passkeys = usePasskeys();
+  const spotify = useSpotifyStatus();
+  const [params, setParams] = useSearchParams();
+  useEffect(() => {
+    const result = params.get("spotify");
+    if (!result) return;
+    const msg = { connected: "Spotify connected — now pick your mission soundtracks.", denied: "Spotify connection cancelled.",
+      error: "Couldn't connect Spotify. Please try again." }[result];
+    if (msg) toast(msg, result === "connected" ? "info" : "error");
+    if (result === "connected") void qc.invalidateQueries({ queryKey: ["spotify"] });
+    setParams({}, { replace: true });
+    setTimeout(() => document.getElementById("radio")?.scrollIntoView({ block: "start", behavior: "smooth" }), 400);
+  }, [params, setParams, toast, qc]);
   const hangar = useHangar();
   const ownedBlades = new Set(hangar.data?.items.filter((i) => i.category === "blade" && i.owned).map((i) => i.value) ?? BLADES.slice(0, 5));
   const sessions = useSessions();
@@ -193,6 +209,8 @@ export function Settings() {
         </p>
         <Link to="/plan/edit" className="btn btn--ghost btn--block"><Icon name="edit" size={18} /> Recalibrate plan</Link>
       </section>
+
+      <RadioSettings status={spotify.data} />
 
       <section className="holo stack">
         <span className="label">iPhone Calendar reminders</span>

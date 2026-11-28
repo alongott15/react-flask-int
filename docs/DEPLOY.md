@@ -77,3 +77,33 @@ your computer is on, so use Option A for daily training.
 Record the run in the Workout app, export it as GPX (HealthFit, RunGap, or Strava's
 website), save it to Files, then open **Log a run → Import GPX** in Rebel Run. The import
 matches the day's mission automatically, and importing the same file twice is harmless.
+
+---
+
+## Optional: connect Spotify (mission soundtracks)
+
+Rebel Run can start a playlist in the Spotify app when you ignite a mission, show
+what's playing on the run screen, and fire a "power song" mid-run.
+
+1. Go to <https://developer.spotify.com/dashboard> and **Create app** (any name,
+   e.g. "Rebel Run"). Tick **Web API**.
+2. Add the **Redirect URI** `https://<your domain>/api/spotify/callback` — it must
+   match `APP_ORIGIN` exactly.
+3. New Spotify apps start in *development mode*: under **User Management**, add the
+   email address of your Spotify account.
+4. Copy the **Client ID** into `.env` as `SPOTIFY_CLIENT_ID=...` and restart:
+   `docker compose up -d`. No client secret is needed (the app uses PKCE).
+5. In the app: **Settings → Ship's radio → Connect Spotify**, then pick your
+   **mission soundtracks**.
+
+Notes:
+- Starting and controlling playback is a **Spotify Premium** feature (Spotify's rule).
+  Free accounts can still open each soundtrack in the Spotify app with one tap.
+- Music plays in the Spotify app; Rebel Run is the remote. If Spotify says
+  "no active device", open the Spotify app once and play any song, then come back.
+- Disconnect any time in Settings, and revoke access at <https://www.spotify.com/account/apps/>.
+
+**Developing without a Spotify account:** run the local stand-in
+`python backend/tools/mock_spotify.py` and start the API with
+`SPOTIFY_CLIENT_ID=dev-client SPOTIFY_ACCOUNTS_BASE=http://127.0.0.1:5055 SPOTIFY_API_BASE=http://127.0.0.1:5055/v1`.
+It serves fictional playlists and enforces PKCE; production refuses these overrides.

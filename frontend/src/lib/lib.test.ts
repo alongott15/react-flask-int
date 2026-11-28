@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildTimeline, cueFor, phaseAt } from "./intervals";
 import { clock, dist, distShort, pace, missionTarget, toKm } from "./format";
 import { decodePolyline, haversine, projectRoute } from "./geo";
+import { openUrl, slotFor } from "./spotify";
 
 describe("interval timeline", () => {
   const structure = {
@@ -77,5 +78,19 @@ describe("geo", () => {
       expect(y).toBeGreaterThanOrEqual(0);
       expect(y).toBeLessThanOrEqual(180);
     }
+  });
+});
+
+describe("spotify helpers", () => {
+  it("maps mission kinds to soundtrack slots", () => {
+    expect(slotFor("long")).toBe("long");
+    expect(slotFor("tempo")).toBe("quality");
+    expect(slotFor("race")).toBe("race");
+    expect(slotFor("runwalk")).toBe("easy");
+    expect(slotFor(null)).toBe("easy");
+  });
+  it("builds safe open.spotify.com links only from valid URIs", () => {
+    expect(openUrl("spotify:playlist:" + "A".repeat(22))).toBe("https://open.spotify.com/playlist/" + "A".repeat(22));
+    expect(openUrl("javascript:alert(1)")).toBe("https://open.spotify.com/");
   });
 });

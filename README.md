@@ -73,6 +73,12 @@ rewards consistency rather than heroics.
 - Some items need a rank or a liberated planet; prices, requirements and ownership are enforced by the server.
 - Your ship flies on the galaxy map.
 
+### Ship's radio (Spotify)
+- **Connect Spotify** once (OAuth with PKCE) and pick a playlist per mission type: patrol runs, boss fights, quality missions and race day — plus a **power song**.
+- Igniting a mission **starts the right soundtrack** in the Spotify app; the run screen shows **what's playing** (album art, progress) with previous / pause / next and a ⚡ power-song button.
+- Tokens are encrypted on your server and never reach the browser. Playback control needs **Spotify Premium**; free accounts get one-tap "Open in Spotify".
+- Setup: [docs/DEPLOY.md → Spotify](docs/DEPLOY.md#optional-connect-spotify-mission-soundtracks).
+
 ### Recovery check-in (med-bay)
 - A 30-second daily scan: sleep, soreness, energy and pain → a **readiness score** with a 7-day trend.
 - Conservative advice: low readiness on a hard day suggests downgrading, **pain always means rest**, and pain on 3 of 5 scans recommends seeing a physio or doctor. One tap skips or moves today's mission.
@@ -95,6 +101,7 @@ rewards consistency rather than heroics.
 - **Data isolation:** every query is scoped to your account (IDOR tests included). GPX is parsed with `defusedxml` (XXE/billion-laughs tests included).
 - **Registration closes after the first account** by default — it's *your* base.
 - **Audit:** a security log, session list with remote sign-out, data export and account deletion.
+- **Third-party tokens:** Spotify tokens are encrypted at rest and only used server-side.
 - **Supply chain:** CI runs ruff, bandit, pip-audit, npm audit, tests and a Docker build; Dependabot keeps dependencies fresh.
 
 ---
@@ -142,9 +149,9 @@ cd backend && pytest && ruff check rebelrun tests && bandit -q -r rebelrun -c py
 cd frontend && npm run typecheck && npm test && npm audit && npm run build
 ```
 
-The backend suite (98 tests) covers auth flows, lockout, CSRF/Origin checks, security
+The backend suite (111 tests) covers auth flows, lockout, CSRF/Origin checks, security
 headers, cookie flags, IDOR, plan safety rules, the game engine, hangar purchase rules,
-recovery advice, GPX attacks, the calendar feed, and full passkey registration/login
+recovery advice, the Spotify OAuth/PKCE flow and proxy, GPX attacks, the calendar feed, and full passkey registration/login
 with a software authenticator. Frontend tests cover intervals, formatting, geometry
 and story progression.
 
@@ -168,9 +175,9 @@ iPhone (installed PWA)                     Your server (Docker)
 ```
 backend/
   rebelrun/
-    api/            auth, passkeys, account, plan, runs, game, hangar, recovery, calendar endpoints
+    api/            auth, passkeys, account, plan, runs, game, hangar, recovery, spotify, calendar endpoints
     security/       passwords (Argon2id), sessions + CSRF, headers, audit log
-    services/       plan_generator, gamification, hangar, recovery, lore, geo, gpx, ics
+    services/       plan_generator, gamification, hangar, recovery, spotify, lore, geo, gpx, ics
     models.py       SQLAlchemy models (UUID keys, user-scoped)
     schemas.py      Pydantic request validation (extra fields forbidden)
   migrations/       Alembic
@@ -194,6 +201,7 @@ deploy/             Caddyfile for automatic HTTPS
 | `SESSION_IDLE_DAYS` / `SESSION_MAX_DAYS` | `14` / `60` | Session lifetimes |
 | `LOCKOUT_THRESHOLD` | `5` | Failed logins before exponential lockout |
 | `RATELIMIT_STORAGE_URI` | `memory://` | Use `redis://…` if you run several workers |
+| `SPOTIFY_CLIENT_ID` | — | Optional: enables mission soundtracks (see docs/DEPLOY.md) |
 
 Production refuses to start with a weak secret, a non-HTTPS origin or insecure cookies.
 

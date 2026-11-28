@@ -5,6 +5,8 @@ import { useUser } from "../auth/AuthContext";
 import { api, errorMessage, NetworkError } from "../lib/api";
 import { beep, chirp, say, setCrew, setVoice, speak, unlockAudio } from "../lib/audio";
 import { CREW, fill, pick, PLANET_CAST, type Character } from "../lib/crew";
+import { slotFor, spotifyPlay, useSpotifyStatus } from "../lib/spotify";
+import { NowPlayingBar, SoundtrackRow } from "../components/Music";
 import { clock, dist, distLabel, KIND_LABEL, KM_PER_MI, missionTarget, pace, paceLabel, toKm } from "../lib/format";
 import { buildTimeline, cueFor, phaseAt } from "../lib/intervals";
 import { clearActiveRun, enqueueRun, loadActiveRun, saveActiveRun } from "../lib/offline";
@@ -86,9 +88,11 @@ export function RunTracker() {
     if (today) setMissionId(today.id);
   }, [dash.data, missionId, stage]);
 
+  const spotify = useSpotifyStatus();
   const missionQ = useMission(missionId ?? "");
   const mission = missionId ? missionQ.data ?? options.find((m) => m.id === missionId) ?? null : null;
   const timeline = useMemo(() => buildTimeline(mission?.structure), [mission?.structure]);
+  const slot = slotFor(mission?.kind);
 
   // Lifecycle: subscribe, warm up GPS, look for an interrupted run.
   useEffect(() => {
@@ -207,6 +211,10 @@ export function RunTracker() {
     }
     setJump(true);
     beep(1100, 300);
+    const sp = spotify.data;
+    if (sp?.connected && sp.premium && sp.settings.autoplay && sp.settings[slot]) {
+      spotifyPlay(slot).catch((e) => toast(errorMessage(e), "error"));
+    }
     lastPhase.current = -1;
     lastUnit.current = 0;
     targetAnnounced.current = false;
@@ -224,7 +232,7 @@ export function RunTracker() {
       }
     }, timeline.length ? 4500 : 1800);
     setStage("active");
-  }, [voice, crewOn, tracker, missionId, timeline.length, mission, ally, boss]);
+  }, [voice, crewOn, tracker, missionId, timeline.length, mission, ally, boss, spotify.data, slot, toast]);
 
   const resumeInterrupted = () => {
     if (!restorable) return;
@@ -433,6 +441,9 @@ export function RunTracker() {
           </section>
         )}
 
+        <NowPlayingBar status={spotify.data} slot={slot}
+          onPower={() => crewSay(CREW.bx42, "Power song engaged. Thrusters to maximum!", true)} />
+
         <div className="run-controls">
           {paused ? (
             <>
@@ -521,6 +532,8 @@ export function RunTracker() {
           writePref("rebelrun-crew", e.target.checked);
         }} />
       </label>
+
+      <SoundtrackRow status={spotify.data} slot={slot} />
 
       {isIOS() && (
         <p className="tiny faint">

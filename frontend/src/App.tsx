@@ -18,6 +18,7 @@ import { Logbook } from "./pages/Logbook";
 import { RunDetailPage } from "./pages/RunDetail";
 import { Galaxy } from "./pages/Galaxy";
 import { Settings } from "./pages/Settings";
+import { Soundtrack } from "./pages/Soundtrack";
 
 function Shell() {
   return (
@@ -77,6 +78,7 @@ export function App() {
             <Route path="/logbook/:id" element={<RunDetailPage />} />
             <Route path="/galaxy" element={<Galaxy />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/soundtrack" element={<Soundtrack />} />
           </Route>
           <Route path="/run" element={<RunTracker />} />
           <Route path="/plan/edit" element={<Onboarding recalibrate />} />

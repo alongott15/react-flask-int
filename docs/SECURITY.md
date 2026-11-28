@@ -21,6 +21,9 @@ when you're out), so it is built defensively even though it is a personal app.
 | Downgrade / sniffing | HSTS (2 years), `upgrade-insecure-requests`, `__Host-` + `Secure` cookies, Caddy-managed TLS |
 | Data leakage to third parties | No analytics, no CDNs, self-hosted fonts, route maps drawn locally (no tile servers), `Referrer-Policy: no-referrer`, `Cache-Control: no-store` on the API |
 | Strangers signing up on your server | `REGISTRATION_MODE=first_user`: sign-ups close after the owner enlists (or use an invite code) |
+| Third-party (Spotify) account takeover via OAuth | Authorization code + PKCE (S256); `state` is 256-bit random, stored hashed, single-use, 10-minute TTL and bound to the signed-in user; redirect URI fixed to `APP_ORIGIN`; connect requires CSRF token |
+| Spotify token theft | Tokens encrypted at rest (Fernet, key derived from `SECRET_KEY` via HKDF), refreshed server-side, never sent to the browser; all Spotify calls proxied; minimal scopes (no email, no payment data); export never includes tokens |
+| Content injection via music metadata | Spotify URIs validated (`spotify:(playlist|album|track):id`); artwork only from Spotify image CDNs (CSP `img-src`), no script or connect allowances |
 | Calendar feed leakage | 256-bit random token in the URL, only its hash stored; rotate or revoke anytime; read-only and rate-limited |
 | Misconfiguration | Production refuses to boot with a short `SECRET_KEY`, a non-HTTPS origin or insecure cookies |
 | Container breakout impact | Non-root user, read-only root FS, all Linux capabilities dropped, `no-new-privileges` |
