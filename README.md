@@ -13,6 +13,25 @@ It is built for a runner **coming back after years away**: the plan starts with
 run/walk intervals, grows gently, protects you from doing too much too soon, and
 rewards consistency rather than heroics.
 
+**Native iPhone app** (SwiftUI — screenshots captured automatically by the UI tour on CI):
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/ios/12-dashboard.jpg" width="200" alt="Native command deck"></td>
+    <td><img src="docs/screenshots/ios/10-transmission-intro.jpg" width="200" alt="Story transmission"></td>
+    <td><img src="docs/screenshots/ios/16-live-run.jpg" width="200" alt="Live run with background GPS"></td>
+    <td><img src="docs/screenshots/ios/18-reward.jpg" width="200" alt="Rewards after a run"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/ios/07-onboarding-briefing.jpg" width="200" alt="Your route through the galaxy"></td>
+    <td><img src="docs/screenshots/ios/09-crawl.jpg" width="200" alt="Opening crawl"></td>
+    <td><img src="docs/screenshots/ios/23-galaxy-hangar.jpg" width="200" alt="Hangar"></td>
+    <td><img src="docs/screenshots/ios/22-galaxy-crew.jpg" width="200" alt="Crew roster"></td>
+  </tr>
+</table>
+
+**Web app** (installable PWA):
+
 <table>
   <tr>
     <td><img src="docs/screenshots/dashboard.jpg" width="200" alt="Command deck with today's mission"></td>

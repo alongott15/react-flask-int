@@ -3,6 +3,24 @@
 A native SwiftUI app for iOS 17+. It talks to the same Rebel Run server as the web app
 (the Flask backend in `../backend`), so your plan, runs, XP and hangar are the same everywhere.
 
+<table>
+  <tr>
+    <td><img src="../docs/screenshots/ios/12-dashboard.jpg" width="180" alt="Command deck"></td>
+    <td><img src="../docs/screenshots/ios/15-launch-bay.jpg" width="180" alt="Launch bay"></td>
+    <td><img src="../docs/screenshots/ios/16-live-run.jpg" width="180" alt="Live run"></td>
+    <td><img src="../docs/screenshots/ios/17-debrief.jpg" width="180" alt="Debrief"></td>
+  </tr>
+  <tr>
+    <td><img src="../docs/screenshots/ios/14-medbay-scan.jpg" width="180" alt="Med-bay scan"></td>
+    <td><img src="../docs/screenshots/ios/21-galaxy-map.jpg" width="180" alt="Galaxy map"></td>
+    <td><img src="../docs/screenshots/ios/24-galaxy-badges.jpg" width="180" alt="Badges"></td>
+    <td><img src="../docs/screenshots/ios/25-settings.jpg" width="180" alt="Settings"></td>
+  </tr>
+</table>
+
+All 25 screenshots in [docs/screenshots/ios](../docs/screenshots/ios) are taken by the UI tour on CI
+(push a commit with `[screenshots]` in its message to refresh them).
+
 What the native app adds over the web app:
 
 | | Web app (PWA) | iPhone app |
