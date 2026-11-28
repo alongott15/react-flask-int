@@ -11,8 +11,10 @@ from ..models import Run
 from ..security.sessions import current_user, login_required
 from ..services import lore
 from ..services.gamification import compute_state, monday_of, user_today, workout_status
+from ..services.hangar import credits, loadout
 from .common import workout_dict
 from .plan import active_plan
+from .recovery import recovery_block
 
 bp = Blueprint("game", __name__, url_prefix="/api")
 
@@ -65,7 +67,7 @@ def dashboard():
             "race_name": user.profile.race_name,
             "days_to_race": (plan.race_date - today).days,
             "phase": phase,
-            "planet": {k: planet[k] for k in ("code", "name", "biome", "color", "boss", "lore")},
+            "planet": {k: planet[k] for k in ("code", "name", "biome", "color", "boss", "boss_code", "ally", "lore")},
             "warnings": plan.summary.get("warnings", []),
             "paces": plan.summary.get("paces"),
         }
@@ -99,7 +101,11 @@ def dashboard():
                 "recent_xp": state["recent_xp"][:6],
                 "achievements_unlocked": len(unlocked),
                 "achievements_total": len(state["achievements"]),
+                "unlocked_codes": state["unlocked_codes"],
+                "credits": credits(user, state["xp"]),
             },
+            "loadout": loadout(user.profile, user, state["rank"]["index"], set(state["unlocked_codes"])),
+            "recovery": recovery_block(user, state["heat"]["level"]),
         }
     )
 

@@ -78,6 +78,12 @@ class User(db.Model):
     plans: Mapped[list[Plan]] = relationship(cascade="all, delete-orphan", back_populates="user")
     runs: Mapped[list[Run]] = relationship(cascade="all, delete-orphan", back_populates="user")
     audit_events: Mapped[list[AuditEvent]] = relationship(cascade="all, delete-orphan", back_populates="user")
+    unlocks: Mapped[list[Unlock]] = relationship(cascade="all, delete-orphan", back_populates="user")
+    checkins: Mapped[list[CheckIn]] = relationship(cascade="all, delete-orphan", back_populates="user")
+
+
+def _default_ship() -> dict[str, str]:
+    return {"hull": "scout", "engine": "standard", "paint": "rebel"}
 
 
 class Profile(db.Model):
@@ -97,6 +103,11 @@ class Profile(db.Model):
     reminder_time: Mapped[str] = mapped_column(String(5), default="07:00")
     onboarded: Mapped[bool] = mapped_column(Boolean, default=False)
     intro_seen: Mapped[bool] = mapped_column(Boolean, default=False)
+    # Hangar loadout and story progress
+    droid_skin: Mapped[str | None] = mapped_column(String(16), default="classic")
+    title: Mapped[str | None] = mapped_column(String(32), default="title_recruit")
+    ship: Mapped[dict[str, str] | None] = mapped_column(JSON, default=_default_ship)
+    story_seen: Mapped[list[str] | None] = mapped_column(JSON, default=list)
 
     user: Mapped[User] = relationship(back_populates="profile")
 
@@ -232,3 +243,38 @@ class AuditEvent(db.Model):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
 
     user: Mapped[User | None] = relationship(back_populates="audit_events")
+
+
+class Unlock(db.Model):
+    """A hangar item bought with credits (free items are never stored)."""
+
+    __tablename__ = "unlocks"
+    __table_args__ = (UniqueConstraint("user_id", "item_code", name="uq_unlocks_user_item"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    item_code: Mapped[str] = mapped_column(String(40))
+    cost: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    user: Mapped[User] = relationship(back_populates="unlocks")
+
+
+class CheckIn(db.Model):
+    """Daily recovery check-in ("med-bay scan")."""
+
+    __tablename__ = "checkins"
+    __table_args__ = (UniqueConstraint("user_id", "date", name="uq_checkins_user_date"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    date: Mapped[date] = mapped_column(Date, index=True)
+    sleep: Mapped[int] = mapped_column(Integer)      # 1 (terrible) .. 5 (great)
+    soreness: Mapped[int] = mapped_column(Integer)   # 1 (none) .. 5 (very sore)
+    energy: Mapped[int] = mapped_column(Integer)     # 1 (drained) .. 5 (charged)
+    pain: Mapped[bool] = mapped_column(Boolean, default=False)
+    note: Mapped[str | None] = mapped_column(String(280))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    user: Mapped[User] = relationship(back_populates="checkins")

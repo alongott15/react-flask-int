@@ -14,10 +14,12 @@ PLANETS = [
         "name": "Dunerra",
         "biome": "Desert homeworld",
         "color": "#f2b25c",
-        "boss": "Dune Leviathan",
+        "ally": "sabo",
+        "boss_code": "grusk",
+        "boss": "Sandlord Grusk",
         "lore": (
-            "A sun-scorched outpost where every legend starts small. Out here we move in bursts — "
-            "run, walk, repeat — until your legs remember what they were built for."
+            "A sun-scorched outpost squeezed by Sandlord Grusk's tax patrols. Old courier Sabo Renn teaches "
+            "recruits to cross the dunes in bursts — run, walk, repeat — until your legs remember what they were built for."
         ),
     },
     {
@@ -26,10 +28,12 @@ PLANETS = [
         "name": "Glacivar",
         "biome": "Ice world",
         "color": "#8fdcff",
-        "boss": "Frost Titan",
+        "ally": "kiri",
+        "boss_code": "ysolde",
+        "boss": "Frost Marshal Ysolde",
         "lore": (
-            "Cold, steady and quiet. On Glacivar you forge an engine out of easy kilometres. "
-            "Slow is smooth. Smooth becomes fast."
+            "The Dominion's frozen garrison. Scout Kiri Vos knows the secret of the ice: slow, steady "
+            "kilometres forge an engine the cold can't stop."
         ),
     },
     {
@@ -38,10 +42,12 @@ PLANETS = [
         "name": "Verdalis",
         "biome": "Forest moon",
         "color": "#6be08a",
-        "boss": "Canopy Warden",
+        "ally": "tamsin",
+        "boss_code": "warden9",
+        "boss": "Warden-9",
         "lore": (
-            "Dense forests and rolling ridgelines. Your long missions grow and the first tempo "
-            "runs test your nerve. The galaxy starts to notice you."
+            "A forest moon hunted by the Dominion droid Warden-9. Ranger Tamsin Oak leads you up the "
+            "ridgelines — longer missions, the first tempo runs, and the galaxy starts to notice you."
         ),
     },
     {
@@ -50,10 +56,12 @@ PLANETS = [
         "name": "Pyrrhos",
         "biome": "Lava world",
         "color": "#ff7a45",
-        "boss": "Magma Colossus",
+        "ally": "dax",
+        "boss_code": "vorrhal",
+        "boss": "Admiral Vorrhal",
         "lore": (
-            "The heat is real. The longest missions of the campaign — 30-kilometre boss fights — "
-            "are fought here. Fuel well, sleep well, respect the fire."
+            "Admiral Vorrhal's magma foundries. Defector pilot Dax Ember knows every lava tunnel — this is "
+            "where the 30-kilometre boss fights are won. Fuel well, sleep well, respect the fire."
         ),
     },
     {
@@ -62,20 +70,27 @@ PLANETS = [
         "name": "Nimbara",
         "biome": "Cloud city",
         "color": "#e7b8ff",
-        "boss": "Storm Sentinel",
+        "ally": "seraphine",
+        "boss_code": "tempest",
+        "boss": "The Tempest Engine",
         "lore": (
-            "High above the clouds you let your body absorb months of work. Less volume, "
-            "sharp legs, reactor charging to full."
+            "A cloud city hidden from the Dominion. Baroness Seraphine Aerin insists you rest: less volume, "
+            "sharp legs, reactor charging to full while the Tempest Engine prowls the storms below."
         ),
     },
     {
         "code": "aurelia",
         "phase": "race",
         "name": "Aurelia Prime",
-        "biome": "Capital world",
+        "biome": "Dominion capital",
         "color": "#ffd95a",
-        "boss": "The Final Jump",
-        "lore": "The capital. 42.195 kilometres stand between you and legend.",
+        "ally": "vela",
+        "boss_code": "vane",
+        "boss": "Regent Vane",
+        "lore": (
+            "The capital of the Dominion of Stillness. Regent Vane's Wall rises at kilometre 32 — "
+            "42.195 kilometres stand between you and a free galaxy."
+        ),
     },
 ]
 PLANET_BY_PHASE = {p["phase"]: p for p in PLANETS}
@@ -112,6 +127,7 @@ RUN_KINDS = set(MISSION_XP) - {"strength"}
 QUALITY_KINDS = {"tempo", "intervals", "fartlek", "hills"}
 
 XP_PER_KM = 10
+CHECKIN_XP = 10
 WEEK_CLEARED_XP = 150
 WEEK_FLAWLESS_XP = 250
 
@@ -142,6 +158,8 @@ ACHIEVEMENTS: list[dict] = [
     {"code": "negative_split", "name": "Negative Split", "desc": "Run the second half of a 5 km+ GPS run faster than the first.", "xp": 200, "tier": "silver", "glyph": "bolt"},
     {"code": "consistency_25", "name": "The Way of Consistency", "desc": "Log 25 runs.", "xp": 300, "tier": "silver", "glyph": "orbit"},
     {"code": "consistency_100", "name": "Centurion", "desc": "Log 100 runs.", "xp": 1000, "tier": "gold", "glyph": "orbit"},
+    {"code": "medbay_7", "name": "Med-Bay Regular", "desc": "Complete 7 recovery check-ins.", "xp": 150, "tier": "bronze", "glyph": "heart"},
+    {"code": "medbay_30", "name": "Iron Hull", "desc": "Complete 30 recovery check-ins.", "xp": 400, "tier": "silver", "glyph": "heart"},
 ]
 ACHIEVEMENT_BY_CODE = {a["code"]: a for a in ACHIEVEMENTS}
 for _planet in PLANETS[:-1]:

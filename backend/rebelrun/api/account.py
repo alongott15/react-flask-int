@@ -8,12 +8,13 @@ from flask import Blueprint, Response, current_app, jsonify
 
 from ..extensions import db, limiter
 from ..models import AuditEvent, iso
-from ..schemas import PasswordConfirmIn, ProfileIn
+from ..schemas import PasswordConfirmIn, ProfileIn, StorySeenIn
 from ..security import audit
 from ..security.passwords import verify_password
 from ..security.sessions import current_user, end_current_session, login_required
 from ..security.tokens import hash_token, random_token
-from ..services.gamification import user_today
+from ..services.gamification import compute_state, user_today
+from ..services.hangar import BASE_BLADES, owns
 from .common import ApiError, parse, plan_dict, profile_dict, run_detail, user_dict
 
 bp = Blueprint("account", __name__, url_prefix="/api")
@@ -34,6 +35,11 @@ def patch_profile():
     if "display_name" in data and data["display_name"]:
         user.display_name = data.pop("display_name")
     data.pop("display_name", None)
+    blade = data.get("blade_color")
+    if blade and blade not in BASE_BLADES:
+        state = compute_state(user)
+        if not owns(user, f"blade_{blade}", state["rank"]["index"], set(state["unlocked_codes"])):
+            raise ApiError(403, "not_owned", "Unlock that blade in the hangar first.")
     for key, value in data.items():
         if value is not None:
             setattr(user.profile, key, value)
@@ -113,3 +119,17 @@ def revoke_calendar_token():
     audit.record("calendar_token_revoked", user.id)
     db.session.commit()
     return jsonify({"ok": True})
+
+
+@bp.post("/story/seen")
+@login_required
+def story_seen():
+    """Remember which story transmissions the pilot has acknowledged."""
+    user = current_user()
+    body = parse(StorySeenIn)
+    seen = list(user.profile.story_seen or [])
+    if body.code not in seen:
+        seen = (seen + [body.code])[-200:]
+        user.profile.story_seen = seen
+        db.session.commit()
+    return jsonify({"story_seen": seen})

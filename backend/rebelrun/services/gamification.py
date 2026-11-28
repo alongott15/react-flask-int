@@ -194,6 +194,15 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
             mission_scores[w.id] = 0.0
         mission_at[w.id] = r.started_at
 
+    # ---- recovery check-ins
+    for i, c in enumerate(sorted(user.checkins, key=lambda c: c.date), start=1):
+        at = datetime.combine(c.date, time(12, 0))
+        acc.xp(lore.CHECKIN_XP, "checkin", "Med-bay scan", at, c.id)
+        if i >= 7:
+            acc.unlock("medbay_7", at)
+        if i >= 30:
+            acc.unlock("medbay_30", at)
+
     # ---- weeks, streaks
     by_week: dict[date, list[PlannedWorkout]] = defaultdict(list)
     for w in workouts:
@@ -327,10 +336,13 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
 
 
 def diff_states(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
+    from .hangar import CREDIT_RATE
+
     new_codes = set(after["unlocked_codes"]) - set(before["unlocked_codes"])
     unlocked = [a for a in after["achievements"] if a["code"] in new_codes]
     return {
         "xp_gained": after["xp"] - before["xp"],
+        "credits_gained": after["xp"] // CREDIT_RATE - before["xp"] // CREDIT_RATE,
         "xp_total": after["xp"],
         "rank_up": after["rank"]["index"] > before["rank"]["index"] or (after["legend"] and not before["legend"]),
         "rank": after["rank"],

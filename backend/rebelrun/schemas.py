@@ -18,7 +18,9 @@ TIME_RE = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
 Stripped = Annotated[str, StringConstraints(strip_whitespace=True)]
 Password = Annotated[str, StringConstraints(min_length=1, max_length=128)]
 
-BladeColor = Literal["cyan", "emerald", "violet", "amber", "crimson"]
+BladeColor = Literal["cyan", "emerald", "violet", "amber", "crimson", "solar", "nebula", "frost"]
+STORY_RE = re.compile(r"^(intro|arrive|liberate|finale)(_[a-z]{3,16})?$")
+ITEM_RE = re.compile(r"^[a-z]+_[a-z0-9]+$")
 Ability = Literal["couch", "returning", "base", "trained"]
 
 
@@ -187,3 +189,38 @@ class RunPatchIn(Strict):
 class WorkoutPatchIn(Strict):
     date: Date | None = None
     status: Literal["planned", "skipped", "done"] | None = None
+
+
+class CheckInIn(Strict):
+    sleep: int = Field(ge=1, le=5)
+    soreness: int = Field(ge=1, le=5)
+    energy: int = Field(ge=1, le=5)
+    pain: bool = False
+    note: str | None = Field(default=None, max_length=280)
+
+    @field_validator("note")
+    @classmethod
+    def _note(cls, v: str | None) -> str | None:
+        return (v.strip() or None) if v is not None else None
+
+
+class HangarActionIn(Strict):
+    code: str = Field(max_length=40)
+
+    @field_validator("code")
+    @classmethod
+    def _code(cls, v: str) -> str:
+        if not ITEM_RE.match(v):
+            raise ValueError("Invalid item.")
+        return v
+
+
+class StorySeenIn(Strict):
+    code: str = Field(max_length=40)
+
+    @field_validator("code")
+    @classmethod
+    def _code(cls, v: str) -> str:
+        if not STORY_RE.match(v):
+            raise ValueError("Invalid story event.")
+        return v

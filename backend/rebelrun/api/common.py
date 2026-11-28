@@ -62,6 +62,10 @@ def profile_dict(p: Profile) -> dict[str, Any]:
         "reminder_time": p.reminder_time,
         "onboarded": p.onboarded,
         "intro_seen": p.intro_seen,
+        "droid_skin": p.droid_skin or "classic",
+        "title": p.title or "title_recruit",
+        "ship": p.ship or {"hull": "scout", "engine": "standard", "paint": "rebel"},
+        "story_seen": p.story_seen or [],
     }
 
 
